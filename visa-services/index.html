@@ -261,7 +261,7 @@ function fr(){const T=(performance.now()-t0)/1000;
  gl.drawArrays(gl.TRIANGLES,0,3);if(!document.hidden)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),400)}
 fr();}catch(e){document.documentElement.classList.add('fallback')}}
 // ---- the call ----
-const caps=[[0.0, "Hello?", 0], [1.2, "Hi, is that Priya?", 1], [2.9, "Yes, speaking.", 0], [4.9, "Hi Priya, it's Sophie, following up on your enquiry about a family visa last night.", 1], [11.6, "Yes, go ahead.", 0], [13.7, "Great.", 1], [17.3, "My husband and my son.", 0], [20.1, "Thank you.", 1], [29.2, "Ten is good.", 0], [30.7, "Done.", 1], [36.9, "Sorry, am I talking to a real person?", 0], [40.2, "I'm an AI assistant for the office.", 1], [46.6, "Oh, okay.", 0], [49.6, "Thanks Priya.", 1]];
+const caps=[[0.0, "Hello?", 0], [1.1, "Hi, is that Priya?", 1], [2.8, "Yes, speaking.", 0], [4.7, "Hi Priya, it's Sophie, following up on your enquiry about a family visa last night.", 1], [11.4, "Yes, go ahead.", 0], [12.9, "Great.", 1], [16.5, "My husband and my son.", 0], [18.4, "Thank you.", 1], [27.6, "Ten is good.", 0], [29.2, "Done.", 1], [35.5, "Sorry, am I talking to a real person?", 0], [38.4, "I'm an AI assistant for the office.", 1], [44.8, "Oh, okay.", 0], [47.8, "Thanks Priya.", 1]];
 const cap=document.getElementById('cap');au.addEventListener('timeupdate',()=>{let c=null;for(const k of caps)if(au.currentTime>=k[0])c=k;if(c){cap.textContent=c[1];cap.className='cap'+(c[2]?' s':'')}});
 const pb=document.getElementById('pb'),pi=document.getElementById('pi'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
 const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
