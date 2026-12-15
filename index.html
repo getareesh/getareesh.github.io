@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Areesh: every missed call, answered.</title>
 <meta name="description" content="The AI receptionist that answers the calls and WhatsApps your business misses, in English and Arabic, and books them in.">
-<meta property="og:title" content="Areesh: every missed call, answered.">
+<meta property="og:title" content="Areesh">
 <meta property="og:description" content="The AI receptionist that answers the calls and WhatsApps your business misses, in English and Arabic, and books them in.">
 <meta property="og:image" content="https://getareesh.github.io/og.jpg">
 <meta property="og:type" content="website">
@@ -124,119 +124,48 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
 .who b{display:block;font:500 clamp(24px,2.2vw,30px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:16px 0 12px}
 .who span{color:var(--mut);font-size:15px}
 .more{margin-top:28px;color:var(--mut)}
-.ctabs{max-width:520px;margin-top:34px}
+</style><style>
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:7vh}
+@media(max-width:1100px){.pick{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pick{grid-template-columns:1fr}}
+.pick a{display:flex;flex-direction:column;justify-content:space-between;min-height:210px;border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:28px 26px;background:rgba(10,16,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);text-decoration:none;transition:.35s}
+.pick a:hover{border-color:rgba(20,211,180,.5);transform:translateY(-5px)}
+.pick i{font:normal 400 11px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--teal)}
+.pick b{font:500 clamp(24px,2.1vw,30px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin-top:18px}
+.pick span{color:var(--mut);font-size:14.5px;margin-top:10px}
+.pick em{font-style:normal;margin-top:22px;font:500 14px Inter;color:var(--teal)}
+.pick a.o{border-style:dashed}
 </style></head><body>
 <canvas id="liquid"></canvas><div id="veil"></div><div class="grain"></div>
-<header class="top"><a class="logo" href="#"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a></nav></header>
+<header class="top"><a class="logo" href="#"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a href="#pick">Pick your business</a><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a></nav></header>
 <main>
 <section id="s0">
   <div class="k r">AI receptionist for busy businesses</div>
-  <h1 class="r d1"><span class="miss">Missed call.</span><br><span class="booked">Booked <span id="rot">patient.</span></span></h1>
+  <h1 class="r d1"><span class="miss">Missed call.</span><br><span class="booked">Booked <span id="rot">customer.</span></span></h1>
   
   <p class="lead r d2">Areesh answers the calls and WhatsApps your front desk can't get to, in English and Arabic, and books them in.</p>
-  <div class="cta r d3"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Try it for 14 days</a><a class="link" href="#s2">Hear it answer ↓</a></div>
+  <div class="cta r d3"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Try it for 14 days</a><a class="link" href="#pick">Pick your business ↓</a></div>
   <div class="hint">Scroll</div>
 </section>
-<section id="s1">
-  <div class="k r">A test for today</div>
-  <div class="clock r d1">1:40<small>pm</small></div>
-  <p class="lead r d2">Call your own business at lunch and let it ring. Whatever your customer hears next is what we fix.</p>
-</section>
-<section id="s2">
-  <div class="k r">Hear it</div>
-  <h2 class="r d1">One minute.<br>One booking.</h2>
-  <div class="tabs ctabs r d1"><button class="on" data-k="clinic">Clinic</button><button data-k="car">Car showroom</button><button data-k="visa">Visa services</button><button data-k="salon">Salon</button></div>
-  <button class="play r d2" id="pb" aria-label="Play the sample call"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
-  <div class="cap" id="cap"></div>
-  <audio id="au" src="/demo.mp3" preload="auto"></audio>
-</section>
-<section id="sb" class="auto">
-  <div class="k r">Who it's for</div>
-  <h2 class="r d1">Any business<br>that lives on the phone.</h2>
-  <div class="who">
-    <div class="r"><i>01</i><b>Clinics</b><span>Bookings, check-ups, reminders and the questions patients ask every day.</span></div>
-    <div class="r d1"><i>02</i><b>Car showrooms</b><span>Test drives, stock and price questions, service bookings.</span></div>
-    <div class="r d2"><i>03</i><b>Immigration and visa services</b><span>First consultations, document questions and follow-ups.</span></div>
-    <div class="r d3"><i>04</i><b>Salons and spas</b><span>Appointments, reschedules, packages and late-night messages.</span></div>
+<section id="pick" class="auto">
+  <div class="k r">Pick your business</div>
+  <h2 class="r d1">See it answer<br>for <span class="booked">your</span> business.</h2>
+  <div class="pick">
+    <a class="r d0" href="/clinics/"><i>01</i><b>Clinics</b><span>Bookings, check-ups and reminders.</span><em>See it →</em></a>
+    <a class="r d1" href="/car-showrooms/"><i>02</i><b>Car showrooms</b><span>Test drives, stock questions, service bookings.</span><em>See it →</em></a>
+    <a class="r d2" href="/visa-services/"><i>03</i><b>Immigration and visa services</b><span>Consultations, documents and follow-ups.</span><em>See it →</em></a>
+    <a class="r d3" href="/salons/"><i>04</i><b>Salons and spas</b><span>Appointments, reschedules and packages.</span><em>See it →</em></a>
+    <a class="o r d3" href="/other/"><i>05</i><b>Other business</b><span>Service centres, repairs, agencies and anyone who misses calls.</span><em>See it →</em></a>
   </div>
-  <p class="more r">And any business where a missed call means a lost customer.</p>
-</section>
-<section id="s3" class="auto">
-  <div class="three">
-    <div class="r"><b>Calls.</b><span>Picks up when your team can't. Lunch, busy lines, 11 pm.</span></div>
-    <div class="r d1"><b>WhatsApp.</b><span>Answers questions and books, day and night.</span></div>
-    <div class="r d2"><b class="booked" dir="rtl">العربية</b><span>English and Arabic in every plan.</span></div>
-  </div>
-</section>
-
-<section id="sw" class="auto">
-  <div class="split">
-    <div><div class="k r">11:08 pm, on WhatsApp</div><h2 class="r d1">You're closed.<br><span class="booked">It isn't.</span></h2>
-    <p class="lead r d2">Late-night questions get answered in seconds, and the customer is booked before they find someone else.</p></div>
-    <div class="phone r d1" id="chat">
-      <div class="tabs"><button class="on" data-c="0">Clinic</button><button data-c="1">Cars</button><button data-c="2">Visa</button><button data-c="3">Salon</button></div>
-      <div class="ph-top"><span>Your business</span><span>online</span></div>
-      <div id="msgs"></div>
-      <span class="tag">Example conversation</span>
-    </div>
-  </div>
-</section>
-<section id="sh" class="auto">
-  <div class="k r">How it works</div>
-  <h2 class="r d1">Three steps.<br>That's it.</h2>
-  <div class="steps">
-    <div class="r"><i>01</i><b>We learn your business</b><span>Services, team, hours, prices, and how you like customers spoken to.</span></div>
-    <div class="r d1"><i>02</i><b>We connect it</b><span>Your calls and WhatsApp, set up with you. No new phones, no hardware.</span></div>
-    <div class="r d2"><i>03</i><b>It answers</b><span>Books the customer and sends your team a short summary of every conversation.</span></div>
-  </div>
-</section>
-<section id="sk" class="auto">
-  <div class="k r">What it handles</div>
-  <h2 class="r d1 mid">The questions your front desk<br>answers all day.</h2>
-  <div class="chips r d2"><span>New bookings</span><span>Reschedules</span><span>Price questions</span><span>Opening hours</span><span>Directions and parking</span><span>Who's available today</span><span>After-hours calls</span><span>Appointment reminders</span><span class="hl">Bring back customers who haven't returned</span><span>Anything else: it takes a message for your team</span></div>
-</section>
-<section id="s4" class="auto">
-  <div class="k r">Your team</div>
-  <h2 class="r d1">Your receptionist<br>stays.</h2>
-  <p class="lead r d2">Areesh only catches what they miss, so they can look after the customer in front of them.</p>
-</section>
-<section id="s5" class="auto">
-    <div class="k r">Pricing</div>
-  <h2 class="r d1">Simple pricing.<br><span class="booked">No surprises.</span></h2>
-  <div class="plans">
-    <div class="plan r"><span class="nm">Starter</span><div class="pr">AED 3,000<em> / month</em></div><ul><li>Answers your calls</li><li>500 minutes a month</li><li>English and Arabic</li><li>Books appointments and sends summaries</li></ul></div>
-    <div class="plan best r d1"><span class="nm">Growth · recommended</span><div class="pr">AED 5,500<em> / month</em></div><ul><li>Calls and WhatsApp</li><li>1,500 minutes a month</li><li>Customer inbox for your team</li><li>Brings back customers who haven't returned</li></ul></div>
-    <div class="plan r d2"><span class="nm">Multi-branch</span><div class="pr">Let's talk</div><ul><li>Every branch, one setup</li><li>Your own receptionist name and voice</li><li>Built around how your group works</li></ul></div>
-  </div>
-  <p class="small r">One-time setup from AED 5,000. 8 hours of Arabic a month included in every plan.</p>
-  <div class="trial r">Try it 14 days for <b>AED 1,000</b>, credited to your first month.</div>
-  <div class="cta r"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Start the 14-day trial</a></div>
-</section>
-<section id="sf" class="auto">
-  <div class="k r">Questions</div>
-  <h2 class="r d1">Asked a lot.</h2>
-  <div class="faq r d2">
-    <details><summary>Will customers know it's an AI?</summary><p>If they ask, it always says so. It sounds natural and polite, and it never pretends to be a person.</p></details>
-    <details><summary>Does it replace my receptionist?</summary><p>No. It only picks up what your team can't get to: lunch, busy lines, after hours. Your receptionist stays with the customer in front of them.</p></details>
-    <details><summary>Does it speak Arabic?</summary><p>Yes. English and Arabic come in every plan, with 8 hours of Arabic a month included. Other languages are available on request.</p></details>
-    <details><summary>What if it can't answer something?</summary><p>It takes a message and passes it to your team straight away, so nothing gets lost.</p></details>
-    <details><summary>Do I need new phones or hardware?</summary><p>No new phones and no new hardware. We set everything up with you during onboarding.</p></details>
-    <details><summary>How does the trial work?</summary><p>14 days for AED 1,000. If you stay, the full AED 1,000 is credited to your first month.</p></details>
-    <details><summary>Does it work for my kind of business?</summary><p>If your business takes bookings or gets the same questions every day, yes. Clinics, car showrooms, immigration and visa services, salons, repair centres and more. We set it up around how you work.</p></details>
-    <details><summary>Can it sound like my business?</summary><p>Yes. You choose its name, and we set the tone, your services and your answers during setup.</p></details>
-  </div>
-</section>
-<section id="sc" class="end">
-  <h2 class="r">Ready when<br><span class="booked">your phone rings.</span></h2>
-  <div class="cta r d1"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Chat on WhatsApp</a><a class="link" href="#s2">Hear the call again ↑</a></div>
 </section>
 </main>
 <footer><span>areesh · Dubai</span><span>Always says it's an AI, if asked.</span></footer>
 <script>
+const au={paused:true};
 // ---- liquid chrome (WebGL) ----
 const cv=document.getElementById('liquid');let gl=null;
 try{gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false})}catch(e){}
-const au=document.getElementById('au');let an=null,data=null,level=0;
+let an=null,data=null,level=0;
 function setup(){if(an)return;try{const A=new (window.AudioContext||window.webkitAudioContext)();const s=A.createMediaElementSource(au);an=A.createAnalyser();an.fftSize=512;data=new Uint8Array(an.fftSize);s.connect(an);an.connect(A.destination);A.resume()}catch(e){}}
 let mx=.62,my=.45,tmx=.62,tmy=.45;addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth;tmy=1-e.clientY/innerHeight});
 if(!gl){document.documentElement.classList.add('fallback')}else{
@@ -274,32 +203,11 @@ function fr(){const T=(performance.now()-t0)/1000;
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,T);gl.uniform1f(U.A,level);gl.uniform1f(U.S,sy);gl.uniform2f(U.M,mx,my);
  gl.drawArrays(gl.TRIANGLES,0,3);if(!document.hidden)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),400)}
 fr();}catch(e){document.documentElement.classList.add('fallback')}}
-// ---- the call ----
-const CAPS={"clinic": [[0, "Hello?", 0], [1.2, "Hi, is that Daniel?", 1], [5, "Bright Smile Dental. You asked about whitening.", 1], [12.8, "Yeah, go on.", 0], [15.7, "Have you had whitening before?", 1], [18.6, "No, first time.", 0], [20.3, "We start with a free check-up.", 1], [25.4, "How much is it?", 0], [28.1, "Saturday at eleven, or Monday evening?", 1], [34.1, "Saturday works.", 0], [35.8, "Done. I'll send it on WhatsApp.", 1], [40.3, "Are you a real person?", 0], [42.6, "I'm an AI assistant for the clinic.", 1], [48.3, "Ha. Fair enough.", 0], [51, "See you Saturday.", 1]], "car": [[0.0, "Hello?", 0], [1.1, "Hi, is that James?", 1], [3.3, "Yes, speaking.", 0], [5.6, "Hi James, it's Sophie from the showroom.", 1], [13.5, "Oh, yeah.", 0], [16.0, "It is.", 1], [19.3, "Yeah, maybe.", 0], [22.3, "Our sales team will go through the price and finance options with you in person.", 1], [30.5, "Tomorrow at six works.", 0], [33.3, "Done.", 1], [38.5, "Wait, are you a real person?", 0], [41.4, "I'm an AI assistant for the showroom.", 1], [46.3, "Ha. Okay, cool. Thanks.", 0], [48.8, "Thanks James.", 1]], "visa": [[0.0, "Hello?", 0], [1.2, "Hi, is that Priya?", 1], [2.9, "Yes, speaking.", 0], [4.9, "Hi Priya, it's Sophie, following up on your enquiry about a family visa last night.", 1], [11.6, "Yes, go ahead.", 0], [13.7, "Great.", 1], [17.3, "My husband and my son.", 0], [20.1, "Thank you.", 1], [29.2, "Ten is good.", 0], [30.7, "Done.", 1], [36.9, "Sorry, am I talking to a real person?", 0], [40.2, "I'm an AI assistant for the office.", 1], [46.6, "Oh, okay.", 0], [49.6, "Thanks Priya.", 1]], "salon": [[0.0, "Hello?", 0], [1.2, "Hi, is that Maya?", 1], [2.9, "Yes?", 0], [4.0, "Hi Maya, it's Sophie from the salon.", 1], [10.6, "Oh yes!", 0], [15.8, "Usually around three hours, depending on your hair.", 1], [23.2, "Saturday at eleven.", 0], [25.6, "Lovely, you're booked for Saturday at eleven.", 1], [31.5, "Wait, is this a real person?", 0], [34.1, "I'm an AI assistant for the salon.", 1], [39.0, "Haha, okay.", 0], [41.9, "Thanks Maya.", 1]]},SRC={"clinic": "/demo.mp3", "car": "/demo-car.mp3", "visa": "/demo-visa.mp3", "salon": "/demo-salon.mp3"};let caps=CAPS.clinic;
-const cap=document.getElementById('cap');au.addEventListener('timeupdate',()=>{let c=null;for(const k of caps)if(au.currentTime>=k[0])c=k;if(c){cap.textContent=c[1];cap.className='cap'+(c[2]?' s':'')}});
-const pb=document.getElementById('pb'),pi=document.getElementById('pi'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
-const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
-function ui(){const on=!au.paused;pb.classList.toggle('on',on);pi.innerHTML=on?PAUSE:PLAY;snd.classList.toggle('on',on);sndt.textContent=on?'Sound on':'Sound off'}
-function toggle(){setup();au.paused?au.play():au.pause()}
-pb.onclick=toggle;snd.onclick=toggle;au.onplay=ui;au.onpause=ui;au.onended=()=>{ui();cap.textContent=''};
-function setCall(k){au.pause();au.src=SRC[k];caps=CAPS[k];cap.textContent='';document.querySelectorAll('.ctabs button').forEach(x=>x.classList.toggle('on',x.dataset.k===k))}
-document.querySelectorAll('.ctabs button').forEach(x=>x.onclick=()=>setCall(x.dataset.k));setCall('clinic');
 // ---- rotating word ----
-const rot=document.getElementById('rot'),words=['patient.','test drive.','consultation.','client.'];let wi=0;
+const rot=document.getElementById('rot'),words=['customer.','patient.','test drive.','consultation.','client.'];let wi=0;
 if(!location.search.includes('shot'))setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},350)},2600);
-// ---- chat ----
-const CH=[
-[['p','Hi, do you do Invisalign? How much?','11:08 pm'],['a','Hi! Yes we do. The price depends on your teeth, so it starts with a consultation with our orthodontist. Tomorrow at 5 pm or Saturday at 11 am?','11:08 pm'],['p','Saturday',''],['a','Booked ✓ Saturday, 11 am. I\'ll send you a reminder on Friday evening.','11:09 pm']],
-[['p','Hi, is the white SUV from your ad still available? Can I test drive it?','10:52 pm'],['a','Hi! Yes, it\'s still available. I can book you a test drive. Tomorrow at 6 pm or Saturday morning?','10:52 pm'],['p','Tomorrow 6',''],['a','Booked ✓ Tomorrow, 6 pm. I\'ll send you the location and a reminder an hour before.','10:53 pm']],
-[['p','Hi, I want to apply for a family visa. What documents do I need?','11:31 pm'],['a','Hi! It depends on your situation, so one of our advisers will go through it with you. Tomorrow at 10 am or 4 pm?','11:31 pm'],['p','10 am',''],['a','Booked ✓ Tomorrow, 10 am. I\'ve sent you a short checklist so you can bring the right papers.','11:32 pm']],
-[['p','Hi, do you have anything for balayage this weekend?','11:47 pm'],['a','Hi! Yes. It takes about three hours, depending on your hair. Saturday at 11 am or Sunday at 2 pm?','11:47 pm'],['p','Saturday',''],['a','Booked ✓ Saturday, 11 am. I\'ll send you a reminder the day before.','11:48 pm']]];
-const box=document.getElementById('msgs');let tok=0;
-function showChat(i,instant){const my=++tok;box.innerHTML='';CH[i].forEach((m,k)=>{const d=document.createElement('div');d.className='msg '+m[0];d.textContent=m[1];if(m[2]){const t=document.createElement('small');t.textContent=m[2];d.appendChild(t)}box.appendChild(d);if(instant)d.classList.add('in');else setTimeout(()=>{if(my===tok)d.classList.add('in')},300+k*900)})}
-document.querySelectorAll('#chat .tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#chat .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showChat(+b.dataset.c)});
-const ch=document.getElementById('chat');document.querySelectorAll('.tabs button[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c==='0'));
-if(location.search.includes('shot'))showChat(0,true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();showChat(0)}},{threshold:.3}).observe(ch);
 // ---- reveal ----
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');document.body.classList.add('on')}}),{threshold:.15});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));setTimeout(()=>{document.querySelectorAll('#s0 .r').forEach(el=>el.classList.add('in'));document.body.classList.add('on')},300);
-if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot');document.querySelectorAll('.msg').forEach(m=>m.classList.add('in'))}
+if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot');}
 </script></body></html>
