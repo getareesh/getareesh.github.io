@@ -160,10 +160,14 @@ footer{flex-wrap:wrap;gap:14px 40px}footer a{color:var(--mut);text-decoration:no
 .vid{margin-top:7vh;width:100%;max-width:1100px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px rgba(0,0,0,.5);background:#060807}
 .vid video{display:block;width:100%;height:auto}
 @media(max-width:700px){.vid{max-width:420px}}
+
+#sv.vtop{min-height:0;padding:68px 0 0;display:block;background:#060807}
+#sv.vtop video{display:block;width:100%;height:auto;max-height:calc(100vh - 68px);object-fit:contain;background:#060807;cursor:pointer}
 </style></head><body>
 <canvas id="liquid"></canvas><div id="veil"></div><div class="grain"></div>
 <header class="top"><a class="logo" href="/"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><a class="hide bko" href="#book">Book a call</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic">WhatsApp</a></nav></header>
 <main>
+<section id="sv" class="vtop"><video id="vd" autoplay muted loop playsinline preload="auto" data-n="clinic"></video></section>
 <section id="s0">
   <div class="k r">AI receptionist for clinics</div>
   <h1 class="r d1"><span class="miss">Missed call.</span><br><span class="booked">Booked <span id="rot">patient.</span></span></h1>
@@ -184,12 +188,6 @@ footer{flex-wrap:wrap;gap:14px 40px}footer a{color:var(--mut);text-decoration:no
   <button class="play r d2" id="pb" aria-label="Play the sample call"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
   <div class="cap" id="cap"></div>
   <audio id="au" src="/demo.mp3" preload="auto"></audio>
-</section>
-<section id="sv" class="auto">
-  <div class="k r">Watch it</div>
-  <h2 class="r d1 mid">Missed at night.<br><span class="booked">Booked by morning.</span></h2>
-  <div class="vid r d2"><video id="vd" controls playsinline preload="none" data-n="clinic"></video></div>
-  <p class="small r">Example of a real setup. 45 seconds, sound on.</p>
 </section>
 <section id="sp" class="auto">
   <div class="split">
@@ -366,7 +364,13 @@ upd();
 document.querySelectorAll('.bko').forEach(a=>a.onclick=e=>{e.preventDefault();if(bk.showModal)bk.showModal();else location.href=bkwa.href});
 document.getElementById('bkx').onclick=()=>bk.close();bk.addEventListener('click',e=>{if(e.target===bk)bk.close()});
 // ---- video ----
-const vd=document.getElementById('vd');if(vd){const m=innerWidth<700?'v':'h';const n=vd.dataset.n;vd.poster='/video/poster-'+n+'-'+m+'.jpg';vd.src='/video/demo-'+n+'-'+m+'.mp4';vd.addEventListener('play',()=>{if(!au.paused)au.pause()});au.addEventListener('play',()=>{if(!vd.paused)vd.pause()})}
+const vd=document.getElementById('vd');
+if(vd){const m=innerWidth<700?'v':'h';const n=vd.dataset.n;vd.poster='/video/poster-'+n+'-'+m+'.jpg';vd.src='/video/demo-'+n+'-'+m+'.mp4';vd.muted=true;vd.play().catch(()=>{});
+ const vui=()=>{const on=!vd.muted&&!vd.paused;snd.classList.toggle('on',on);sndt.textContent=on?'Sound on':'Sound off'};
+ const vsnd=()=>{if(vd.muted||vd.paused){if(!au.paused)au.pause();vd.muted=false;vd.currentTime=0;vd.play().catch(()=>{})}else vd.muted=true;vui()};
+ vd.onclick=vsnd;snd.onclick=vsnd;vd.onvolumechange=vui;vd.onplay=vui;
+ au.addEventListener('play',()=>{vd.muted=true;vui()});
+}
 // ---- reveal ----
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');document.body.classList.add('on')}}),{threshold:.15});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));setTimeout(()=>{document.querySelectorAll('#s0 .r').forEach(el=>el.classList.add('in'));document.body.classList.add('on')},300);
