@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Areesh for clinics: every missed call, answered.</title>
 <meta name="description" content="The AI receptionist that answers the calls and WhatsApps your clinic misses, in English and Arabic, and books them in.">
-<meta property="og:title" content="Areesh for clinics: every missed call, answered.">
+<meta property="og:title" content="Areesh for clinics">
 <meta property="og:description" content="The AI receptionist that answers the calls and WhatsApps your clinic misses, in English and Arabic, and books them in.">
 <meta property="og:image" content="https://getareesh.github.io/og-clinics.jpg">
 <meta property="og:type" content="website">
@@ -124,10 +124,9 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
 .who b{display:block;font:500 clamp(24px,2.2vw,30px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:16px 0 12px}
 .who span{color:var(--mut);font-size:15px}
 .more{margin-top:28px;color:var(--mut)}
-.ctabs{max-width:520px;margin-top:34px}
 </style></head><body>
 <canvas id="liquid"></canvas><div id="veil"></div><div class="grain"></div>
-<header class="top"><a class="logo" href="#"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic">WhatsApp</a></nav></header>
+<header class="top"><a class="logo" href="/"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic">WhatsApp</a></nav></header>
 <main>
 <section id="s0">
   <div class="k r">AI receptionist for clinics</div>
@@ -145,7 +144,6 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
 <section id="s2">
   <div class="k r">Hear it</div>
   <h2 class="r d1">One minute.<br>One booking.</h2>
-  <div class="tabs ctabs r d1"><button class="on" data-k="clinic">Clinic</button><button data-k="car">Car showroom</button><button data-k="visa">Visa services</button><button data-k="salon">Salon</button></div>
   <button class="play r d2" id="pb" aria-label="Play the sample call"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
   <div class="cap" id="cap"></div>
   <audio id="au" src="/demo.mp3" preload="auto"></audio>
@@ -163,8 +161,7 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
     <div><div class="k r">11:08 pm, on WhatsApp</div><h2 class="r d1">Your clinic<br>is closed.<br><span class="booked">It isn't.</span></h2>
     <p class="lead r d2">Late-night questions get answered in seconds, and the customer is booked before they find someone else.</p></div>
     <div class="phone r d1" id="chat">
-      <div class="tabs"><button class="on" data-c="0">Clinic</button><button data-c="1">Cars</button><button data-c="2">Visa</button><button data-c="3">Salon</button></div>
-      <div class="ph-top"><span>Your business</span><span>online</span></div>
+            <div class="ph-top"><span>Your business</span><span>online</span></div>
       <div id="msgs"></div>
       <span class="tag">Example conversation</span>
     </div>
@@ -264,28 +261,21 @@ function fr(){const T=(performance.now()-t0)/1000;
  gl.drawArrays(gl.TRIANGLES,0,3);if(!document.hidden)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),400)}
 fr();}catch(e){document.documentElement.classList.add('fallback')}}
 // ---- the call ----
-const CAPS={"clinic": [[0, "Hello?", 0], [1.2, "Hi, is that Daniel?", 1], [5, "Bright Smile Dental. You asked about whitening.", 1], [12.8, "Yeah, go on.", 0], [15.7, "Have you had whitening before?", 1], [18.6, "No, first time.", 0], [20.3, "We start with a free check-up.", 1], [25.4, "How much is it?", 0], [28.1, "Saturday at eleven, or Monday evening?", 1], [34.1, "Saturday works.", 0], [35.8, "Done. I'll send it on WhatsApp.", 1], [40.3, "Are you a real person?", 0], [42.6, "I'm an AI assistant for the clinic.", 1], [48.3, "Ha. Fair enough.", 0], [51, "See you Saturday.", 1]], "car": [[0.0, "Hello?", 0], [1.1, "Hi, is that James?", 1], [3.3, "Yes, speaking.", 0], [5.6, "Hi James, it's Sophie from the showroom.", 1], [13.5, "Oh, yeah.", 0], [16.0, "It is.", 1], [19.3, "Yeah, maybe.", 0], [22.3, "Our sales team will go through the price and finance options with you in person.", 1], [30.5, "Tomorrow at six works.", 0], [33.3, "Done.", 1], [38.5, "Wait, are you a real person?", 0], [41.4, "I'm an AI assistant for the showroom.", 1], [46.3, "Ha. Okay, cool. Thanks.", 0], [48.8, "Thanks James.", 1]], "visa": [[0.0, "Hello?", 0], [1.2, "Hi, is that Priya?", 1], [2.9, "Yes, speaking.", 0], [4.9, "Hi Priya, it's Sophie, following up on your enquiry about a family visa last night.", 1], [11.6, "Yes, go ahead.", 0], [13.7, "Great.", 1], [17.3, "My husband and my son.", 0], [20.1, "Thank you.", 1], [29.2, "Ten is good.", 0], [30.7, "Done.", 1], [36.9, "Sorry, am I talking to a real person?", 0], [40.2, "I'm an AI assistant for the office.", 1], [46.6, "Oh, okay.", 0], [49.6, "Thanks Priya.", 1]], "salon": [[0.0, "Hello?", 0], [1.2, "Hi, is that Maya?", 1], [2.9, "Yes?", 0], [4.0, "Hi Maya, it's Sophie from the salon.", 1], [10.6, "Oh yes!", 0], [15.8, "Usually around three hours, depending on your hair.", 1], [23.2, "Saturday at eleven.", 0], [25.6, "Lovely, you're booked for Saturday at eleven.", 1], [31.5, "Wait, is this a real person?", 0], [34.1, "I'm an AI assistant for the salon.", 1], [39.0, "Haha, okay.", 0], [41.9, "Thanks Maya.", 1]]},SRC={"clinic": "/demo.mp3", "car": "/demo-car.mp3", "visa": "/demo-visa.mp3", "salon": "/demo-salon.mp3"};let caps=CAPS.clinic;
+const caps=[[0,"Hello?",0],[1.2,"Hi, is that Daniel?",1],[5,"Bright Smile Dental. You asked about whitening.",1],[12.8,"Yeah, go on.",0],[15.7,"Have you had whitening before?",1],[18.6,"No, first time.",0],[20.3,"We start with a free check-up.",1],[25.4,"How much is it?",0],[28.1,"Saturday at eleven, or Monday evening?",1],[34.1,"Saturday works.",0],[35.8,"Done. I'll send it on WhatsApp.",1],[40.3,"Are you a real person?",0],[42.6,"I'm an AI assistant for the clinic.",1],[48.3,"Ha. Fair enough.",0],[51,"See you Saturday.",1]];
 const cap=document.getElementById('cap');au.addEventListener('timeupdate',()=>{let c=null;for(const k of caps)if(au.currentTime>=k[0])c=k;if(c){cap.textContent=c[1];cap.className='cap'+(c[2]?' s':'')}});
 const pb=document.getElementById('pb'),pi=document.getElementById('pi'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
 const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
 function ui(){const on=!au.paused;pb.classList.toggle('on',on);pi.innerHTML=on?PAUSE:PLAY;snd.classList.toggle('on',on);sndt.textContent=on?'Sound on':'Sound off'}
 function toggle(){setup();au.paused?au.play():au.pause()}
 pb.onclick=toggle;snd.onclick=toggle;au.onplay=ui;au.onpause=ui;au.onended=()=>{ui();cap.textContent=''};
-function setCall(k){au.pause();au.src=SRC[k];caps=CAPS[k];cap.textContent='';document.querySelectorAll('.ctabs button').forEach(x=>x.classList.toggle('on',x.dataset.k===k))}
-document.querySelectorAll('.ctabs button').forEach(x=>x.onclick=()=>setCall(x.dataset.k));setCall('clinic');
 // ---- rotating word ----
 const rot=document.getElementById('rot'),words=['patient.'];let wi=0;
 if(words.length>1&&!location.search.includes('shot'))setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},350)},2600);
 // ---- chat ----
-const CH=[
-[['p','Hi, do you do Invisalign? How much?','11:08 pm'],['a','Hi! Yes we do. The price depends on your teeth, so it starts with a consultation with our orthodontist. Tomorrow at 5 pm or Saturday at 11 am?','11:08 pm'],['p','Saturday',''],['a','Booked ✓ Saturday, 11 am. I\'ll send you a reminder on Friday evening.','11:09 pm']],
-[['p','Hi, is the white SUV from your ad still available? Can I test drive it?','10:52 pm'],['a','Hi! Yes, it\'s still available. I can book you a test drive. Tomorrow at 6 pm or Saturday morning?','10:52 pm'],['p','Tomorrow 6',''],['a','Booked ✓ Tomorrow, 6 pm. I\'ll send you the location and a reminder an hour before.','10:53 pm']],
-[['p','Hi, I want to apply for a family visa. What documents do I need?','11:31 pm'],['a','Hi! It depends on your situation, so one of our advisers will go through it with you. Tomorrow at 10 am or 4 pm?','11:31 pm'],['p','10 am',''],['a','Booked ✓ Tomorrow, 10 am. I\'ve sent you a short checklist so you can bring the right papers.','11:32 pm']],
-[['p','Hi, do you have anything for balayage this weekend?','11:47 pm'],['a','Hi! Yes. It takes about three hours, depending on your hair. Saturday at 11 am or Sunday at 2 pm?','11:47 pm'],['p','Saturday',''],['a','Booked ✓ Saturday, 11 am. I\'ll send you a reminder the day before.','11:48 pm']]];
+const CH=[[["p", "Hi, do you do Invisalign? How much?", "11:08 pm"], ["a", "Hi! Yes we do. The price depends on your teeth, so it starts with a consultation with our orthodontist. Tomorrow at 5 pm or Saturday at 11 am?", "11:08 pm"], ["p", "Saturday", ""], ["a", "Booked ✓ Saturday, 11 am. I'll send you a reminder on Friday evening.", "11:09 pm"]]];
 const box=document.getElementById('msgs');let tok=0;
 function showChat(i,instant){const my=++tok;box.innerHTML='';CH[i].forEach((m,k)=>{const d=document.createElement('div');d.className='msg '+m[0];d.textContent=m[1];if(m[2]){const t=document.createElement('small');t.textContent=m[2];d.appendChild(t)}box.appendChild(d);if(instant)d.classList.add('in');else setTimeout(()=>{if(my===tok)d.classList.add('in')},300+k*900)})}
-document.querySelectorAll('#chat .tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#chat .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showChat(+b.dataset.c)});
-const ch=document.getElementById('chat');document.querySelectorAll('.tabs button[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c==='0'));
+const ch=document.getElementById('chat');
 if(location.search.includes('shot'))showChat(0,true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();showChat(0)}},{threshold:.3}).observe(ch);
 // ---- reveal ----
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');document.body.classList.add('on')}}),{threshold:.15});
