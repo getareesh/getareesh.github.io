@@ -124,9 +124,41 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
 .who b{display:block;font:500 clamp(24px,2.2vw,30px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:16px 0 12px}
 .who span{color:var(--mut);font-size:15px}
 .more{margin-top:28px;color:var(--mut)}
+
+.strip{display:flex;flex-wrap:wrap;gap:10px 34px;padding:26px clamp(22px,7vw,120px);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);background:rgba(6,8,7,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:400 11.5px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#aab5b2}
+.strip span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--teal);margin-right:12px;vertical-align:middle}
+.dash{width:min(520px,100%);margin-left:auto;border-radius:26px;padding:22px;background:rgba(12,19,17,.78);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 120px rgba(0,0,0,.5)}
+@media(max-width:860px){.dash{margin:0}}
+.dash .ph-top{margin-bottom:8px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 6px;border-bottom:1px solid rgba(255,255,255,.05);opacity:0;transform:translateY(10px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.row.in{opacity:1;transform:none}.row:last-of-type{border-bottom:0}
+.row time{flex:0 0 64px;font:400 11px "JetBrains Mono",monospace;color:var(--mut);padding-top:3px}
+.row div{flex:1;font-size:14.5px;line-height:1.45}.row div small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.pill{flex:0 0 auto;font:400 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.14);color:#c3ccc9}
+.pill.t{border-color:rgba(20,211,180,.5);color:var(--teal)}.pill.l{background:var(--lime);border-color:var(--lime);color:#0a1404}
+.row.sum div{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 14px;color:#c3ccc9}
+.cmp{margin-top:8vh;max-width:1060px;border-top:1px solid rgba(255,255,255,.1)}
+.cmp>div{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr;gap:24px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1);align-items:baseline}
+.cmp b{font:500 clamp(17px,1.6vw,21px) "Space Grotesk";letter-spacing:-.01em}
+.cmp span{color:var(--mut);font-size:15px}.cmp em{font-style:normal;color:var(--ink);font-size:15px}
+.cmp em:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:10px;vertical-align:middle}
+.cmp .hd span,.cmp .hd em{font:400 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase}.cmp .hd em{color:var(--teal)}.cmp .hd em:before{display:none}
+@media(max-width:700px){.cmp>div{grid-template-columns:1fr 1fr;gap:8px 18px}.cmp b{grid-column:1/-1}}
+#bk{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(520px,calc(100vw - 32px));width:100%;margin:auto}
+#bk::backdrop{background:rgba(3,5,4,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bkb{border-radius:28px;padding:32px 28px;background:#0c1311;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 140px rgba(0,0,0,.6)}
+.bkb h3{font:500 32px/1.05 "Space Grotesk";letter-spacing:-.03em;margin:14px 0 8px}
+.bkb p{color:var(--mut);font-size:15px}
+.bkb .lab{font:400 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--ink);border-radius:99px;padding:10px 15px;font:500 14px Inter;cursor:pointer;transition:.25s}
+.opts button:hover{border-color:var(--teal)}.opts button.on{background:var(--ink);color:#05110e;border-color:var(--ink)}
+.bkb .cta{margin-top:28px;gap:20px}.bkb .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.x{float:right;background:none;border:0;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
+footer{flex-wrap:wrap;gap:14px 40px}footer a{color:var(--mut);text-decoration:none;border-bottom:1px solid #2b3533}footer a:hover{color:var(--ink)}
 </style></head><body>
 <canvas id="liquid"></canvas><div id="veil"></div><div class="grain"></div>
-<header class="top"><a class="logo" href="/"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a></nav></header>
+<header class="top"><a class="logo" href="/"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><a class="hide bko" href="#book">Book a call</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a></nav></header>
 <main>
 <section id="s0">
   <div class="k r">AI receptionist for your business</div>
@@ -136,6 +168,7 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
   <div class="cta r d3"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Try it for 14 days</a><a class="link" href="#s2">Hear it answer ↓</a></div>
   <div class="hint">Scroll</div>
 </section>
+<div class="strip"><span>Answers 24/7</span><span>English + العربية</span><span>Calls + WhatsApp</span><span>Set up for you</span><span>Always says it's an AI</span></div>
 <section id="s1">
   <div class="k r">A test for today</div>
   <div class="clock r d1">1:40<small>pm</small></div>
@@ -147,6 +180,17 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
   <button class="play r d2" id="pb" aria-label="Play the sample call"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
   <div class="cap" id="cap"></div>
   <audio id="au" src="/demo-other.mp3" preload="auto"></audio>
+</section>
+<section id="sp" class="auto">
+  <div class="split">
+    <div><div class="k r">What your team sees</div><h2 class="r d1 mid">The call ends.<br><span class="booked">The booking's in.</span></h2>
+    <p class="lead r d2">Every enquiry is followed up, booked, confirmed on WhatsApp and summed up for your team. Nobody has to chase it.</p></div>
+    <div class="dash r d1" id="dash">
+      <div class="ph-top"><span>Today</span><span>areesh</span></div>
+      <div id="rows"></div>
+      <span class="tag">Example dashboard</span>
+    </div>
+  </div>
 </section>
 <section id="s3" class="auto">
   <div class="three">
@@ -181,6 +225,20 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
   <h2 class="r d1 mid">The questions your front desk<br>answers all day.</h2>
   <div class="chips r d2"><span>New bookings</span><span>Reschedules</span><span>Price questions</span><span>Opening hours</span><span>Directions and parking</span><span>Who's available today</span><span>After-hours calls</span><span>Appointment reminders</span><span class="hl">Bring back customers who haven't returned</span><span>Anything else: it takes a message for your team</span></div>
 </section>
+<section id="sd" class="auto">
+  <div class="k r">Why Areesh</div>
+  <h2 class="r d1 mid">Not another AI tool<br>you have to build.</h2>
+  <p class="lead r d2">Do-it-yourself AI voice platforms give you the parts. Areesh is a receptionist that's set up, trained and looked after for you.</p>
+  <div class="cmp r d2">
+    <div class="hd"><b></b><span>DIY AI platforms</span><em>Areesh</em></div>
+    <div><b>Setup</b><span>You build it, or pay a developer</span><em>We set it up with you</em></div>
+    <div><b>Arabic</b><span>Depends on what you build</span><em>English and Arabic in every plan</em></div>
+    <div><b>Calls and WhatsApp</b><span>Usually separate tools</span><em>One receptionist for both</em></div>
+    <div><b>Bookings and follow-ups</b><span>Yours to wire up</span><em>Built in, plus win-back of old customers</em></div>
+    <div><b>Pricing</b><span>Per minute in USD, plus extras</span><em>One monthly price in AED</em></div>
+    <div><b>Help</b><span>Docs and support tickets</span><em>A real person, on WhatsApp</em></div>
+  </div>
+</section>
 <section id="s4" class="auto">
   <div class="k r">Your team</div>
   <h2 class="r d1">Your receptionist<br>stays.</h2>
@@ -196,7 +254,7 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
   </div>
   <p class="small r">One-time setup from AED 5,000. 8 hours of Arabic a month included in every plan.</p>
   <div class="trial r">Try it 14 days for <b>AED 1,000</b>, credited to your first month.</div>
-  <div class="cta r"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Start the 14-day trial</a></div>
+  <div class="cta r"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Start the 14-day trial</a><a class="link bko" href="#book">Book a 15-min call</a></div>
 </section>
 <section id="sf" class="auto">
   <div class="k r">Questions</div>
@@ -214,10 +272,15 @@ section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
 </section>
 <section id="sc" class="end">
   <h2 class="r">Ready when<br><span class="booked">your phone rings.</span></h2>
-  <div class="cta r d1"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Chat on WhatsApp</a><a class="link" href="#s2">Hear the call again ↑</a></div>
+  <div class="cta r d1"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Chat on WhatsApp</a><a class="link bko" href="#book">Book a 15-min call</a></div>
 </section>
 </main>
-<footer><span>areesh · Dubai</span><span>Always says it's an AI, if asked.</span></footer>
+<dialog id="bk"><div class="bkb"><button class="x" id="bkx" aria-label="Close">×</button><div class="k" style="margin:0">15-minute call</div><h3>Pick a time that suits you.</h3><p>We'll show you Areesh set up for your business and answer your questions. Dubai time.</p>
+<div class="lab">Day</div><div class="opts" id="bkd"></div>
+<div class="lab">Time</div><div class="opts" id="bkt"></div>
+<div class="cta"><a class="btn" id="bkwa" aria-disabled="true" href="#"><span class="d"></span>Confirm on WhatsApp</a><a class="link" id="bkem" href="mailto:getareesh@gmail.com">Or email us</a></div></div></dialog>
+
+<footer><span>areesh · Dubai, UAE</span><span><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a> &nbsp; <a href="mailto:getareesh@gmail.com">getareesh@gmail.com</a></span><span>Always says it's an AI, if asked.</span></footer>
 <script>
 // ---- liquid chrome (WebGL) ----
 const cv=document.getElementById('liquid');let gl=null;
@@ -277,8 +340,23 @@ const box=document.getElementById('msgs');let tok=0;
 function showChat(i,instant){const my=++tok;box.innerHTML='';CH[i].forEach((m,k)=>{const d=document.createElement('div');d.className='msg '+m[0];d.textContent=m[1];if(m[2]){const t=document.createElement('small');t.textContent=m[2];d.appendChild(t)}box.appendChild(d);if(instant)d.classList.add('in');else setTimeout(()=>{if(my===tok)d.classList.add('in')},300+k*900)})}
 const ch=document.getElementById('chat');
 if(location.search.includes('shot'))showChat(0,true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();showChat(0)}},{threshold:.3}).observe(ch);
+// ---- dashboard ----
+const BK={"name": "Ahmed", "lead": "AC service enquiry", "src": "Website", "booked": "Technician visit · Tomorrow, 10:00 am", "with": "At his home", "sum": "Bedroom AC not cooling. Price to be confirmed before any work starts."};
+const rowsEl=document.getElementById('rows');
+const RW=[['11:52 pm',BK.lead,BK.src+' · '+BK.name,'New',''],['9:01 am','Called back by Areesh','1 min call · answered','Answered','t'],['9:02 am','Booked: '+BK.name,BK.booked+' · '+BK.with,'Booked','l'],['9:02 am','Confirmation sent on WhatsApp','Reminder set for the day before','Sent','t'],['','Summary for your team',BK.sum,'','',1]];
+function showDash(instant){rowsEl.innerHTML='';RW.forEach((r,k)=>{const d=document.createElement('div');d.className='row'+(r[5]?' sum':'');const t=document.createElement('time');t.textContent=r[0];const b=document.createElement('div');b.textContent=r[1];const sm=document.createElement('small');sm.textContent=r[2];b.appendChild(sm);d.append(t,b);if(r[3]){const p=document.createElement('span');p.className='pill '+r[4];p.textContent=r[3];d.appendChild(p)}rowsEl.appendChild(d);if(instant)d.classList.add('in');else setTimeout(()=>d.classList.add('in'),250+k*750)})}
+if(location.search.includes('shot'))showDash(true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();showDash()}},{threshold:.3}).observe(document.getElementById('dash'));
+// ---- booking ----
+const bk=document.getElementById('bk'),bkd=document.getElementById('bkd'),bkt=document.getElementById('bkt'),bkwa=document.getElementById('bkwa'),bkem=document.getElementById('bkem');let bD='',bT='';
+const BUS='business';
+(function(){const now=new Date();let d=new Date(now);let n=0;while(n<5){d.setDate(d.getDate()+1);const w=d.getDay();if(w===0||w===6)continue;n++;const l=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});const b=document.createElement('button');b.textContent=l;b.onclick=()=>{bD=l;[...bkd.children].forEach(x=>x.classList.toggle('on',x===b));upd()};bkd.appendChild(b)}
+['10:00 am','11:30 am','1:00 pm','3:00 pm','4:30 pm','6:00 pm'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{bT=t;[...bkt.children].forEach(x=>x.classList.toggle('on',x===b));upd()};bkt.appendChild(b)})})();
+function upd(){const ok=bD&&bT;bkwa.setAttribute('aria-disabled',ok?'false':'true');const m="Hi, I'd like to book a 15-min call about Areesh for my "+BUS+(ok?": "+bD+" at "+bT+" (Dubai time).":".");bkwa.href='https://wa.me/971564638117?text='+encodeURIComponent(m);bkem.href='mailto:getareesh@gmail.com?subject='+encodeURIComponent('15-min call about Areesh')+'&body='+encodeURIComponent(m)}
+upd();
+document.querySelectorAll('.bko').forEach(a=>a.onclick=e=>{e.preventDefault();if(bk.showModal)bk.showModal();else location.href=bkwa.href});
+document.getElementById('bkx').onclick=()=>bk.close();bk.addEventListener('click',e=>{if(e.target===bk)bk.close()});
 // ---- reveal ----
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');document.body.classList.add('on')}}),{threshold:.15});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));setTimeout(()=>{document.querySelectorAll('#s0 .r').forEach(el=>el.classList.add('in'));document.body.classList.add('on')},300);
-if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot');document.querySelectorAll('.msg').forEach(m=>m.classList.add('in'))}
+if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q){document.querySelectorAll('.strip').forEach(x=>x.style.display='none')}if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot');document.querySelectorAll('.msg').forEach(m=>m.classList.add('in'))}
 </script></body></html>
