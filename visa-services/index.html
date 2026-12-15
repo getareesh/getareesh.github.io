@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Areesh for immigration and visa services: every missed call, answered.</title>
+<meta name="description" content="The AI receptionist that answers the calls and WhatsApps your office misses, in English and Arabic, and books them in.">
+<meta property="og:title" content="Areesh for immigration and visa services: every missed call, answered.">
+<meta property="og:description" content="The AI receptionist that answers the calls and WhatsApps your office misses, in English and Arabic, and books them in.">
+<meta property="og:image" content="https://getareesh.github.io/og-visa-services.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#060807">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060807;--ink:#eef3f1;--mut:#7d8a87;--teal:#14d3b4;--lime:#c8ff3d;--red:#ff4d4d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}body{color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#liquid{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;transition:opacity 1.2s}
+.fallback #liquid{display:none}.fallback body{background:radial-gradient(80% 60% at 70% 30%,#12302a,#060807 70%)}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:#060807;opacity:0;transition:opacity .2s linear}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(22px,5vw,64px);mix-blend-mode:difference}
+.logo{display:flex;align-items:center;gap:9px;font:700 19px "Space Grotesk";letter-spacing:-.02em;color:#fff;text-decoration:none}
+.bars{display:flex;gap:3px;align-items:center}.bars i{width:3px;border-radius:2px;background:var(--teal)}.bars i:nth-child(even){background:var(--lime)}
+.nav{display:flex;gap:34px;align-items:center;font:400 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}.nav a,.nav button{color:#fff;text-decoration:none;background:none;border:0;font:inherit;letter-spacing:inherit;cursor:pointer;opacity:.8}.nav a:hover,.nav button:hover{opacity:1}
+#snd{display:flex;align-items:center;gap:9px}#snd i{display:flex;gap:2px;align-items:flex-end;height:10px}#snd i b{width:2px;height:3px;background:#fff;transition:height .2s}#snd.on i b{animation:eq .9s infinite ease-in-out}#snd.on i b:nth-child(2){animation-delay:.2s}#snd.on i b:nth-child(3){animation-delay:.4s}@keyframes eq{50%{height:10px}}
+.top a.wa{color:#fff;text-decoration:none;font:500 14px Inter;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:18vh clamp(22px,7vw,120px);position:relative}
+.k{font:400 12px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:28px}
+h1,h2{font-family:"Space Grotesk";font-weight:500;letter-spacing:-.045em;line-height:.95}
+h1{font-size:clamp(56px,11vw,168px)}h2{font-size:clamp(44px,8vw,120px)}
+.miss{color:#3c4543;position:relative;display:inline-block}
+.miss:after{content:"";position:absolute;left:0;top:54%;height:.07em;width:0;background:var(--red);transition:width 1.1s cubic-bezier(.7,0,.2,1) .5s}
+.on .miss:after{width:100%}.shot .miss:after{transition:none;width:100%}
+.booked{background:linear-gradient(90deg,var(--teal),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:520px;color:var(--mut);font-size:clamp(17px,1.5vw,20px);margin-top:44px}
+.cta{display:flex;gap:28px;align-items:center;margin-top:56px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;color:#05110e;background:var(--ink);border-radius:99px;padding:17px 28px;font:500 15px Inter;text-decoration:none;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--lime)}.btn .d{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.link{color:var(--ink);text-decoration:none;font:500 15px Inter;border-bottom:1px solid #2b3533;padding-bottom:3px;cursor:pointer}
+.clock{font:500 clamp(110px,24vw,360px)/.85 "Space Grotesk";letter-spacing:-.06em;color:var(--red)}
+.clock small{font-size:.22em;letter-spacing:-.02em;color:var(--mut);margin-left:.1em}
+.play{width:112px;height:112px;border-radius:50%;border:1px solid #2b3533;background:transparent;display:grid;place-items:center;cursor:pointer;margin-top:56px;transition:.4s}
+.play:hover{border-color:var(--teal);transform:scale(1.04)}.play svg{width:26px;fill:var(--ink)}
+.play.on{border-color:var(--teal);box-shadow:0 0 0 14px rgba(20,211,180,.06)}
+.cap{margin-top:26px;min-height:28px;font:500 clamp(18px,2vw,24px) "Space Grotesk";letter-spacing:-.01em;color:var(--ink)}
+.cap.s{color:var(--teal)}
+.three{display:grid;gap:7vh}
+.three div{display:flex;align-items:baseline;gap:4vw;flex-wrap:wrap}
+.three b{font:500 clamp(48px,8vw,124px)/.95 "Space Grotesk";letter-spacing:-.045em}
+.three span{color:var(--mut);max-width:300px}
+.price{font:500 clamp(48px,8vw,120px)/.95 "Space Grotesk";letter-spacing:-.045em}
+.price em{font-style:normal;color:var(--mut);font-size:.3em;letter-spacing:-.01em}
+.trial{margin-top:48px;color:var(--mut);max-width:460px}
+.trial b{color:var(--lime);font-weight:500}
+.end{align-items:flex-start}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;padding:40px clamp(22px,7vw,120px) 50px;color:var(--mut);font-size:13px}
+.r{opacity:0;transform:translateY(40px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.r.in{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+/* HTML-in-canvas hero (progressive enhancement) */
+#hc{display:none;width:100%;height:clamp(260px,36vw,440px)}
+.hic #hc{display:block}.hic #h1dom{display:none}
+@media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}}
+
+#s0{min-height:100vh;justify-content:flex-end;padding-bottom:14vh}
+#s0 h1{text-shadow:0 2px 40px rgba(6,8,7,.6)}
+.hint{position:absolute;right:clamp(22px,7vw,120px);bottom:14vh;font:400 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);writing-mode:vertical-rl}
+@media(max-width:700px){.nav .hide{display:none}.hint{display:none}}
+
+section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:56px}}
+.phone{width:min(360px,100%);margin-left:auto;border-radius:34px;padding:22px 18px 26px;background:rgba(14,22,20,.72);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 120px rgba(0,0,0,.5)}
+@media(max-width:860px){.phone{margin:0}}
+.ph-top{display:flex;justify-content:space-between;font:400 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;padding:0 6px 16px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:16px}
+.msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;margin:8px 0;opacity:0;transform:translateY(10px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.msg.in{opacity:1;transform:none}
+.msg.p{background:#1d2725;color:var(--ink);border-bottom-left-radius:6px}
+.msg.a{background:linear-gradient(135deg,#14d3b4,#7fe08a);color:#04110d;margin-left:auto;border-bottom-right-radius:6px}
+.msg small{display:block;font-size:10.5px;opacity:.6;margin-top:3px}
+.tag{display:inline-block;margin-top:14px;font:400 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:9vh}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:48px}}
+.steps div{border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
+.steps i{font:normal 400 12px "JetBrains Mono",monospace;color:var(--teal);letter-spacing:.15em}
+.steps b{display:block;font:500 clamp(26px,2.6vw,36px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:18px 0 12px}
+.steps span{color:var(--mut);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8vh;max-width:1000px}
+.chips span{padding:14px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.12);font:500 clamp(15px,1.4vw,18px) "Space Grotesk";background:rgba(6,8,7,.4);transition:.3s}
+.chips span:hover{border-color:var(--teal);color:var(--teal)}
+.chips span.hl{border-color:rgba(200,255,61,.4);color:var(--lime)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8vh}
+@media(max-width:960px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:34px 30px;background:rgba(10,16,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column}
+.plan.best{border-color:rgba(20,211,180,.45);box-shadow:0 0 0 1px rgba(20,211,180,.15),0 30px 90px rgba(20,211,180,.08)}
+.plan .nm{font:400 12px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.plan.best .nm{color:var(--teal)}
+.plan .pr{font:500 clamp(36px,3.4vw,48px)/1 "Space Grotesk";letter-spacing:-.04em;margin:22px 0 6px}
+.plan .pr em{font-style:normal;font-size:.36em;color:var(--mut);letter-spacing:0}
+.plan ul{list-style:none;margin:22px 0 0;display:grid;gap:11px;color:#c3ccc9;font-size:15px}
+.plan li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:12px;vertical-align:middle}
+.small{margin-top:30px;color:var(--mut);font-size:14px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font:400 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(200,255,61,.3);border-radius:99px;padding:9px 16px;margin-bottom:30px}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.mid{font-size:clamp(38px,5.6vw,84px)}
+.faq{margin-top:7vh;max-width:900px;border-top:1px solid rgba(255,255,255,.1)}
+.faq details{border-bottom:1px solid rgba(255,255,255,.1)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:28px 0;font:500 clamp(19px,2vw,26px) "Space Grotesk";letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--teal);font-weight:400;transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:var(--mut);max-width:680px;padding:0 0 30px}
+
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{flex:1;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--mut);border-radius:99px;padding:8px 6px;font:400 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.3s;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#05110e;border-color:var(--ink)}
+#msgs{min-height:330px}
+#rot{display:inline-block;transition:opacity .35s,transform .35s}
+#rot.out{opacity:0;transform:translateY(.25em)}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8vh}
+@media(max-width:1000px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.who{grid-template-columns:1fr}}
+.who div{border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:30px 26px;background:rgba(10,16,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.35s}
+.who div:hover{border-color:rgba(20,211,180,.45);transform:translateY(-4px)}
+.who i{font:normal 400 11px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--teal)}
+.who b{display:block;font:500 clamp(24px,2.2vw,30px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:16px 0 12px}
+.who span{color:var(--mut);font-size:15px}
+.more{margin-top:28px;color:var(--mut)}
+.ctabs{max-width:520px;margin-top:34px}
+</style></head><body>
+<canvas id="liquid"></canvas><div id="veil"></div><div class="grain"></div>
+<header class="top"><a class="logo" href="#"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a></nav></header>
+<main>
+<section id="s0">
+  <div class="k r">AI receptionist for immigration and visa services</div>
+  <h1 class="r d1"><span class="miss">Missed call.</span><br><span class="booked">Booked <span id="rot">consultation.</span></span></h1>
+  
+  <p class="lead r d2">Areesh answers the calls and WhatsApps your front desk can't get to, in English and Arabic, and books them in.</p>
+  <div class="cta r d3"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Try it for 14 days</a><a class="link" href="#s2">Hear it answer ↓</a></div>
+  <div class="hint">Scroll</div>
+</section>
+<section id="s1">
+  <div class="k r">A test for today</div>
+  <div class="clock r d1">1:40<small>pm</small></div>
+  <p class="lead r d2">Call your own business at lunch and let it ring. Whatever your customer hears next is what we fix.</p>
+</section>
+<section id="s2">
+  <div class="k r">Hear it</div>
+  <h2 class="r d1">One minute.<br>One booking.</h2>
+  <div class="tabs ctabs r d1"><button class="on" data-k="clinic">Clinic</button><button data-k="car">Car showroom</button><button data-k="visa">Visa services</button><button data-k="salon">Salon</button></div>
+  <button class="play r d2" id="pb" aria-label="Play the sample call"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
+  <div class="cap" id="cap"></div>
+  <audio id="au" src="/demo.mp3" preload="auto"></audio>
+</section>
+<section id="s3" class="auto">
+  <div class="three">
+    <div class="r"><b>Calls.</b><span>Picks up when your team can't. Lunch, busy lines, 11 pm.</span></div>
+    <div class="r d1"><b>WhatsApp.</b><span>Answers questions and books, day and night.</span></div>
+    <div class="r d2"><b class="booked" dir="rtl">العربية</b><span>English and Arabic in every plan.</span></div>
+  </div>
+</section>
+
+<section id="sw" class="auto">
+  <div class="split">
+    <div><div class="k r">11:08 pm, on WhatsApp</div><h2 class="r d1">Your office<br>is closed.<br><span class="booked">It isn't.</span></h2>
+    <p class="lead r d2">Late-night questions get answered in seconds, and the customer is booked before they find someone else.</p></div>
+    <div class="phone r d1" id="chat">
+      <div class="tabs"><button class="on" data-c="0">Clinic</button><button data-c="1">Cars</button><button data-c="2">Visa</button><button data-c="3">Salon</button></div>
+      <div class="ph-top"><span>Your business</span><span>online</span></div>
+      <div id="msgs"></div>
+      <span class="tag">Example conversation</span>
+    </div>
+  </div>
+</section>
+<section id="sh" class="auto">
+  <div class="k r">How it works</div>
+  <h2 class="r d1">Three steps.<br>That's it.</h2>
+  <div class="steps">
+    <div class="r"><i>01</i><b>We learn your business</b><span>Services, team, hours, prices, and how you like customers spoken to.</span></div>
+    <div class="r d1"><i>02</i><b>We connect it</b><span>Your calls and WhatsApp, set up with you. No new phones, no hardware.</span></div>
+    <div class="r d2"><i>03</i><b>It answers</b><span>Books the customer and sends your team a short summary of every conversation.</span></div>
+  </div>
+</section>
+<section id="sk" class="auto">
+  <div class="k r">What it handles</div>
+  <h2 class="r d1 mid">The questions your front desk<br>answers all day.</h2>
+  <div class="chips r d2"><span>New bookings</span><span>Reschedules</span><span>Price questions</span><span>Opening hours</span><span>Directions and parking</span><span>Who's available today</span><span>After-hours calls</span><span>Appointment reminders</span><span class="hl">Bring back customers who haven't returned</span><span>Anything else: it takes a message for your team</span></div>
+</section>
+<section id="s4" class="auto">
+  <div class="k r">Your team</div>
+  <h2 class="r d1">Your receptionist<br>stays.</h2>
+  <p class="lead r d2">Areesh only catches what they miss, so they can look after the customer in front of them.</p>
+</section>
+<section id="s5" class="auto">
+    <div class="k r">Pricing</div>
+  <h2 class="r d1">Simple pricing.<br><span class="booked">No surprises.</span></h2>
+  <div class="plans">
+    <div class="plan r"><span class="nm">Starter</span><div class="pr">AED 3,000<em> / month</em></div><ul><li>Answers your calls</li><li>500 minutes a month</li><li>English and Arabic</li><li>Books appointments and sends summaries</li></ul></div>
+    <div class="plan best r d1"><span class="nm">Growth · recommended</span><div class="pr">AED 5,500<em> / month</em></div><ul><li>Calls and WhatsApp</li><li>1,500 minutes a month</li><li>Customer inbox for your team</li><li>Brings back customers who haven't returned</li></ul></div>
+    <div class="plan r d2"><span class="nm">Multi-branch</span><div class="pr">Let's talk</div><ul><li>Every branch, one setup</li><li>Your own receptionist name and voice</li><li>Built around how your group works</li></ul></div>
+  </div>
+  <p class="small r">One-time setup from AED 5,000. 8 hours of Arabic a month included in every plan.</p>
+  <div class="trial r">Try it 14 days for <b>AED 1,000</b>, credited to your first month.</div>
+  <div class="cta r"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Start the 14-day trial</a></div>
+</section>
+<section id="sf" class="auto">
+  <div class="k r">Questions</div>
+  <h2 class="r d1">Asked a lot.</h2>
+  <div class="faq r d2">
+    <details><summary>Will customers know it's an AI?</summary><p>If they ask, it always says so. It sounds natural and polite, and it never pretends to be a person.</p></details>
+    <details><summary>Does it replace my receptionist?</summary><p>No. It only picks up what your team can't get to: lunch, busy lines, after hours. Your receptionist stays with the customer in front of them.</p></details>
+    <details><summary>Does it speak Arabic?</summary><p>Yes. English and Arabic come in every plan, with 8 hours of Arabic a month included. Other languages are available on request.</p></details>
+    <details><summary>What if it can't answer something?</summary><p>It takes a message and passes it to your team straight away, so nothing gets lost.</p></details>
+    <details><summary>Do I need new phones or hardware?</summary><p>No new phones and no new hardware. We set everything up with you during onboarding.</p></details>
+    <details><summary>How does the trial work?</summary><p>14 days for AED 1,000. If you stay, the full AED 1,000 is credited to your first month.</p></details>
+    <details><summary>Does it work for my kind of business?</summary><p>If your business takes bookings or gets the same questions every day, yes. Clinics, car showrooms, immigration and visa services, salons, repair centres and more. We set it up around how you work.</p></details>
+    <details><summary>Can it sound like my business?</summary><p>Yes. You choose its name, and we set the tone, your services and your answers during setup.</p></details>
+  </div>
+</section>
+<section id="sc" class="end">
+  <h2 class="r">Ready when<br><span class="booked">your phone rings.</span></h2>
+  <div class="cta r d1"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business"><span class="d"></span>Chat on WhatsApp</a><a class="link" href="#s2">Hear the call again ↑</a></div>
+</section>
+</main>
+<footer><span>areesh · Dubai</span><span>Always says it's an AI, if asked.</span></footer>
+<script>
+// ---- liquid chrome (WebGL) ----
+const cv=document.getElementById('liquid');let gl=null;
+try{gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false})}catch(e){}
+const au=document.getElementById('au');let an=null,data=null,level=0;
+function setup(){if(an)return;try{const A=new (window.AudioContext||window.webkitAudioContext)();const s=A.createMediaElementSource(au);an=A.createAnalyser();an.fftSize=512;data=new Uint8Array(an.fftSize);s.connect(an);an.connect(A.destination);A.resume()}catch(e){}}
+let mx=.62,my=.45,tmx=.62,tmy=.45;addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth;tmy=1-e.clientY/innerHeight});
+if(!gl){document.documentElement.classList.add('fallback')}else{
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const fs=`precision highp float;uniform vec2 R;uniform float T,A,S;uniform vec2 M;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+float H(vec2 p){float t=T*.06;vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.4),fbm(p+3.*q+vec2(8.3,2.8)));
+ float d=length(p-M*vec2(R.x/R.y,1.)*.85);float rip=sin(d*14.-T*(2.+A*10.))*exp(-d*3.)*(.015+A*.12);
+ return fbm(p+1.6*r)+rip;}
+void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=uv*vec2(R.x/R.y,1.)*.85;p.y+=S*.5;
+ float e=.004;float c=H(p);vec3 N=normalize(vec3(H(p+vec2(e,0))-c,H(p+vec2(0,e))-c,e*(1.6-A*.6)));
+ vec3 V=vec3(0,0,1);vec3 r=reflect(-V,N);
+ float sky=r.y*.5+.5;float band=smoothstep(.5,.56,sky)-smoothstep(.6,.68,sky);
+ vec3 dark=vec3(.024,.031,.028);vec3 teal=vec3(.078,.827,.706);vec3 lime=vec3(.784,1.,.239);
+ vec3 env=mix(dark,vec3(.72,.78,.76),pow(sky,4.));env+=band*mix(teal,lime,smoothstep(-.3,.5,r.x))*.55;
+ float sp=pow(max(dot(r,normalize(vec3(.4,.6,.7))),0.),90.);env+=sp*vec3(1.)*.8;
+ float fres=pow(1.-max(N.z,0.),2.);vec3 col=mix(dark,env,.25+fres*1.2);
+ col+=A*teal*.08*fres;
+ float vig=smoothstep(1.1,.15,length((uv-vec2(.78,.72))*vec2(R.x/R.y*.8,1.)));col*=.12+.88*vig;
+ gl_FragColor=vec4(col,1.);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
+try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+const U={R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),A:gl.getUniformLocation(pr,'A'),S:gl.getUniformLocation(pr,'S'),M:gl.getUniformLocation(pr,'M')};
+const sc=Math.min(devicePixelRatio||1,1.5)*(innerWidth<700?.6:.75);
+function rs(){cv.width=innerWidth*sc;cv.height=innerHeight*sc;gl.viewport(0,0,cv.width,cv.height)}rs();addEventListener('resize',rs);
+const veil=document.getElementById('veil');const t0=performance.now();
+function fr(){const T=(performance.now()-t0)/1000;
+ if(an&&!au.paused){an.getByteTimeDomainData(data);let s=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;s+=v*v}level+=(Math.min(1,Math.sqrt(s/data.length)*5)-level)*.25}else level*=.93;
+ mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;const sy=scrollY/innerHeight;
+ veil.style.opacity=Math.min(.72,Math.max(0,sy*.9-.15));
+ gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,T);gl.uniform1f(U.A,level);gl.uniform1f(U.S,sy);gl.uniform2f(U.M,mx,my);
+ gl.drawArrays(gl.TRIANGLES,0,3);if(!document.hidden)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),400)}
+fr();}catch(e){document.documentElement.classList.add('fallback')}}
+// ---- the call ----
+const CAPS={"clinic": [[0, "Hello?", 0], [1.2, "Hi, is that Daniel?", 1], [5, "Bright Smile Dental. You asked about whitening.", 1], [12.8, "Yeah, go on.", 0], [15.7, "Have you had whitening before?", 1], [18.6, "No, first time.", 0], [20.3, "We start with a free check-up.", 1], [25.4, "How much is it?", 0], [28.1, "Saturday at eleven, or Monday evening?", 1], [34.1, "Saturday works.", 0], [35.8, "Done. I'll send it on WhatsApp.", 1], [40.3, "Are you a real person?", 0], [42.6, "I'm an AI assistant for the clinic.", 1], [48.3, "Ha. Fair enough.", 0], [51, "See you Saturday.", 1]], "car": [[0.0, "Hello?", 0], [1.1, "Hi, is that James?", 1], [3.3, "Yes, speaking.", 0], [5.6, "Hi James, it's Sophie from the showroom.", 1], [13.5, "Oh, yeah.", 0], [16.0, "It is.", 1], [19.3, "Yeah, maybe.", 0], [22.3, "Our sales team will go through the price and finance options with you in person.", 1], [30.5, "Tomorrow at six works.", 0], [33.3, "Done.", 1], [38.5, "Wait, are you a real person?", 0], [41.4, "I'm an AI assistant for the showroom.", 1], [46.3, "Ha. Okay, cool. Thanks.", 0], [48.8, "Thanks James.", 1]], "visa": [[0.0, "Hello?", 0], [1.2, "Hi, is that Priya?", 1], [2.9, "Yes, speaking.", 0], [4.9, "Hi Priya, it's Sophie, following up on your enquiry about a family visa last night.", 1], [11.6, "Yes, go ahead.", 0], [13.7, "Great.", 1], [17.3, "My husband and my son.", 0], [20.1, "Thank you.", 1], [29.2, "Ten is good.", 0], [30.7, "Done.", 1], [36.9, "Sorry, am I talking to a real person?", 0], [40.2, "I'm an AI assistant for the office.", 1], [46.6, "Oh, okay.", 0], [49.6, "Thanks Priya.", 1]], "salon": [[0.0, "Hello?", 0], [1.2, "Hi, is that Maya?", 1], [2.9, "Yes?", 0], [4.0, "Hi Maya, it's Sophie from the salon.", 1], [10.6, "Oh yes!", 0], [15.8, "Usually around three hours, depending on your hair.", 1], [23.2, "Saturday at eleven.", 0], [25.6, "Lovely, you're booked for Saturday at eleven.", 1], [31.5, "Wait, is this a real person?", 0], [34.1, "I'm an AI assistant for the salon.", 1], [39.0, "Haha, okay.", 0], [41.9, "Thanks Maya.", 1]]},SRC={"clinic": "/demo.mp3", "car": "/demo-car.mp3", "visa": "/demo-visa.mp3", "salon": "/demo-salon.mp3"};let caps=CAPS.clinic;
+const cap=document.getElementById('cap');au.addEventListener('timeupdate',()=>{let c=null;for(const k of caps)if(au.currentTime>=k[0])c=k;if(c){cap.textContent=c[1];cap.className='cap'+(c[2]?' s':'')}});
+const pb=document.getElementById('pb'),pi=document.getElementById('pi'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
+const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+function ui(){const on=!au.paused;pb.classList.toggle('on',on);pi.innerHTML=on?PAUSE:PLAY;snd.classList.toggle('on',on);sndt.textContent=on?'Sound on':'Sound off'}
+function toggle(){setup();au.paused?au.play():au.pause()}
+pb.onclick=toggle;snd.onclick=toggle;au.onplay=ui;au.onpause=ui;au.onended=()=>{ui();cap.textContent=''};
+function setCall(k){au.pause();au.src=SRC[k];caps=CAPS[k];cap.textContent='';document.querySelectorAll('.ctabs button').forEach(x=>x.classList.toggle('on',x.dataset.k===k))}
+document.querySelectorAll('.ctabs button').forEach(x=>x.onclick=()=>setCall(x.dataset.k));setCall('visa');
+// ---- rotating word ----
+const rot=document.getElementById('rot'),words=['consultation.'];let wi=0;
+if(words.length>1&&!location.search.includes('shot'))setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},350)},2600);
+// ---- chat ----
+const CH=[
+[['p','Hi, do you do Invisalign? How much?','11:08 pm'],['a','Hi! Yes we do. The price depends on your teeth, so it starts with a consultation with our orthodontist. Tomorrow at 5 pm or Saturday at 11 am?','11:08 pm'],['p','Saturday',''],['a','Booked ✓ Saturday, 11 am. I\'ll send you a reminder on Friday evening.','11:09 pm']],
+[['p','Hi, is the white SUV from your ad still available? Can I test drive it?','10:52 pm'],['a','Hi! Yes, it\'s still available. I can book you a test drive. Tomorrow at 6 pm or Saturday morning?','10:52 pm'],['p','Tomorrow 6',''],['a','Booked ✓ Tomorrow, 6 pm. I\'ll send you the location and a reminder an hour before.','10:53 pm']],
+[['p','Hi, I want to apply for a family visa. What documents do I need?','11:31 pm'],['a','Hi! It depends on your situation, so one of our advisers will go through it with you. Tomorrow at 10 am or 4 pm?','11:31 pm'],['p','10 am',''],['a','Booked ✓ Tomorrow, 10 am. I\'ve sent you a short checklist so you can bring the right papers.','11:32 pm']],
+[['p','Hi, do you have anything for balayage this weekend?','11:47 pm'],['a','Hi! Yes. It takes about three hours, depending on your hair. Saturday at 11 am or Sunday at 2 pm?','11:47 pm'],['p','Saturday',''],['a','Booked ✓ Saturday, 11 am. I\'ll send you a reminder the day before.','11:48 pm']]];
+const box=document.getElementById('msgs');let tok=0;
+function showChat(i,instant){const my=++tok;box.innerHTML='';CH[i].forEach((m,k)=>{const d=document.createElement('div');d.className='msg '+m[0];d.textContent=m[1];if(m[2]){const t=document.createElement('small');t.textContent=m[2];d.appendChild(t)}box.appendChild(d);if(instant)d.classList.add('in');else setTimeout(()=>{if(my===tok)d.classList.add('in')},300+k*900)})}
+document.querySelectorAll('#chat .tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#chat .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showChat(+b.dataset.c)});
+const ch=document.getElementById('chat');document.querySelectorAll('.tabs button[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c==='2'));
+if(location.search.includes('shot'))showChat(2,true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();showChat(2)}},{threshold:.3}).observe(ch);
+// ---- reveal ----
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');document.body.classList.add('on')}}),{threshold:.15});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));setTimeout(()=>{document.querySelectorAll('#s0 .r').forEach(el=>el.classList.add('in'));document.body.classList.add('on')},300);
+if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot');document.querySelectorAll('.msg').forEach(m=>m.classList.add('in'))}
+</script></body></html>
