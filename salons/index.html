@@ -261,7 +261,7 @@ function fr(){const T=(performance.now()-t0)/1000;
  gl.drawArrays(gl.TRIANGLES,0,3);if(!document.hidden)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),400)}
 fr();}catch(e){document.documentElement.classList.add('fallback')}}
 // ---- the call ----
-const caps=[[0.0, "Hello?", 0], [1.2, "Hi, is that Maya?", 1], [2.9, "Yes?", 0], [4.0, "Hi Maya, it's Sophie from the salon.", 1], [10.6, "Oh yes!", 0], [15.8, "Usually around three hours, depending on your hair.", 1], [23.2, "Saturday at eleven.", 0], [25.6, "Lovely, you're booked for Saturday at eleven.", 1], [31.5, "Wait, is this a real person?", 0], [34.1, "I'm an AI assistant for the salon.", 1], [39.0, "Haha, okay.", 0], [41.9, "Thanks Maya.", 1]];
+const caps=[[0.0, "Hello?", 0], [0.9, "Hi, is that Maya?", 1], [2.6, "Yes?", 0], [4.3, "Hi Maya, it's Sophie from the salon.", 1], [10.9, "Oh yes!", 0], [15.1, "Usually around three hours, depending on your hair.", 1], [22.5, "Saturday at eleven.", 0], [24.5, "Lovely, you're booked for Saturday at eleven.", 1], [30.4, "Wait, is this a real person?", 0], [32.9, "I'm an AI assistant for the salon.", 1], [37.8, "Haha, okay.", 0], [41.0, "Thanks Maya.", 1]];
 const cap=document.getElementById('cap');au.addEventListener('timeupdate',()=>{let c=null;for(const k of caps)if(au.currentTime>=k[0])c=k;if(c){cap.textContent=c[1];cap.className='cap'+(c[2]?' s':'')}});
 const pb=document.getElementById('pb'),pi=document.getElementById('pi'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
 const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
