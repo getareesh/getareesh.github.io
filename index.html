@@ -59,9 +59,54 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;pa
 #s0 h1{text-shadow:0 2px 40px rgba(6,8,7,.6)}
 .hint{position:absolute;right:clamp(22px,7vw,120px);bottom:14vh;font:400 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);writing-mode:vertical-rl}
 @media(max-width:700px){.nav .hide{display:none}.hint{display:none}}
+
+section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:56px}}
+.phone{width:min(360px,100%);margin-left:auto;border-radius:34px;padding:22px 18px 26px;background:rgba(14,22,20,.72);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 120px rgba(0,0,0,.5)}
+@media(max-width:860px){.phone{margin:0}}
+.ph-top{display:flex;justify-content:space-between;font:400 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;padding:0 6px 16px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:16px}
+.msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;margin:8px 0;opacity:0;transform:translateY(10px);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.msg.in{opacity:1;transform:none}
+.msg.p{background:#1d2725;color:var(--ink);border-bottom-left-radius:6px}
+.msg.a{background:linear-gradient(135deg,#14d3b4,#7fe08a);color:#04110d;margin-left:auto;border-bottom-right-radius:6px}
+.msg small{display:block;font-size:10.5px;opacity:.6;margin-top:3px}
+.tag{display:inline-block;margin-top:14px;font:400 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:9vh}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:48px}}
+.steps div{border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
+.steps i{font:normal 400 12px "JetBrains Mono",monospace;color:var(--teal);letter-spacing:.15em}
+.steps b{display:block;font:500 clamp(26px,2.6vw,36px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:18px 0 12px}
+.steps span{color:var(--mut);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8vh;max-width:1000px}
+.chips span{padding:14px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.12);font:500 clamp(15px,1.4vw,18px) "Space Grotesk";background:rgba(6,8,7,.4);transition:.3s}
+.chips span:hover{border-color:var(--teal);color:var(--teal)}
+.chips span.hl{border-color:rgba(200,255,61,.4);color:var(--lime)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8vh}
+@media(max-width:960px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:34px 30px;background:rgba(10,16,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column}
+.plan.best{border-color:rgba(20,211,180,.45);box-shadow:0 0 0 1px rgba(20,211,180,.15),0 30px 90px rgba(20,211,180,.08)}
+.plan .nm{font:400 12px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.plan.best .nm{color:var(--teal)}
+.plan .pr{font:500 clamp(36px,3.4vw,48px)/1 "Space Grotesk";letter-spacing:-.04em;margin:22px 0 6px}
+.plan .pr em{font-style:normal;font-size:.36em;color:var(--mut);letter-spacing:0}
+.plan ul{list-style:none;margin:22px 0 0;display:grid;gap:11px;color:#c3ccc9;font-size:15px}
+.plan li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:12px;vertical-align:middle}
+.small{margin-top:30px;color:var(--mut);font-size:14px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font:400 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(200,255,61,.3);border-radius:99px;padding:9px 16px;margin-bottom:30px}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.mid{font-size:clamp(38px,5.6vw,84px)}
+.faq{margin-top:7vh;max-width:900px;border-top:1px solid rgba(255,255,255,.1)}
+.faq details{border-bottom:1px solid rgba(255,255,255,.1)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:28px 0;font:500 clamp(19px,2vw,26px) "Space Grotesk";letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--teal);font-weight:400;transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:var(--mut);max-width:680px;padding:0 0 30px}
 </style></head><body>
 <canvas id="liquid"></canvas><div id="veil"></div><div class="grain"></div>
-<header class="top"><a class="logo" href="#"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic">WhatsApp</a></nav></header>
+<header class="top"><a class="logo" href="#"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><button id="snd" aria-label="Play the sample call"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic">WhatsApp</a></nav></header>
 <main>
 <section id="s0">
   <div class="k r">AI receptionist for clinics</div>
@@ -83,23 +128,76 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;pa
   <div class="cap" id="cap"></div>
   <audio id="au" src="demo.mp3" preload="auto"></audio>
 </section>
-<section id="s3">
+<section id="s3" class="auto">
   <div class="three">
     <div class="r"><b>Calls.</b><span>Picks up when your team can't. Lunch, busy lines, 11 pm.</span></div>
     <div class="r d1"><b>WhatsApp.</b><span>Answers questions and books, day and night.</span></div>
     <div class="r d2"><b class="booked" dir="rtl">العربية</b><span>English and Arabic in every plan.</span></div>
   </div>
 </section>
-<section id="s4">
+
+<section id="sw" class="auto">
+  <div class="split">
+    <div><div class="k r">11:08 pm, on WhatsApp</div><h2 class="r d1">Your clinic<br>is closed.<br><span class="booked">It isn't.</span></h2>
+    <p class="lead r d2">Late-night questions get answered in seconds, and the patient is booked before they find another clinic.</p></div>
+    <div class="phone r d1" id="chat">
+      <div class="ph-top"><span>Your clinic</span><span>online</span></div>
+      <div class="msg p">Hi, do you do Invisalign? How much?<small>11:08 pm</small></div>
+      <div class="msg a">Hi! Yes we do. The price depends on your teeth, so it starts with a consultation with our orthodontist. Tomorrow at 5 pm or Saturday at 11 am?<small>11:08 pm</small></div>
+      <div class="msg p">Saturday</div>
+      <div class="msg a">Booked ✓ Saturday, 11 am. I'll send you a reminder on Friday evening.<small>11:09 pm</small></div>
+      <span class="tag">Example conversation</span>
+    </div>
+  </div>
+</section>
+<section id="sh" class="auto">
+  <div class="k r">How it works</div>
+  <h2 class="r d1">Three steps.<br>That's it.</h2>
+  <div class="steps">
+    <div class="r"><i>01</i><b>We learn your clinic</b><span>Services, doctors, hours, prices, and how you like patients spoken to.</span></div>
+    <div class="r d1"><i>02</i><b>We connect it</b><span>Your calls and WhatsApp, set up with you. No new phones, no hardware.</span></div>
+    <div class="r d2"><i>03</i><b>It answers</b><span>Books the patient and sends your team a short summary of every conversation.</span></div>
+  </div>
+</section>
+<section id="sk" class="auto">
+  <div class="k r">What it handles</div>
+  <h2 class="r d1 mid">The questions your front desk<br>answers all day.</h2>
+  <div class="chips r d2"><span>New bookings</span><span>Reschedules</span><span>Price questions</span><span>Opening hours</span><span>Directions and parking</span><span>Which doctor is in</span><span>After-hours calls</span><span>Appointment reminders</span><span class="hl">Bring back patients who haven't returned</span><span>Anything else: it takes a message for your team</span></div>
+</section>
+<section id="s4" class="auto">
   <div class="k r">Your team</div>
   <h2 class="r d1">Your receptionist<br>stays.</h2>
   <p class="lead r d2">Areesh only catches what they miss, so they can look after the patient in front of them.</p>
 </section>
-<section id="s5" class="end">
+<section id="s5" class="auto">
+  <div class="badge r">Now onboarding our first clinics in Dubai</div>
   <div class="k r">Pricing</div>
-  <div class="price r d1"><em style="display:block;margin-bottom:14px">from</em>AED 3,000<em> / month</em></div>
-  <div class="trial r d2">Try it 14 days for <b>AED 1,000</b>, credited to your first month.</div>
-  <div class="cta r d3"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic"><span class="d"></span>Chat on WhatsApp</a></div>
+  <h2 class="r d1">Simple pricing.<br><span class="booked">No surprises.</span></h2>
+  <div class="plans">
+    <div class="plan r"><span class="nm">Starter</span><div class="pr">AED 3,000<em> / month</em></div><ul><li>Answers your calls</li><li>500 minutes a month</li><li>English and Arabic</li><li>Books patients and sends summaries</li></ul></div>
+    <div class="plan best r d1"><span class="nm">Growth · recommended</span><div class="pr">AED 5,500<em> / month</em></div><ul><li>Calls and WhatsApp</li><li>1,500 minutes a month</li><li>Patient inbox for your team</li><li>Brings back patients who haven't returned</li></ul></div>
+    <div class="plan r d2"><span class="nm">Multi-branch</span><div class="pr">Let's talk</div><ul><li>Every branch, one setup</li><li>Your own receptionist name and voice</li><li>Built around how your group works</li></ul></div>
+  </div>
+  <p class="small r">One-time setup from AED 5,000. 8 hours of Arabic a month included in every plan.</p>
+  <div class="trial r">Try it 14 days for <b>AED 1,000</b>, credited to your first month.</div>
+  <div class="cta r"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic"><span class="d"></span>Start the 14-day trial</a></div>
+</section>
+<section id="sf" class="auto">
+  <div class="k r">Questions</div>
+  <h2 class="r d1">Asked a lot.</h2>
+  <div class="faq r d2">
+    <details><summary>Will patients know it's an AI?</summary><p>If they ask, it always says so. It sounds natural and polite, and it never pretends to be a person.</p></details>
+    <details><summary>Does it replace my receptionist?</summary><p>No. It only picks up what your team can't get to: lunch, busy lines, after hours. Your receptionist stays with the patient in front of them.</p></details>
+    <details><summary>Does it speak Arabic?</summary><p>Yes. English and Arabic come in every plan, with 8 hours of Arabic a month included. Other languages are available on request.</p></details>
+    <details><summary>What if it can't answer something?</summary><p>It takes a message and passes it to your team straight away, so nothing gets lost.</p></details>
+    <details><summary>Do I need new phones or hardware?</summary><p>No new phones and no new hardware. We set everything up with you during onboarding.</p></details>
+    <details><summary>How does the trial work?</summary><p>14 days for AED 1,000. If you stay, the full AED 1,000 is credited to your first month.</p></details>
+    <details><summary>Can it sound like my clinic?</summary><p>Yes. You choose its name, and we set the tone, your services and your answers during setup.</p></details>
+  </div>
+</section>
+<section id="sc" class="end">
+  <h2 class="r">Ready when<br><span class="booked">your phone rings.</span></h2>
+  <div class="cta r d1"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20clinic"><span class="d"></span>Chat on WhatsApp</a><a class="link" href="#s2">Hear the call again ↑</a></div>
 </section>
 </main>
 <footer><span>areesh · Dubai</span><span>Always says it's an AI, if asked.</span></footer>
@@ -153,8 +251,10 @@ const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4
 function ui(){const on=!au.paused;pb.classList.toggle('on',on);pi.innerHTML=on?PAUSE:PLAY;snd.classList.toggle('on',on);sndt.textContent=on?'Sound on':'Sound off'}
 function toggle(){setup();au.paused?au.play():au.pause()}
 pb.onclick=toggle;snd.onclick=toggle;au.onplay=ui;au.onpause=ui;au.onended=()=>{ui();cap.textContent=''};
+// ---- chat ----
+const ch=document.getElementById('chat');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();ch.querySelectorAll('.msg').forEach((m,i)=>setTimeout(()=>m.classList.add('in'),400+i*900))}},{threshold:.3}).observe(ch);
 // ---- reveal ----
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');document.body.classList.add('on')}}),{threshold:.15});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));setTimeout(()=>{document.querySelectorAll('#s0 .r').forEach(el=>el.classList.add('in'));document.body.classList.add('on')},300);
-if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot')}
+if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot');document.querySelectorAll('.msg').forEach(m=>m.classList.add('in'))}
 </script></body></html>
