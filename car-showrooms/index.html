@@ -1,382 +1,337 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Areesh for car showrooms: every missed call, answered.</title>
-<meta name="description" content="The AI receptionist that answers the calls your showroom misses, day and night, in English and Arabic, and sends you every lead.">
-<meta property="og:title" content="Areesh for car showrooms">
-<meta property="og:description" content="The AI receptionist that answers the calls your showroom misses, day and night, in English and Arabic, and sends you every lead.">
-<meta property="og:image" content="https://getareesh.com/og-car-showrooms.jpg">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#060807">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#060807;--ink:#eef3f1;--mut:#7d8a87;--teal:#14d3b4;--lime:#c8ff3d;--red:#ff4d4d}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}body{color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-#liquid{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;transition:opacity 1.2s}
-.fallback #liquid{display:none}.fallback body{background:radial-gradient(80% 60% at 70% 30%,#12302a,#060807 70%)}
-#veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:#060807;opacity:0;transition:opacity .2s linear}
-.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main{position:relative;z-index:2}
-.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(22px,5vw,64px);mix-blend-mode:difference}
-.logo{display:flex;align-items:center;gap:9px;font:700 19px "Space Grotesk";letter-spacing:-.02em;color:#fff;text-decoration:none}
-.bars{display:flex;gap:3px;align-items:center}.bars i{width:3px;border-radius:2px;background:var(--teal)}.bars i:nth-child(even){background:var(--lime)}
-.nav{display:flex;gap:34px;align-items:center;font:400 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}.nav a,.nav button{color:#fff;text-decoration:none;background:none;border:0;font:inherit;letter-spacing:inherit;cursor:pointer;opacity:.8}.nav a:hover,.nav button:hover{opacity:1}
-#snd{display:flex;align-items:center;gap:9px}#snd i{display:flex;gap:2px;align-items:flex-end;height:10px}#snd i b{width:2px;height:3px;background:#fff;transition:height .2s}#snd.on i b{animation:eq .9s infinite ease-in-out}#snd.on i b:nth-child(2){animation-delay:.2s}#snd.on i b:nth-child(3){animation-delay:.4s}@keyframes eq{50%{height:10px}}
-.top a.wa{color:#fff;text-decoration:none;font:500 14px Inter;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:18vh clamp(22px,7vw,120px);position:relative}
-.k{font:400 12px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:28px}
-h1,h2{font-family:"Space Grotesk";font-weight:500;letter-spacing:-.045em;line-height:.95}
-h1{font-size:clamp(56px,11vw,168px)}h2{font-size:clamp(44px,8vw,120px)}
-.miss{color:#3c4543;position:relative;display:inline-block}
-.miss:after{content:"";position:absolute;left:0;top:54%;height:.07em;width:0;background:var(--red);transition:width 1.1s cubic-bezier(.7,0,.2,1) .5s}
-.on .miss:after{width:100%}.shot .miss:after{transition:none;width:100%}
-.booked{background:linear-gradient(90deg,var(--teal),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:520px;color:var(--mut);font-size:clamp(17px,1.5vw,20px);margin-top:44px}
-.cta{display:flex;gap:28px;align-items:center;margin-top:56px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:12px;color:#05110e;background:var(--ink);border-radius:99px;padding:17px 28px;font:500 15px Inter;text-decoration:none;transition:transform .3s,background .3s}
-.btn:hover{transform:translateY(-2px);background:var(--lime)}.btn .d{width:8px;height:8px;border-radius:50%;background:var(--teal)}
-.link{color:var(--ink);text-decoration:none;font:500 15px Inter;border-bottom:1px solid #2b3533;padding-bottom:3px;cursor:pointer}
-.clock{font:500 clamp(110px,24vw,360px)/.85 "Space Grotesk";letter-spacing:-.06em;color:var(--red)}
-.clock small{font-size:.22em;letter-spacing:-.02em;color:var(--mut);margin-left:.1em}
-.play{width:112px;height:112px;border-radius:50%;border:1px solid #2b3533;background:transparent;display:grid;place-items:center;cursor:pointer;margin-top:56px;transition:.4s}
-.play:hover{border-color:var(--teal);transform:scale(1.04)}.play svg{width:26px;fill:var(--ink)}
-.play.on{border-color:var(--teal);box-shadow:0 0 0 14px rgba(20,211,180,.06)}
-.cap{margin-top:26px;min-height:28px;font:500 clamp(18px,2vw,24px) "Space Grotesk";letter-spacing:-.01em;color:var(--ink)}
-.cap.s{color:var(--teal)}
-.three{display:grid;gap:7vh}
-.three div{display:flex;align-items:baseline;gap:4vw;flex-wrap:wrap}
-.three b{font:500 clamp(48px,8vw,124px)/.95 "Space Grotesk";letter-spacing:-.045em}
-.three span{color:var(--mut);max-width:300px}
-.price{font:500 clamp(48px,8vw,120px)/.95 "Space Grotesk";letter-spacing:-.045em}
-.price em{font-style:normal;color:var(--mut);font-size:.3em;letter-spacing:-.01em}
-.trial{margin-top:48px;color:var(--mut);max-width:460px}
-.trial b{color:var(--lime);font-weight:500}
-.end{align-items:flex-start}
-footer{position:relative;z-index:2;display:flex;justify-content:space-between;padding:40px clamp(22px,7vw,120px) 50px;color:var(--mut);font-size:13px}
-.r{opacity:0;transform:translateY(40px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.r.in{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
-/* HTML-in-canvas hero (progressive enhancement) */
-#hc{display:none;width:100%;height:clamp(260px,36vw,440px)}
-.hic #hc{display:block}.hic #h1dom{display:none}
-@media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Areesh for car showrooms: the AI receptionist that answers when you can’t</title>
+<meta name="description" content="Areesh answers the calls your showroom can’t, day and night, in English and Arabic, and sends you the lead. Hear a demo call.">
+<link rel="canonical" href="https://getareesh.com/car-showrooms/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Areesh"><meta property="og:title" content="Areesh for car showrooms: the AI receptionist that answers when you can’t"><meta property="og:description" content="Areesh answers the calls your showroom can’t, day and night, in English and Arabic, and sends you the lead. Hear a demo call."><meta property="og:url" content="https://getareesh.com/car-showrooms/"><meta property="og:image" content="https://getareesh.com/v4/og/car-showrooms.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06110e"><link rel="icon" href="/v4/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/v4/icon-180.png">
+<link rel="preload" href="/v4/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/v4/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Grotesk;src:url(/v4/fonts/grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:Inter;src:url(/v4/fonts/inter.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:Readex;src:url(/v4/fonts/readex-arabic.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}:root{--night:#06110e;--pine:#0d211b;--edge:#1f3a32;--ink:#ecf5f1;--soft:#9db3ab;--teal:#14d3b4;--lime:#c8ff3d;--red:#ff6a5c;--day:#eef6f2;--paper:#fff;--dink:#08211b;--dsoft:#47615a;--dteal:#08705f;--dedge:#cfe0d9;--gut:clamp(20px,5.4vw,84px);--max:1240px;--gap:clamp(88px,12vw,168px)}[hidden]{display:none!important}*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{background:var(--night);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}body{font:400 17px/1.55 Inter,Readex,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,.sel{-webkit-user-select:text;user-select:text}h1,h2,h3,.dis{font-family:Grotesk,Readex,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}h2{font-size:clamp(34px,4.9vw,68px)}h3{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em;line-height:1.2}p{max-width:58ch;text-wrap:pretty}a{color:inherit}ul,ol{list-style:none;padding:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}.wrap{max-width:calc(var(--max) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}.soft{color:var(--soft)}.day{background:var(--day);color:var(--dink)}.day .soft{color:var(--dsoft)}.day :focus-visible{outline-color:var(--dteal)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:600;font-size:16px;text-decoration:none;background:var(--ink);color:var(--night);transition:background .2s}.btn:hover{background:#fff}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--soft)}.day .btn{background:var(--dink);color:var(--day)}.day .btn:hover{background:#000}.day .btn.line{background:none;color:var(--dink);box-shadow:inset 0 0 0 1.5px var(--dedge)}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:#fff;color:#000;padding:10px 16px}header.top{position:absolute;inset:0 0 auto;z-index:4}header.top .wrap{display:flex;align-items:center;gap:32px;height:84px;position:relative}.logo{display:flex;align-items:center;gap:10px;font:500 23px Grotesk;letter-spacing:-.03em;text-decoration:none;margin-right:auto}.logo i{display:flex;gap:3px;align-items:center}.logo b{width:3.5px;border-radius:2px;background:var(--teal)}.logo b:nth-child(1){height:9px}.logo b:nth-child(2){height:18px}.logo b:nth-child(3){height:12px}.logo b:nth-child(4){height:20px}.links{display:flex;gap:30px}.links a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}.links a:hover{color:var(--teal)}.links [aria-current]{box-shadow:inset 0 -2px 0 currentColor}header.top .btn{min-height:44px;padding:0 18px;font-size:15px}.menu{display:none}.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;align-content:center;gap:7px;margin-right:-8px;padding:0 8px}.menu summary::-webkit-details-marker{display:none}.menu summary i{height:2px;border-radius:1px;background:currentColor;transition:transform .2s}.menu[open] summary i:first-child{transform:translateY(4.5px) rotate(45deg)}.menu[open] summary i:last-child{transform:translateY(-4.5px) rotate(-45deg)}.menu nav{position:absolute;left:var(--gut);right:var(--gut);top:68px;background:var(--day);color:var(--dink);border-radius:20px;padding:10px 22px;display:grid;box-shadow:0 18px 50px rgba(3,9,7,.35)}.menu nav a{padding:15px 0;font:500 21px/1.2 Grotesk;letter-spacing:-.02em;text-decoration:none}.menu nav a+a{border-top:1px solid var(--dedge)}.office{background:var(--day)}.office header.top{color:var(--dink)}.office header.top .btn{background:var(--dink);color:var(--day)}.office header.top .btn:hover{background:#000}.office .links a:hover{color:var(--dteal)}.office .logo b{background:var(--dteal)}.office footer .logo b{background:var(--teal)}.office .menu nav{background:var(--dink);color:var(--day)}.office .menu nav a+a{border-color:var(--edge)}.office .skip:focus{background:var(--dink);color:#fff}.office h1{font-size:clamp(44px,7.200vw,104px);max-width:12em}.office main{background:var(--day)}.open{padding:clamp(128px,15vw,200px) 0 clamp(40px,5vw,72px)}.open p{font-size:clamp(18px,1.500vw,21px);margin-top:24px;max-width:46ch;color:var(--dsoft)}.sec{padding-top:var(--gap)}.sec>.wrap>h2+*{margin-top:clamp(30px,3.600vw,52px)}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--dink)}.cols>div{padding:26px clamp(18px,2.400vw,36px) 8px;border-left:1px solid var(--dedge)}.cols>div:first-child{padding-left:0;border:0}.cols>div:last-child{padding-right:0}.cols h3{font-size:clamp(24px,2.300vw,32px);letter-spacing:-.03em}.cols .amt{font:500 clamp(31px,3.300vw,48px)/1.05 Grotesk;letter-spacing:-.04em;margin-top:16px}.cols .per{color:var(--dsoft);margin-top:6px}.cols .who{margin-top:18px}.cols .fit{color:var(--dteal)}.tick{margin-top:20px}.tick li{padding:12px 0;border-top:1px solid var(--dedge);display:flex;gap:12px;align-items:baseline}.tick li:before{content:"";flex:0 0 15px;height:15px;position:relative;top:2px;background:var(--dteal);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}.trial .tick{margin-top:18px}.trial .tick li{border-color:var(--edge);color:#c5d6cf}.trial .tick li:before{background:var(--teal)}.trial .side{display:grid;gap:20px;justify-items:start;align-self:start}.trial p.amt{margin:0;color:var(--ink);font:500 clamp(44px,5.400vw,76px)/1 Grotesk;letter-spacing:-.045em}.facts{border-top:1.5px solid var(--dink)}.facts div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.700fr);gap:8px clamp(24px,5vw,88px);padding:22px 0;border-bottom:1px solid var(--dedge)}.facts dt{font:500 clamp(20px,1.800vw,24px)/1.3 Grotesk;letter-spacing:-.02em}.facts dd{margin:0;color:var(--dsoft)}.facts dd b{color:var(--dink);font-weight:600}.vs{width:100%;border-collapse:collapse;text-align:left}.vs th,.vs td{padding:18px 24px 18px 0;border-top:1px solid var(--dedge);vertical-align:top;font-weight:500}.vs tbody th{color:var(--dsoft);font-weight:400;width:27%}.vs thead th{border:0;font:500 clamp(22px,2.200vw,30px)/1.15 Grotesk;letter-spacing:-.03em;padding-bottom:20px}.vs thead td{border:0}.steps{counter-reset:n;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px clamp(18px,2.200vw,32px)}.steps li{counter-increment:n}.steps li:before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--dink);color:var(--day);font:500 19px Grotesk;margin-bottom:18px}.steps li:last-child:before{background:var(--lime);color:#16230a}.steps h3{margin-bottom:8px}.steps p{font-size:16px;color:var(--dsoft)}.earn{background:var(--dink);color:var(--ink);border-radius:26px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);gap:clamp(32px,5vw,88px)}.earn .soft{color:var(--soft)}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--pine);border-radius:16px;padding:5px;box-shadow:inset 0 0 0 1px var(--edge)}.seg button{min-height:46px;border-radius:12px;font-weight:500;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--night)}.earn :focus-visible{outline-color:var(--teal)}.earn .f{margin-top:28px}.earn .f>span,.earn .f>label{display:flex;justify-content:space-between;gap:16px;font-weight:500;margin-bottom:10px}.earn output{white-space:nowrap;font-variant-numeric:tabular-nums}.earn .sl{margin-top:0}.earn .sl::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--teal) var(--p,20%),var(--edge) var(--p,20%))}.earn .sl::-moz-range-track{background:var(--edge)}.earn .sl::-moz-range-progress{background:var(--teal)}.earn .sl::-webkit-slider-thumb{background:var(--ink)}.earn .sl::-moz-range-thumb{background:var(--ink)}.earn .big{font:500 clamp(42px,5.400vw,76px)/1 Grotesk;letter-spacing:-.045em;color:var(--lime);font-variant-numeric:tabular-nums}.earn .bill{border-color:var(--edge)}.earn .bill div{border-color:var(--edge)}.earn .bill dt{color:var(--soft)}.shut{padding:var(--gap) 0;background:var(--night);color:var(--ink)}.shut .btn.pick{background:var(--teal);color:var(--night)}.shut .btn.pick:hover{background:#3be5c9}.shut .btn.line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}.shut .btn.line:hover{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}.shut h2{font-size:clamp(38px,6vw,84px)}.shut p{margin:22px 0 32px;color:#c5d6cf;font-size:clamp(17px,1.350vw,20px)}#call{position:relative;padding:clamp(100px,13vh,150px) 0 clamp(28px,3.4vw,52px);min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}#liquid{position:absolute;inset:0;width:100%;height:100%;opacity:.85;-webkit-mask:linear-gradient(#000 35%,transparent 92%);mask:linear-gradient(#000 35%,transparent 92%)}#call .wrap{position:relative;width:100%}h1{font-size:clamp(46px,min(8.1vw,12.4vh),116px);line-height:.98;letter-spacing:-.045em}h1 span{display:block}.under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;margin:clamp(18px,2.2vw,30px) 0 clamp(24px,2.8vw,38px)}.under p{font-size:clamp(17px,1.35vw,20px);color:#c5d6cf;max-width:50ch}.for{display:flex;flex-wrap:wrap;gap:4px;margin:0 -12px}.for button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:500;font-size:15.5px;color:var(--soft)}.for button:hover{color:var(--ink)}.for button[aria-pressed=true]{background:var(--pine);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}.stage{border-top:1px solid var(--edge);padding-top:22px}.bar{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;min-height:52px}.status{display:flex;justify-content:space-between;gap:20px;font:500 clamp(19px,1.8vw,25px)/1.25 Grotesk;letter-spacing:-.02em;align-items:baseline;flex:1}.status time{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}[data-state=missed] #say{color:var(--red)}.wave{position:relative;height:clamp(84px,min(10.5vw,17vh),148px);margin:20px 0 0}.wave canvas{width:100%;height:100%;display:block}.wave input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}.wave:focus-within{outline:3px solid var(--teal);outline-offset:4px;border-radius:8px}[data-state=ringing] .wave:focus-within{outline:0}.acts{display:flex;flex-wrap:wrap;gap:12px}.pick{background:var(--teal)}.pick:hover{background:#3be5c9}.live{display:none;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(28px,4vw,72px);margin-top:32px}[data-state=live] .live,[data-state=done] .live{display:grid}.talk{height:372px;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 56px);mask:linear-gradient(transparent,#000 56px);padding-top:56px;overscroll-behavior:contain}.talk::-webkit-scrollbar{display:none}.talk li{display:none;font:500 clamp(20px,1.95vw,27px)/1.28 Grotesk,Readex;letter-spacing:-.02em;padding:9px 0;color:var(--ink);opacity:.5;transition:opacity .4s}.talk li.said{display:block}.talk li.now{opacity:1}[data-state=done] .talk li{opacity:.86}.talk li small{display:block;font:500 14px/1.6 Inter;letter-spacing:0;color:var(--soft)}.talk li.a{color:var(--teal)}.lead{background:var(--day);color:var(--dink);border-radius:20px;padding:24px 26px 26px;align-self:start}.lead header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;min-height:32px}.lead dl{display:grid}.lead dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--dedge);min-height:51px}.lead dt{color:var(--dsoft);font-size:15px}.lead dd{font-weight:500;margin:0}.lead dd:empty:before{content:"";display:block;width:64%;height:8px;margin-top:9px;border-radius:4px;background:#dcebe4}.got{background:var(--lime);color:#16230a;border-radius:9px;padding:4px 11px;font-weight:600;font-size:14px;display:none}[data-state=done] .got{display:block}#name{padding:var(--gap) 0 0}.greet{font:500 clamp(29px,4.4vw,62px)/1.16 Grotesk,Readex;letter-spacing:-.035em;color:var(--teal);max-width:20em}.greet label{display:inline}.greet input{display:inline-block;max-width:100%;width:9.4em;background:none;border:0;border-bottom:3px solid var(--teal);border-radius:0;padding:0 .08em;color:var(--ink);font:inherit;letter-spacing:inherit;line-height:1.1;outline:0}.greet input::placeholder{color:#55736a;opacity:1}.greet input:focus{border-color:var(--ink)}#ruler{position:absolute;visibility:hidden;white-space:pre;max-width:none;left:0;top:0}#name{position:relative;overflow:hidden}#name .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:36px}#name h2{font:500 clamp(19px,1.8vw,25px)/1.3 Grotesk;letter-spacing:-.02em;margin-bottom:22px}#week{padding:var(--gap) 0}.wk{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.5fr);gap:clamp(36px,5vw,88px);align-items:start;margin-top:clamp(36px,4.5vw,64px)}.hours{display:flex;gap:14px;margin:0 0 20px}.hours label{flex:1;font-weight:500;font-size:15px;color:var(--soft)}select{display:block;width:100%;min-height:52px;margin-top:8px;padding:0 40px 0 16px;border-radius:14px;border:1.5px solid var(--edge);color:var(--ink);font-weight:500;-webkit-appearance:none;appearance:none;background:var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239db3ab' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center}.days{display:flex;gap:6px}.days button{flex:1;min-height:48px;border-radius:12px;font-weight:500;font-size:15px;color:var(--soft);box-shadow:inset 0 0 0 1.5px var(--edge)}.days button[aria-pressed=true]{background:var(--ink);color:var(--night);box-shadow:none}.grid{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:clamp(2px,.28vw,4px)}.grid i{aspect-ratio:1/1.25;border-radius:3px;background:var(--teal);transition:background .25s}.grid i.o{background:#234139}.grid span{font-size:13px;color:var(--soft);align-self:center}.grid .h{grid-column:span 6;padding-top:4px}.key{display:flex;gap:26px;margin-top:18px;font-size:15px;color:var(--soft)}.key span:before{content:"";display:inline-block;width:12px;height:14px;border-radius:3px;margin-right:9px;vertical-align:-2px;background:var(--teal)}.key span+span:before{background:#234139}#week h2 b{font-weight:500;font-variant-numeric:tabular-nums}.dawn{height:clamp(200px,32vw,440px);background:linear-gradient(var(--night),#0a2b24 26%,#1c6a5b 52%,#86cbb9 78%,var(--day))}#morning{padding:0 0 var(--gap)}.desk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,3.4vw,56px);grid-template-rows:auto auto;row-gap:22px;align-items:end;margin-top:clamp(32px,4vw,56px)}figure{margin:0;display:grid;grid-template-rows:subgrid;grid-row:span 2;align-items:end}figcaption{align-self:start;max-width:58ch}figcaption b{font:500 20px Grotesk;letter-spacing:-.02em;display:block;margin-bottom:3px}.case{background:var(--dink);border-radius:46px;padding:11px;box-shadow:0 30px 60px -30px rgba(8,33,27,.55)}.scr{background:#d3e6de;border-radius:36px;overflow:hidden;min-height:600px;display:flex;flex-direction:column}.pt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:17px 24px 13px;background:var(--day);font-size:14px;color:var(--dsoft)}.pt b{font:500 18px Grotesk;letter-spacing:-.02em;color:var(--dink)}.pt span:last-child{text-align:right}.scr ol{padding:14px 13px 16px;display:grid;gap:11px;margin-top:auto}.scr li{background:var(--paper);border-radius:6px 18px 18px 18px;padding:12px 15px 11px;font-size:15px;line-height:1.42}.scr li b{display:block;font:500 17.5px/1.22 Grotesk;letter-spacing:-.02em;margin-bottom:5px}.scr li p{color:var(--dsoft)}.scr li p+p{color:var(--dink);margin-top:5px;font-weight:500}.scr time{display:block;text-align:right;font-size:13px;color:var(--dsoft);margin-top:3px;font-variant-numeric:tabular-nums}.win{border-radius:18px;overflow:hidden;background:#f3f8f6;box-shadow:0 0 0 1px var(--dedge),0 30px 60px -30px rgba(8,33,27,.45)}.win img{display:block;width:100%;height:auto}.note{margin-top:22px;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,112px);margin-top:var(--gap)}.two li{padding:15px 0;border-top:1px solid var(--dedge);font-size:18px}.two h3{font-size:clamp(26px,2.7vw,38px);letter-spacing:-.03em;margin-bottom:20px}.two li{display:flex;gap:14px;align-items:baseline}.two li:before{content:"";flex:0 0 17px;height:17px;position:relative;top:3px;background:var(--dteal);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}.yes{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 9.800l4.500 4.700L16 3.800' fill='none' stroke='%23000' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.no{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.500 3.500l11 11m0-11l-11 11' fill='none' stroke='%23000' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E")}.two .no li:before{background:#b3372b}#arabic{padding-bottom:var(--gap)}.arab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(36px,6vw,112px);align-items:start}.arab>div{position:sticky;top:60px}.arab p{margin-top:18px}.small{font-size:15px}.play{margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}.play canvas{width:100%;height:56px;display:block}.play time{font-variant-numeric:tabular-nums;color:var(--dsoft);font-size:15px}.arab ol{display:grid;gap:13px}.arab li{justify-self:start;max-width:86%;font:500 clamp(17px,1.350vw,19.5px)/1.75 Readex,sans-serif;text-align:right;background:var(--paper);border-radius:20px 20px 6px 20px;padding:11px 18px 12px;transition:opacity .3s,box-shadow .3s;direction:rtl}.arab li small{display:block;direction:ltr;text-align:left;font:400 15px/1.45 Inter;color:var(--dsoft);margin-top:3px}.arab li.a{justify-self:end;background:var(--dink);color:#7fe9d6;border-radius:20px 20px 20px 6px}.arab li.a small{color:#b9cdc5}.arab ol.on li{opacity:.42}.arab ol.on li.now{opacity:1}#fits{padding-bottom:var(--gap)}.ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,3.400vw,46px)}.ways button{min-height:48px;padding:0 18px;border-radius:14px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--dedge)}.ways button[aria-pressed=true]{background:var(--dink);color:var(--day);box-shadow:none}.route{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(36px,4vw,56px)}.route li{position:relative;padding-right:24px}.route li+li:before,.route li+li:after{content:"";position:absolute;top:43px;right:calc(100% - 0px);width:calc(100% - 88px);height:3px;border-radius:2px;background:var(--dedge)}.route li+li:after{background:var(--dink);transform:scaleX(0);transform-origin:left;transition:transform .5s ease-in-out}.dot{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--dedge);color:var(--dsoft);transition:background .3s,color .3s,box-shadow .3s}.dot svg{width:34px;height:34px}.dot i{display:flex;gap:4px;align-items:center}.dot b{width:4.5px;border-radius:3px;background:currentColor;height:14px}.dot b:nth-child(2){height:28px}.dot b:nth-child(3){height:19px}.dot b:nth-child(4){height:32px}.route h3{margin:18px 0 4px}.route p{font-size:16px;color:var(--dsoft)}.route li{transition:opacity .3s}.route li.off{opacity:.4}.route li:first-child .dot{background:var(--dink);color:var(--day);box-shadow:none}.route[data-at="2"] li:nth-child(2):after,.route[data-at="3"] li:nth-child(n+2):nth-child(-n+3):after,.route[data-at="4"] li:nth-child(n+2):after{transform:none}.route li.hit .dot{background:var(--dink);color:var(--day);box-shadow:none}.route li.ph.miss .dot{background:#ffe3df;color:#b3372b;box-shadow:inset 0 0 0 2px #e79a91}.route li.ar.hit .dot{background:var(--teal);color:var(--night)}.route li.ld.hit .dot{background:var(--lime);color:#16230a}.say2{font:500 clamp(20px,1.900vw,26px)/1.3 Grotesk;letter-spacing:-.02em;margin-top:clamp(30px,3.400vw,48px);min-height:1.3em}.fitnote{margin-top:10px}#start{padding-bottom:var(--gap)}.plan{margin-top:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--dink)}.plan li{padding:20px 28px 0 0;position:relative}.plan li:before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--dink)}.plan li:last-child:before{background:var(--dteal);box-shadow:0 0 0 5px var(--day),0 0 0 6.5px var(--dteal)}.pic{height:138px;margin-bottom:20px;display:flex;align-items:center}.pic ul{background:var(--paper);border-radius:14px;padding:10px 16px;font-size:14.5px;font-weight:500;width:min(100%,214px);box-shadow:0 0 0 1px var(--dedge)}.pic ul li{padding:4.5px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;position:static}.pic ul li:before{display:none}.chk li:after{content:"";width:16px;height:16px;background:var(--dteal);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 9.800l4.500 4.700L16 3.800' fill='none' stroke='%23000' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 9.800l4.500 4.700L16 3.800' fill='none' stroke='%23000' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}.rep li:after{content:"";width:44px;height:7px;border-radius:4px;background:var(--dteal)}.rep li:nth-child(2):after{width:40px}.rep li:nth-child(3):after{width:34px}.rep li:nth-child(4):after{width:7px;background:#b3372b}.ear{display:flex;align-items:center;gap:5px;height:96px}.ear i{width:6px;border-radius:3px;background:var(--dink);height:20%}.ear i:nth-child(n+7){background:var(--dteal)}.ear i:nth-child(3n+2){height:62%}.ear i:nth-child(4n+1){height:38%}.ear i:nth-child(5n+4){height:92%}.ear i:nth-child(7n+3){height:50%}.cal{display:grid;grid-template-columns:repeat(7,22px);gap:7px}.cal i{height:36px;border-radius:7px;background:var(--dteal)}.cal i:last-child{background:var(--lime);box-shadow:inset 0 0 0 2px var(--dteal)}.plan b{display:block;font-weight:500;color:var(--dsoft);font-size:15px;margin-bottom:12px}.plan h3{margin-bottom:8px}.plan p{font-size:16px;color:var(--dsoft)}#prices{padding-bottom:var(--gap)}.est{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:start;margin-top:clamp(30px,3.6vw,52px)}.est label{font:500 clamp(20px,1.9vw,26px)/1.3 Grotesk;letter-spacing:-.02em;display:block}.est output{font-variant-numeric:tabular-nums}input[type=range].sl{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin-top:14px;cursor:pointer}.sl::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--dteal) var(--p,20%),var(--dedge) var(--p,20%))}.sl::-moz-range-track{height:6px;border-radius:3px;background:var(--dedge)}.sl::-moz-range-progress{height:6px;border-radius:3px;background:var(--dteal)}.sl::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--dink);margin-top:-12px;border:0}.sl::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--dink);border:0}.ans .big{font:500 clamp(34px,4.2vw,58px)/1.05 Grotesk;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.ans p{margin-top:10px}#month{display:block;width:100%;height:150px;margin-top:14px}.mkey{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;margin-top:14px}.mkey span+span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:var(--dteal)}.mkey span:last-child:before{background:var(--dink)}.bill{margin:20px 0 0;border-bottom:1px solid var(--dedge)}.bill div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--dedge)}.bill dt{color:var(--dsoft)}.bill dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}.ans .nudge{background:var(--paper);border-radius:14px;padding:14px 18px;margin-top:18px;font-weight:500}.note a,.lk{color:var(--dteal);font-weight:600}.tab{margin-top:clamp(44px,5vw,76px);width:100%;border-collapse:collapse;text-align:left}.tab th,.tab td{padding:17px 20px 17px 0;border-top:1px solid var(--dedge);vertical-align:top;font-weight:400}.tab thead th,.tab thead td{border-top:0;padding-bottom:22px}.tab tbody th{color:var(--dsoft);width:24%}.tab thead b{display:block;font:500 clamp(23px,2.2vw,31px)/1.15 Grotesk;letter-spacing:-.03em}.tab td{font-weight:500}.tab .fit{color:var(--dteal)}.trial{margin-top:clamp(40px,5vw,72px);background:var(--dink);color:var(--ink);border-radius:26px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px 48px;align-items:center}.trial h3{font-size:clamp(27px,3.1vw,44px);letter-spacing:-.035em;line-height:1.08}.trial p{margin-top:12px;color:var(--soft)}.trial .btn{background:var(--teal);color:var(--night)}.trial .btn:hover{background:#3be5c9}#questions{padding-bottom:var(--gap)}.qa{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,88px)}.qa details{border-top:1px solid var(--dedge)}.qa details:last-child{border-bottom:1px solid var(--dedge)}.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:21px 0;font:500 clamp(19px,1.7vw,23px)/1.3 Grotesk;letter-spacing:-.02em}.qa summary::-webkit-details-marker{display:none}.qa summary:after{content:"";flex:0 0 14px;height:14px;margin-top:8px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat}.qa details[open] summary:after{background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat}.ask{margin-top:22px}.ask a{font-weight:600;color:var(--dteal)}.qa details p{padding:0 40px 24px 0;color:var(--dsoft)}.dusk{height:clamp(160px,26vw,360px);background:linear-gradient(var(--day),#86cbb9 24%,#1c6a5b 52%,#0a2b24 78%,var(--night))}#end{padding:clamp(20px,4vw,60px) 0 var(--gap)}#end h2{font-size:clamp(44px,8.1vw,116px);line-height:.98;letter-spacing:-.045em}#end p{margin:26px 0 34px;font-size:clamp(17px,1.35vw,20px);color:#c5d6cf}footer{background:var(--night);border-top:1px solid var(--edge);padding:clamp(44px,5vw,72px) 0 40px;font-size:16px;color:var(--soft)}.fg{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:40px 32px;align-items:start}.fg h2{font:500 16px/1.4 Inter;letter-spacing:0;color:var(--ink);margin-bottom:8px}.fg nav,.fg [role=group]{display:grid;justify-items:start}.fg a:not(.logo),.fg button{display:inline-flex;align-items:center;gap:9px;min-height:40px;text-decoration:none;text-align:left;padding:0;white-space:nowrap}.fg a:hover,.fg button:hover{color:var(--ink)}.fg svg{width:20px;height:20px;flex:none}footer .logo{color:var(--ink);margin:0}.fb p{margin-top:14px;max-width:24ch}.fend{margin-top:clamp(34px,4vw,56px);padding-top:22px;border-top:1px solid var(--edge);max-width:none;font-size:15px}dialog{margin:auto;border:0;border-radius:24px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--day);color:var(--dink)}dialog::backdrop{background:rgba(3,9,7,.72)}.bk{padding:30px clamp(22px,5vw,36px) 32px}.bk h2{font-size:32px;padding-right:44px}.bk>p{margin:12px 0 22px;color:var(--dsoft)}.bk fieldset{border:0;padding:0;margin-bottom:20px}.bk legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.opts button{min-height:48px;border-radius:12px;font-weight:500;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--dedge)}.opts button[aria-pressed=true]{background:var(--dink);color:var(--day);box-shadow:none}.bk .btn{width:100%;background:var(--dink);color:var(--day)}.bk .btn:hover{background:#000}.bk .btn[aria-disabled=true]{opacity:.4;pointer-events:none}.bk .or{display:block;text-align:center;margin-top:16px;font-weight:500;color:var(--dteal)}.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:12px;font-size:28px;line-height:1}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:1080px){.links{display:none}.menu{display:block}header.top .wrap{gap:14px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:repeat(4,minmax(0,1fr))}.fb{grid-column:1/-1}}@media(max-width:900px){.under,.live,.wk,.two,.arab,.est,.qa,.trial,.earn{grid-template-columns:minmax(0,1fr)}.arab>div{position:static}.desk{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);border:0;gap:44px}.cols>div,.cols>div:first-child{border:0;border-top:1.5px solid var(--dink);padding:22px 0 0}.facts div{grid-template-columns:minmax(0,1fr)}.wk{gap:40px}.talk{height:264px}.live{margin-top:24px}.plan{grid-template-columns:1fr;border-top:0;border-left:1.5px solid var(--dink);margin-left:7px}.plan li{padding:0 0 34px 28px}.plan li:last-child{padding-bottom:0}.plan li:before{top:4px;left:-7px}header.top .wrap{height:72px}.tab,.tab tbody,.tab thead{display:block}.tab tr{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:4px 14px;border-top:1px solid var(--dedge);padding:16px 0}.tab thead tr{border:0;padding:0 0 10px}.tab thead td{display:none}.tab th,.tab td,.tab thead th{border:0;padding:0;font-size:15.5px}.tab tbody th{grid-column:1/-1;width:auto;font-size:15px}}@media(max-width:700px){.bar{flex-direction:column;align-items:stretch;gap:14px}.bar .acts{flex-wrap:nowrap}.bar .btn{flex:1 1 40%;padding:0 12px;white-space:nowrap}.bar .pick{flex-grow:1.5}.wave{height:76px;margin-top:16px}.live{margin-top:14px;gap:16px}.talk{height:158px;padding-top:26px;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}.talk li{font-size:19px;padding:5px 0}.lead{padding:14px 18px 12px;border-radius:18px}.lead header{margin-bottom:6px;min-height:30px}.lead dl div{grid-template-columns:78px 1fr;padding:8px 0;min-height:41px}.lead dd{font-size:16px;line-height:1.4}.key{flex-direction:column;gap:6px}.desk{display:block}.desk figure{display:block}.case{max-width:340px;margin:0 auto}figcaption{margin-top:20px}.crm{margin-top:44px}.scr{min-height:0}.ways{display:grid;grid-template-columns:1fr 1fr}.ways button{padding:0 8px;font-size:15.5px}.route{grid-template-columns:minmax(0,1fr);gap:30px}.route li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px;padding:0;align-content:center;min-height:64px}.dot{width:64px;height:64px;grid-row:1/3}.dot svg{width:26px;height:26px}.dot i{transform:scale(.8)}.route h3{margin:0;align-self:end}.route li+li:before,.route li+li:after{width:3px;height:30px;top:-30px;left:30.5px;right:auto}.route li+li:after{transform:scaleY(0);transform-origin:top}.play{grid-template-columns:minmax(0,1fr) auto}.play .btn{grid-column:1/-1}.arab li{max-width:92%}.vs,.vs tbody,.vs thead{display:block}.vs tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;border-top:1px solid var(--dedge);padding:16px 0}.vs thead tr{border:0;padding-top:0}.vs thead td{display:none}.vs th,.vs td,.vs thead th{border:0;padding:0}.vs tbody th{grid-column:1/-1;width:auto;font-size:15px}.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}}@media(max-width:560px){body{font-size:16.5px}#end .acts .btn{flex:1 1 100%}.for{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - 8px)}.for::-webkit-scrollbar{display:none}.for button{white-space:nowrap}.grid{grid-template-columns:30px repeat(24,minmax(0,1fr))}.grid i{border-radius:2px}#name .btn,#end .btn,.trial .btn,.play .btn,.shut .btn{width:100%}.steps{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}.steps li:before{grid-row:1/3;margin:0}.pic{height:auto;margin:4px 0 18px}#month{height:120px}#end .acts{gap:12px}.opts{grid-template-columns:repeat(2,1fr)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style><script data-goatcounter="https://getareesh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ig" viewBox="0 0 24 24"><rect x="2.9" y="2.9" width="18.2" height="18.2" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></symbol><symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.7 2h-3.4v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.4 6.4 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.8z"/></symbol><symbol id="hs" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M6.3 3.2h2.9l1.6 4.3-2 1.6a12.6 12.6 0 0 0 6.1 6.1l1.6-2 4.3 1.6v2.9a2.1 2.1 0 0 1-2.3 2.1A17 17 0 0 1 4.2 5.5a2.1 2.1 0 0 1 2.1-2.3z"/></symbol><symbol id="me" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.2 20.4c1-4 4-6 7.800-6s6.800 2 7.800 6"/></g></symbol><symbol id="msg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" d="M4 4.200h16v12H10.500L6 20v-3.800H4zM8 8.600h8M8 11.900h5"/></symbol></svg>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Areesh, home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>areesh</a>
+<nav aria-label="Main" class="links"><a href="#fits">How it works</a><a href="/plans/">Plans</a><a href="/agencies/">For agencies</a><a href="#questions">Questions</a></nav>
+<a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Areesh.">WhatsApp us</a>
+<details class="menu"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="#fits">How it works</a><a href="/plans/">Plans</a><a href="/agencies/">For agencies</a><a href="#questions">Questions</a></nav></details></div></header>
+<main id="main">
 
-#s0{min-height:100vh;justify-content:flex-end;padding-bottom:14vh}
-#s0 h1{text-shadow:0 2px 40px rgba(6,8,7,.6)}
-.hint{position:absolute;right:clamp(22px,7vw,120px);bottom:14vh;font:400 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);writing-mode:vertical-rl}
-@media(max-width:700px){.nav .hide{display:none}.hint{display:none}}
+<section id="call" data-state="ringing"><canvas id="liquid" aria-hidden="true"></canvas><div class="wrap">
+<h1><span id="now">The phone’s ringing.</span><span>Who’s answering your&nbsp;phone?</span></h1>
+<div class="under"><p><span id="why">Your team’s with customers. The phone rings anyway.</span> Areesh is an AI receptionist. It answers the calls your team can’t, in English and Arabic, and sends you the lead.</p>
+<div class="for" role="group" aria-label="Choose a business to hear"><button type="button" data-kind="real-estate" aria-pressed="false">Real estate</button><button type="button" data-kind="salons" aria-pressed="false">Salon</button><button type="button" data-kind="car-showrooms" aria-pressed="true">Car showroom</button><button type="button" data-kind="visa-services" aria-pressed="false">Visa services</button><button type="button" data-kind="other" aria-pressed="false">Home services</button></div></div>
+<div class="stage">
+<div class="bar"><div class="status"><span id="say" role="status">Someone’s calling your showroom about the white SUV in your ad.</span><time id="left"></time></div>
+<div class="acts"><button class="btn line" id="letring" type="button">Let it ring</button><button class="btn pick" id="answer" type="button">Let Areesh answer</button></div></div>
+<div class="wave"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="50" step="0.1" value="0" aria-label="Position in the demo call" disabled></div>
+<div class="live"><ol class="talk" id="talk" tabindex="0" aria-label="What’s being said"></ol>
+<div class="lead" id="lead"><header><h3 id="leadtitle">Writing it down</h3><span class="got">Ready for your team</span></header>
+<dl><div><dt>Name</dt><dd data-f="name"></dd></div><div><dt>Wants</dt><dd data-f="wants"></dd></div><div><dt>Details</dt><dd data-f="detail"></dd></div><div><dt>When</dt><dd data-f="when"></dd></div><div><dt>Next step</dt><dd data-f="next"></dd></div></dl></div></div>
+</div>
+<audio id="au" preload="none"></audio><audio id="ring" preload="none" src="/v4/audio/ring.mp3"></audio>
+</div></section>
 
-section.auto{min-height:auto;padding:16vh clamp(22px,7vw,120px)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
-@media(max-width:860px){.split{grid-template-columns:1fr;gap:56px}}
-.phone{width:min(360px,100%);margin-left:auto;border-radius:34px;padding:22px 18px 26px;background:rgba(14,22,20,.72);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 120px rgba(0,0,0,.5)}
-@media(max-width:860px){.phone{margin:0}}
-.ph-top{display:flex;justify-content:space-between;font:400 11px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;padding:0 6px 16px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:16px}
-.msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;margin:8px 0;opacity:0;transform:translateY(10px);transition:.6s cubic-bezier(.2,.7,.2,1)}
-.msg.in{opacity:1;transform:none}
-.msg.p{background:#1d2725;color:var(--ink);border-bottom-left-radius:6px}
-.msg.a{background:linear-gradient(135deg,#14d3b4,#7fe08a);color:#04110d;margin-left:auto;border-bottom-right-radius:6px}
-.msg small{display:block;font-size:10.5px;opacity:.6;margin-top:3px}
-.tag{display:inline-block;margin-top:14px;font:400 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:9vh}
-@media(max-width:860px){.steps{grid-template-columns:1fr;gap:48px}}
-.steps div{border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
-.steps i{font:normal 400 12px "JetBrains Mono",monospace;color:var(--teal);letter-spacing:.15em}
-.steps b{display:block;font:500 clamp(26px,2.6vw,36px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:18px 0 12px}
-.steps span{color:var(--mut);font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8vh;max-width:1000px}
-.chips span{padding:14px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.12);font:500 clamp(15px,1.4vw,18px) "Space Grotesk";background:rgba(6,8,7,.4);transition:.3s}
-.chips span:hover{border-color:var(--teal);color:var(--teal)}
-.chips span.hl{border-color:rgba(200,255,61,.4);color:var(--lime)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8vh}
-@media(max-width:960px){.plans{grid-template-columns:1fr}}
-.plan{border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:34px 30px;background:rgba(10,16,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column}
-.plan.best{border-color:rgba(20,211,180,.45);box-shadow:0 0 0 1px rgba(20,211,180,.15),0 30px 90px rgba(20,211,180,.08)}
-.plan .nm{font:400 12px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.plan.best .nm{color:var(--teal)}
-.plan .pr{font:500 clamp(36px,3.4vw,48px)/1 "Space Grotesk";letter-spacing:-.04em;margin:22px 0 6px}
-.plan .pr em{font-style:normal;font-size:.36em;color:var(--mut);letter-spacing:0}
-.plan ul{list-style:none;margin:22px 0 0;display:grid;gap:11px;color:#c3ccc9;font-size:15px}
-.plan li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:12px;vertical-align:middle}
-.small{margin-top:30px;color:var(--mut);font-size:14px}
-.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font:400 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);border:1px solid rgba(200,255,61,.3);border-radius:99px;padding:9px 16px;margin-bottom:30px}
-.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);animation:bl 1.6s infinite}
-@keyframes bl{50%{opacity:.25}}
-.mid{font-size:clamp(38px,5.6vw,84px)}
-.faq{margin-top:7vh;max-width:900px;border-top:1px solid rgba(255,255,255,.1)}
-.faq details{border-bottom:1px solid rgba(255,255,255,.1)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:28px 0;font:500 clamp(19px,2vw,26px) "Space Grotesk";letter-spacing:-.02em}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";color:var(--teal);font-weight:400;transition:transform .3s}
-.faq details[open] summary:after{transform:rotate(45deg)}
-.faq p{color:var(--mut);max-width:680px;padding:0 0 30px}
+<section id="name"><div class="wrap"><h2 class="soft">Now make it yours. Type your business name.</h2>
+<p class="greet">“Hello, this is the AI assistant for <label><span class="vh">Your business name</span><input id="biz" type="text" maxlength="40" placeholder="your business" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>. This call is transcribed so we can help you.”</p><span id="ruler" class="greet" aria-hidden="true"></span>
+<div class="row"><a class="btn" id="rec" href="https://wa.me/971564638117">Send me a free recording</a><p class="soft">Opens WhatsApp with the message written for you.</p></div></div></section>
 
-.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
-.tabs button{flex:1;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--mut);border-radius:99px;padding:8px 6px;font:400 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.3s;white-space:nowrap}
-.tabs button.on{background:var(--ink);color:#05110e;border-color:var(--ink)}
-#msgs{min-height:330px}
-#rot{display:inline-block;transition:opacity .35s,transform .35s}
-#rot.out{opacity:0;transform:translateY(.25em)}
-.who{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8vh}
-@media(max-width:1000px){.who{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.who{grid-template-columns:1fr}}
-.who div{border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:30px 26px;background:rgba(10,16,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.35s}
-.who div:hover{border-color:rgba(20,211,180,.45);transform:translateY(-4px)}
-.who i{font:normal 400 11px "JetBrains Mono",monospace;letter-spacing:.16em;color:var(--teal)}
-.who b{display:block;font:500 clamp(24px,2.2vw,30px)/1.1 "Space Grotesk";letter-spacing:-.03em;margin:16px 0 12px}
-.who span{color:var(--mut);font-size:15px}
-.more{margin-top:28px;color:var(--mut)}
+<section id="week"><div class="wrap"><h2>A week has 168 hours.<br>You’re open for <b id="openh">60</b>.</h2>
+<div class="wk"><div><div class="hours"><label>You open at<select id="open"></select></label><label>You close at<select id="close"></select></label></div><div class="days" id="days" role="group" aria-label="Days you’re open"></div>
+<p class="soft" style="margin-top:28px">Areesh covers the other <span id="shut">108</span>. While you’re open, it takes the calls nobody can get to.</p></div>
+<div><div class="grid" id="grid" role="img"></div><div class="key"><span>Areesh answers</span><span>Your team, with Areesh as backup</span></div></div></div></div></section>
 
-.strip{display:flex;flex-wrap:wrap;gap:10px 34px;padding:26px clamp(22px,7vw,120px);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);background:rgba(6,8,7,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:400 11.5px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#aab5b2}
-.strip span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--teal);margin-right:12px;vertical-align:middle}
-.dash{width:min(520px,100%);margin-left:auto;border-radius:26px;padding:22px;background:rgba(12,19,17,.78);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 120px rgba(0,0,0,.5)}
-@media(max-width:860px){.dash{margin:0}}
-.dash .ph-top{margin-bottom:8px}
-.row{display:flex;gap:14px;align-items:flex-start;padding:14px 6px;border-bottom:1px solid rgba(255,255,255,.05);opacity:0;transform:translateY(10px);transition:.7s cubic-bezier(.2,.7,.2,1)}
-.row.in{opacity:1;transform:none}.row:last-of-type{border-bottom:0}
-.row time{flex:0 0 64px;font:400 11px "JetBrains Mono",monospace;color:var(--mut);padding-top:3px}
-.row div{flex:1;font-size:14.5px;line-height:1.45}.row div small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.pill{flex:0 0 auto;font:400 10px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.14);color:#c3ccc9}
-.pill.t{border-color:rgba(20,211,180,.5);color:var(--teal)}.pill.l{background:var(--lime);border-color:var(--lime);color:#0a1404}
-.row.sum div{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 14px;color:#c3ccc9}
-.cmp{margin-top:8vh;max-width:1060px;border-top:1px solid rgba(255,255,255,.1)}
-.cmp>div{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr;gap:24px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1);align-items:baseline}
-.cmp b{font:500 clamp(17px,1.6vw,21px) "Space Grotesk";letter-spacing:-.01em}
-.cmp span{color:var(--mut);font-size:15px}.cmp em{font-style:normal;color:var(--ink);font-size:15px}
-.cmp em:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:10px;vertical-align:middle}
-.cmp .hd span,.cmp .hd em{font:400 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase}.cmp .hd em{color:var(--teal)}.cmp .hd em:before{display:none}
-@media(max-width:700px){.cmp>div{grid-template-columns:1fr 1fr;gap:8px 18px}.cmp b{grid-column:1/-1}}
-#bk{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(520px,calc(100vw - 32px));width:100%;margin:auto}
-#bk::backdrop{background:rgba(3,5,4,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.bkb{border-radius:28px;padding:32px 28px;background:#0c1311;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 140px rgba(0,0,0,.6)}
-.bkb h3{font:500 32px/1.05 "Space Grotesk";letter-spacing:-.03em;margin:14px 0 8px}
-.bkb p{color:var(--mut);font-size:15px}
-.bkb .lab{font:400 11px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--ink);border-radius:99px;padding:10px 15px;font:500 14px Inter;cursor:pointer;transition:.25s}
-.opts button:hover{border-color:var(--teal)}.opts button.on{background:var(--ink);color:#05110e;border-color:var(--ink)}
-.bkb .cta{margin-top:28px;gap:20px}.bkb .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
-.x{float:right;background:none;border:0;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
-footer{flex-wrap:wrap;gap:14px 40px}footer a{color:var(--mut);text-decoration:none;border-bottom:1px solid #2b3533}footer a:hover{color:var(--ink)}
+<div class="dawn" aria-hidden="true"></div>
+<div class="day">
+<section id="morning"><div class="wrap"><h2>9 am. This is waiting<br>for your team.</h2>
+<div class="desk"><figure class="phone"><div class="case"><div class="scr"><div class="pt"><span>9:00</span><b>Areesh</b><span>Example</span></div><ol id="inbox"></ol></div></div><figcaption><b>After every call</b><span class="soft">A short summary, by WhatsApp or email.</span></figcaption></figure>
+<figure class="crm"><div class="win"><picture id="crm"><source media="(max-width:1000px)" srcset="/v4/crm/car-showrooms-m.webp"><img src="/v4/crm/car-showrooms-d.webp" width="1680" height="1182" loading="lazy" alt="The Areesh CRM: today’s calls, messages ready to send and things to do."></picture></div><figcaption><b>On Growth</b><span class="soft">Every call is in your Areesh CRM too, with the reply written for you. These callers are made up.</span></figcaption></figure></div>
+<div class="two"><div><h3>What it does</h3><ul class="yes"><li>Says it’s an AI at the start of every call</li><li>Answers several calls at once</li><li>Gives your hours, services and prices</li><li>Takes the name, the request and a good time</li><li>Puts a caller through to your team when you want it to</li></ul></div>
+<div><h3>What it won’t do</h3><ul class="no"><li>Pretend to be a person</li><li>Guess a price, or promise a time that isn’t confirmed</li><li>Give legal, medical or money advice</li><li>Keep a sound recording of the call</li><li>Use your callers’ details for anything else</li></ul></div></div></div></section>
 
-.vid{margin-top:7vh;width:100%;max-width:1100px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px rgba(0,0,0,.5);background:#060807}
-.vid video{display:block;width:100%;height:auto}
-@media(max-width:700px){.vid{max-width:420px}}
+<section id="arabic"><div class="wrap arab"><div><h2>It answers in the caller’s language.</h2><p class="soft">English and Arabic come with every plan. Here’s a salon call in Arabic.</p>
+<div class="play"><button class="btn" id="arplay" type="button">Play the Arabic call</button><canvas id="arwave" aria-hidden="true"></canvas><time id="artime"></time></div><audio id="arau" preload="none" src="/v4/audio/arabic.mp3"></audio>
+<p class="soft small">It’s a script, and both voices are computer-made.</p></div>
+<ol id="artalk"><li class=a lang="ar">أهلاً، معك المساعد الذكي للصالون، ويتم تدوين المكالمة حتى نقدر نساعدك. كيف أقدر أخدمك؟<small lang="en">Hello, this is the salon’s AI assistant. This call is transcribed so we can help you. How can I help?</small></li><li lang="ar">السلام عليكم، كم سعر صبغة الشعر؟<small lang="en">Hello. How much is hair colour?</small></li><li class=a lang="ar">وعليكم السلام. سعر الصبغة يبدأ من 350 درهم. هل تودين حجز موعد؟<small lang="en">Hello. It starts at 350 dirhams. Would you like an appointment?</small></li><li lang="ar">أبغى موعد يوم الخميس العصر.<small lang="en">I’d like Thursday afternoon.</small></li><li class=a lang="ar">تمام، ممكن أعرف اسمك؟<small lang="en">Of course. What’s your name?</small></li><li lang="ar">اسمي نورة.<small lang="en">It’s Noura.</small></li><li class=a lang="ar">شكراً يا نورة. بوصل طلبك للفريق، وبيأكدون لك الموعد على هذا الرقم.<small lang="en">Thanks, Noura. I’ll pass that on, and the team will confirm with you on this number.</small></li><li lang="ar">شكراً، مع السلامة.<small lang="en">Thank you. Goodbye.</small></li><li class=a lang="ar">شكراً لاتصالك، مع السلامة.<small lang="en">Thank you for calling. Goodbye.</small></li></ol></div></section>
 
-#sv.vtop{min-height:0;padding:68px 0 0;display:block;background:#060807}
-#sv.vtop video{display:block;width:100%;height:auto;max-height:calc(100vh - 68px);object-fit:contain;background:#060807;cursor:pointer}
+<section id="fits"><div class="wrap"><h2>Your team gets first go<br>at every call.</h2>
+<div class="ways" role="group" aria-label="What happens when the phone rings"><button type="button" data-way="up" aria-pressed="false">Someone picks up</button><button type="button" data-way="none" aria-pressed="true">Nobody picks up</button><button type="button" data-way="busy" aria-pressed="false">The line’s busy</button><button type="button" data-way="shut" aria-pressed="false">You’re closed</button></div>
+<ol class="route" id="route" data-at="4"><li><span class="dot"><svg aria-hidden="true"><use href="#me"/></svg></span><h3>A customer</h3><p>Calls your usual number</p></li><li class="ph"><span class="dot"><svg aria-hidden="true"><use href="#hs"/></svg></span><h3>Your phone</h3><p id="w1">Rings a few times</p></li><li class="ar"><span class="dot"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i></span><h3>Areesh</h3><p id="w2">Answers and takes the details</p></li><li class="ld"><span class="dot"><svg aria-hidden="true"><use href="#msg"/></svg></span><h3>Your team</h3><p id="w3">Gets the summary and rings back</p></li></ol>
+<p class="say2" id="wsay" role="status">After a few rings, the call moves to Areesh.</p>
+<p class="soft fitnote">You keep your number and your phones, and you choose which calls go to Areesh. We set up the forwarding with you.</p></div></section>
 
-.top .logo{flex:0 0 auto;margin-right:24px}.nav a,.nav button{white-space:nowrap}
-@media(max-width:700px){.nav{gap:20px;font-size:11px;letter-spacing:.1em}.top{padding:20px 22px}}
-</style><script data-goatcounter="https://getareesh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
-<canvas id="liquid"></canvas><div id="veil"></div><div class="grain"></div>
-<header class="top"><a class="logo" href="/"><span class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:18px"></i></span>areesh</a><nav class="nav"><a class="hide" href="#s2">The call</a><a class="hide" href="#s5">Pricing</a><a class="hide" href="#sf">FAQ</a><a class="bko" href="#book">Book a call</a><button id="snd" aria-label="Play the sample call" style="display:none"><i><b></b><b></b><b></b></i><span id="sndt">Sound off</span></button><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20showroom">WhatsApp</a></nav></header>
-<main>
-<section id="sv" class="vtop"><video id="vd" autoplay muted loop playsinline preload="auto" data-n="car"></video></section>
-<section id="s0">
-  <div class="k r">AI receptionist for car showrooms</div>
-  <h1 class="r d1"><span class="miss">Missed call.</span><br><span class="booked">Booked <span id="rot">test drive.</span></span></h1>
-  
-  <p class="lead r d2">Areesh answers the calls your front desk can't get to, day and night, in English and Arabic, and sends you every lead.</p>
-  <div class="cta r d3"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20showroom"><span class="d"></span>Try it for 14 days</a><a class="link" href="#s2">Hear it answer ↓</a></div>
-  <div class="hint">Scroll</div>
-</section>
-<div class="strip"><span>Answers 24/7</span><span>English + العربية</span><span>Summary after every call</span><span>Set up for you</span><span>Always says it's an AI</span></div>
-<section id="s1">
-  <div class="k r">A test for today</div>
-  <div class="clock r d1">1:40<small>pm</small></div>
-  <p class="lead r d2">Call your own business at lunch and let it ring. Whatever your customer hears next is what we fix.</p>
-</section>
-<section id="s2">
-  <div class="k r">Hear it · demo call</div>
-  <h2 class="r d1">One minute.<br>One lead.</h2>
-  <button class="play r d2" id="pb" aria-label="Play the sample call"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button>
-  <div class="cap" id="cap"></div>
-  <audio id="au" src="/demo-car.mp3" preload="auto"></audio>
-</section>
-<section id="sp" class="auto">
-  <div class="split">
-    <div><div class="k r">What your team sees</div><h2 class="r d1 mid">The call ends.<br><span class="booked">The lead's in.</span></h2>
-    <p class="lead r d2">Every call is answered, written up and sent to your team with the next step. Nobody has to chase it.</p></div>
-    <div class="dash r d1" id="dash">
-      <div class="ph-top"><span>Today</span><span>areesh</span></div>
-      <div id="rows"></div>
-      <span class="tag">Example dashboard</span>
-    </div>
-  </div>
-</section>
-<section id="s3" class="auto">
-  <div class="three">
-    <div class="r"><b>Calls.</b><span>Picks up when your team can't. Lunch, busy lines, 11 pm.</span></div>
-    <div class="r d1"><b>Summaries.</b><span>Every call, written up and sent to you by WhatsApp or email.</span></div>
-    <div class="r d2"><b class="booked" dir="rtl">العربية</b><span>English and Arabic in every plan.</span></div>
-  </div>
-</section>
+<section id="start"><div class="wrap"><h2>You hear it before<br>your customers do.</h2>
+<ol class="plan"><li><b>First</b><div class="pic" aria-hidden="true"><ul class="chk"><li>Services</li><li>Prices</li><li>Hours</li><li>Who to pass calls to</li></ul></div><h3>We learn your business</h3><p>A short call about your services, prices, hours and the calls you miss.</p></li>
+<li><b>Once it’s built</b><div class="pic" aria-hidden="true"><div class="ear"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>You test it</h3><p>You ring it yourself, and nothing goes live until you say so. How long the set-up takes depends on what you need and how your phone line is connected.</p></li>
+<li><b>For 14 days</b><div class="pic" aria-hidden="true"><div class="cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3>It takes real calls</h3><p>We agree a target with you first, based on how many calls you get.</p></li>
+<li><b>Day 14</b><div class="pic" aria-hidden="true"><ul class="rep"><li>Calls received</li><li>Calls answered</li><li>Details taken</li><li>Mistakes</li></ul></div><h3>You see how it did</h3><p>If it hit the target, you carry on with the plan you picked. If it didn’t, the trial ends and you owe nothing more.</p></li></ol></div></section>
 
-<section id="sw" class="auto">
-  <div class="split">
-    <div><div class="k r">11:08 pm, on your WhatsApp</div><h2 class="r d1">Your showroom<br>is closed.<br><span class="booked">It isn't.</span></h2>
-    <p class="lead r d2">Late callers get answered in seconds, and the lead is on your phone before they ring someone else.</p></div>
-    <div class="phone r d1" id="chat">
-            <div class="ph-top"><span>Areesh</span><span>call summary</span></div>
-      <div id="msgs"></div>
-      <span class="tag">Example summary</span>
-    </div>
-  </div>
-</section>
-<section id="sh" class="auto">
-  <div class="k r">How it works</div>
-  <h2 class="r d1">Three steps.<br>That's it.</h2>
-  <div class="steps">
-    <div class="r"><i>01</i><b>We learn your business</b><span>Services, team, hours, prices, and how you like customers spoken to.</span></div>
-    <div class="r d1"><i>02</i><b>We connect it</b><span>Your calls, set up with you. No new phones, no hardware.</span></div>
-    <div class="r d2"><i>03</i><b>It answers</b><span>Takes the booking request and sends your team a short summary of every call.</span></div>
-  </div>
-</section>
-<section id="sk" class="auto">
-  <div class="k r">What it handles</div>
-  <h2 class="r d1 mid">The questions your front desk<br>answers all day.</h2>
-  <div class="chips r d2"><span>New bookings</span><span>Reschedules</span><span>Price questions</span><span>Opening hours</span><span>Directions and parking</span><span>After-hours calls</span><span class="hl">Several calls at once</span><span>Anything else: it takes a message for your team</span></div>
-</section>
-<section id="sd" class="auto">
-  <div class="k r">Why Areesh</div>
-  <h2 class="r d1 mid">Not another AI tool<br>you have to build.</h2>
-  <p class="lead r d2">Do-it-yourself AI voice platforms give you the parts. Areesh is a receptionist that's set up, trained and looked after for you.</p>
-  <div class="cmp r d2">
-    <div class="hd"><b></b><span>DIY AI platforms</span><em>Areesh</em></div>
-    <div><b>Setup</b><span>You build it, or pay a developer</span><em>We set it up with you</em></div>
-    <div><b>Arabic</b><span>Depends on what you build</span><em>English and Arabic in every plan</em></div>
-    <div><b>After the call</b><span>Yours to wire up</span><em>A summary by WhatsApp or email, every time</em></div>
-    <div><b>Bookings</b><span>Yours to wire up</span><em>Booking requests taken on every call</em></div>
-    <div><b>Pricing</b><span>Per minute in USD, plus extras</span><em>One monthly price in AED</em></div>
-    <div><b>Help</b><span>Docs and support tickets</span><em>A real person, on WhatsApp</em></div>
-  </div>
-</section>
-<section id="s4" class="auto">
-  <div class="k r">Your team</div>
-  <h2 class="r d1">Your receptionist<br>stays.</h2>
-  <p class="lead r d2">Areesh only catches what they miss, so they can look after the customer in front of them.</p>
-</section>
-<section id="s5" class="auto">
-    <div class="k r">Pricing</div>
-  <h2 class="r d1">Simple pricing.<br><span class="booked">No surprises.</span></h2>
-  <div class="plans">
-    <div class="plan r"><span class="nm">Starter</span><div class="pr">AED 3,000<em> / month</em></div><ul><li>500 minutes a month, about 150 calls</li><li>Summary and booking request after every call</li><li>English and Arabic</li><li>Areesh CRM as an add-on, from AED 1,000 a month</li></ul></div>
-    <div class="plan best r d1"><span class="nm">Growth · recommended</span><div class="pr"><em>From </em>AED 5,000<em> / month</em></div><ul><li>1,500 minutes a month, about 450 calls</li><li>Areesh CRM included: every call and lead logged</li><li>English and Arabic</li><li>Can connect to your own booking system or CRM</li></ul></div>
-    <div class="plan r d2"><span class="nm">Custom</span><div class="pr">Let's talk</div><ul><li>Several lines or branches</li><li>Minutes and features set to your volume</li><li>Areesh CRM included</li></ul></div>
-  </div>
-  <p class="small r">One-time setup from AED 3,500 for now, AED 5,000 later. Extra minutes are AED 2.5 each.</p>
-  <div class="trial r">Try it 14 days for <b>AED 1,000</b>, up to 300 minutes, credited in full to your first month. We agree a target with you before it starts.</div>
-  <div class="cta r"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20showroom"><span class="d"></span>Start the 14-day trial</a><a class="link bko" href="#book">Book a 15-min call</a></div>
-</section>
-<section id="sf" class="auto">
-  <div class="k r">Questions</div>
-  <h2 class="r d1">Asked a lot.</h2>
-  <div class="faq r d2">
-    <details><summary>Will customers know it's an AI?</summary><p>Yes. Every call opens by saying it's an AI assistant and that the call is transcribed. It sounds natural and polite, and it never pretends to be a person.</p></details>
-    <details><summary>Does it replace my receptionist?</summary><p>No. It only picks up what your team can't get to: lunch, busy lines, after hours. Your receptionist stays with the customer in front of them.</p></details>
-    <details><summary>Does it speak Arabic?</summary><p>Yes. English and Arabic come in every plan. Ask us about other languages.</p></details>
-    <details><summary>What if it can't answer something?</summary><p>It takes a message and passes it to your team straight away, so nothing gets lost.</p></details>
-    <details><summary>Do I need new phones or hardware?</summary><p>No new phones and no new hardware. We set everything up with you during onboarding.</p></details>
-    <details><summary>How does the trial work?</summary><p>14 days for AED 1,000, up to 300 minutes. We agree a target with you first, and you get a report on day 14: calls caught and bookings made. If you stay, the full AED 1,000 comes off your first month.</p></details>
-    <details><summary>What if we use more minutes than our plan?</summary><p>Extra minutes are AED 2.5 each, shown on your monthly invoice.</p></details>
-    <details><summary>Does it work for my kind of business?</summary><p>If your business takes bookings or gets the same questions every day, yes. Real estate agencies, property managers, salons, car showrooms, visa services, repair centres and more. We set it up around how you work.</p></details>
-    <details><summary>Can it sound like my business?</summary><p>Yes. We set the tone, your services and your answers during setup, and you approve what it says before it goes live.</p></details>
-  </div>
-</section>
-<section id="sc" class="end">
-  <h2 class="r">Ready when<br><span class="booked">your phone rings.</span></h2>
-  <div class="cta r d1"><a class="btn" href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20showroom"><span class="d"></span>Chat on WhatsApp</a><a class="link bko" href="#book">Book a 15-min call</a></div>
-</section>
+<section id="prices"><div class="wrap"><h2>What it costs</h2>
+<div class="est"><div><label for="perday">You miss about <output id="calls" for="perday">5 calls</output> a day</label><input class="sl" id="perday" type="range" min="1" max="30" value="5">
+<div class="mkey soft"><span>30 days, one mark per call</span><span id="k1">Included</span><span id="k2">Extra minutes</span></div><canvas id="month" aria-hidden="true"></canvas></div>
+<div class="ans" aria-live="polite"><p class="big" id="cost">AED 3,000 a month</p><dl class="bill" id="bill"></dl><p class="soft" id="why2"></p><p class="nudge" id="nudge" hidden></p></div></div>
+<table class="tab"><thead><tr><td></td><th scope="col"><b data-p="Starter">Starter</b></th><th scope="col"><b data-p="Growth">Growth</b></th><th scope="col"><b data-p="Custom">Custom</b></th></tr></thead><tbody>
+<tr><th scope="row">A month</th><td data-p="Starter">AED 3,000</td><td data-p="Growth">From AED 5,000</td><td data-p="Custom">Ask us</td></tr>
+<tr><th scope="row">Minutes included</th><td>500, about 150 calls</td><td>1,500, about 450 calls</td><td>Set to your volume</td></tr>
+<tr><th scope="row">Areesh CRM</th><td>From AED 1,000 more</td><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Your own booking system</th><td>No</td><td>Can connect</td><td>Ask us</td></tr>
+<tr><th scope="row">Several lines or branches</th><td>No</td><td>No</td><td>Yes</td></tr></tbody></table>
+<p class="note soft">Set-up is from AED 3,500, once. It goes up to AED 5,000 later. Extra minutes are AED 2.5 each. English and Arabic on every plan. <a href="/plans/">See everything in each plan</a></p>
+<div class="trial"><div><h3>Try it on your own calls for 14 days. AED 1,000.</h3><p>Up to 300 minutes. If you carry on, all of it comes off your first month.</p></div><button class="btn" type="button" data-book>Book a 15-minute call</button></div></div></section>
+
+<section id="questions"><div class="wrap qa"><div><h2>Questions</h2><p class="soft ask">Something else? Ask our team <a href="https://wa.me/971564638117?text=Hi%2C%20a%20question%20about%20Areesh%3A%20">on WhatsApp</a> or at <a class="sel" href="mailto:info@getareesh.com">info@getareesh.com</a>.</p></div><div>
+<details><summary>Will callers know it’s an AI?</summary><p>Yes. Every call opens by saying it’s an AI assistant and that the call is transcribed. If someone doesn’t want that, it ends the call politely and saves nothing they said.</p></details>
+<details><summary>Does it replace my receptionist?</summary><p>No. It takes the calls they can’t get to: busy lines, lunch, nights and weekends.</p></details>
+<details><summary>What if it doesn’t know the answer?</summary><p>It says so, takes a message, and your team rings back. It doesn’t guess.</p></details>
+<details><summary>Does it book people in?</summary><p>It takes the request with a day and time, and your team confirms it. On Growth it can connect to your own booking system.</p></details>
+<details><summary>Do I need new phones or a new number?</summary><p>No. You keep your number and your phones. We set it up with you.</p></details>
+<details><summary>How long does set-up take?</summary><p>It depends on what you need and how your phone line is connected. Once we’ve talked it through, we’ll tell you what to expect.</p></details>
+<details><summary>What happens to my callers’ details?</summary><p>They belong to you. We keep the name, the number, a written transcript and a summary, but no sound recording. The agreement tells you where it’s processed before you sign anything.</p></details>
+<details><summary>What if I go over my minutes?</summary><p>Extra minutes are AED 2.5 each and show on your monthly invoice. In the 14-day trial we stop and ask you first.</p></details>
+<details><summary>Are the calls on this page real?</summary><p>No. They’re scripts that show how Areesh works, and all the voices are computer-made. Your free recording uses your own business name.</p></details>
+<details><summary>Can I stop?</summary><p>Yes. It’s month to month, with 30 days’ notice.</p></details>
+</div></div></section>
+</div>
+<div class="dusk" aria-hidden="true"></div>
+<section id="end"><div class="wrap"><h2>Someone will call<br>tonight.</h2><p>Hear how Areesh would answer them as your business. The recording’s free.</p><div class="acts"><a class="btn pick" href="#name" id="toname">Make my recording</a><button class="btn line" type="button" data-book>Book a 15-minute call</button></div></div></section>
 </main>
-<dialog id="bk"><div class="bkb"><button class="x" id="bkx" aria-label="Close">×</button><div class="k" style="margin:0">15-minute call</div><h3>Pick a time that suits you.</h3><p>We'll show you Areesh set up for your business and answer your questions. Dubai time.</p>
-<div class="lab">Day</div><div class="opts" id="bkd"></div>
-<div class="lab">Time</div><div class="opts" id="bkt"></div>
-<div class="cta"><a class="btn" id="bkwa" aria-disabled="true" href="#"><span class="d"></span>Confirm on WhatsApp</a><a class="link" id="bkem" href="mailto:founder@getareesh.com">Or email us</a></div></div></dialog>
+<footer><div class="wrap"><div class="fg">
+<div class="fb"><a class="logo" href="/"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>areesh</a><p>The AI receptionist for businesses in the UAE.</p></div>
+<nav aria-labelledby="f1"><h2 id="f1">Areesh</h2><a href="/plans/">Plans and prices</a><a href="/agencies/">For agencies</a><a href="#questions">Questions</a></nav>
+<nav aria-labelledby="f2"><h2 id="f2">Made for</h2><a href="/real-estate/">Real estate</a><a href="/salons/">Salons</a><a href="/car-showrooms/">Car showrooms</a><a href="/visa-services/">Visa services</a></nav>
+<div role="group" aria-labelledby="f3"><h2 id="f3">Talk to us</h2><a class="sel" href="mailto:info@getareesh.com">info@getareesh.com</a><a class="sel" href="tel:+971564638117">+971 56 463 8117</a><a href="https://wa.me/971564638117">WhatsApp</a><button type="button" data-book>Book a call</button></div>
+<div role="group" aria-labelledby="f4"><h2 id="f4">Follow</h2><a href="https://www.instagram.com/getareesh/" target="_blank" rel="noopener" aria-label="Instagram, @getareesh"><svg aria-hidden="true"><use href="#ig"/></svg>@getareesh</a><a href="https://www.tiktok.com/@getareesh" target="_blank" rel="noopener" aria-label="TikTok, @getareesh"><svg aria-hidden="true"><use href="#tt"/></svg>@getareesh</a></div>
+</div><p class="fend">Dubai, UAE</p></div></footer>
 
-<footer><span>areesh · Dubai, UAE</span><span><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20showroom">WhatsApp</a> &nbsp; <a href="mailto:founder@getareesh.com">founder@getareesh.com</a></span><span>Always says it's an AI.</span></footer>
-<script>
-// ---- liquid chrome (WebGL) ----
-const cv=document.getElementById('liquid');let gl=null;
-try{gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false})}catch(e){}
-const au=document.getElementById('au');let an=null,data=null,level=0;
-function setup(){if(an)return;try{const A=new (window.AudioContext||window.webkitAudioContext)();const s=A.createMediaElementSource(au);an=A.createAnalyser();an.fftSize=512;data=new Uint8Array(an.fftSize);s.connect(an);an.connect(A.destination);A.resume()}catch(e){}}
-let mx=.62,my=.45,tmx=.62,tmy=.45;addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth;tmy=1-e.clientY/innerHeight});
-if(!gl){document.documentElement.classList.add('fallback')}else{
-const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-const fs=`precision highp float;uniform vec2 R;uniform float T,A,S;uniform vec2 M;
+<dialog id="bk" aria-labelledby="bkt1"><div class="bk"><button class="x" id="bkx" type="button" aria-label="Close">×</button><h2 id="bkt1">15 minutes with us</h2><p>We’ll show you Areesh set up for your business. Times are Dubai time.</p>
+<fieldset><legend>Day</legend><div class="opts" id="bkd"></div></fieldset><fieldset><legend>Time</legend><div class="opts" id="bkt"></div></fieldset>
+<a class="btn" id="bkwa" aria-disabled="true" href="#">Send on WhatsApp</a><a class="or" id="bkem" href="mailto:info@getareesh.com">Or send it by email</a></div></dialog>
+
+<script type="x-shader/x-fragment" id="fs">precision highp float;uniform vec2 R;uniform float T,A;uniform vec2 M;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
-float H(vec2 p){float t=T*.06;vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.4),fbm(p+3.*q+vec2(8.3,2.8)));
- float d=length(p-M*vec2(R.x/R.y,1.)*.85);float rip=sin(d*14.-T*(2.+A*10.))*exp(-d*3.)*(.015+A*.12);
- return fbm(p+1.6*r)+rip;}
-void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=uv*vec2(R.x/R.y,1.)*.85;p.y+=S*.5;
- float e=.004;float c=H(p);vec3 N=normalize(vec3(H(p+vec2(e,0))-c,H(p+vec2(0,e))-c,e*(1.6-A*.6)));
- vec3 V=vec3(0,0,1);vec3 r=reflect(-V,N);
- float sky=r.y*.5+.5;float band=smoothstep(.5,.56,sky)-smoothstep(.6,.68,sky);
- vec3 dark=vec3(.024,.031,.028);vec3 teal=vec3(.078,.827,.706);vec3 lime=vec3(.784,1.,.239);
- vec3 env=mix(dark,vec3(.72,.78,.76),pow(sky,4.));env+=band*mix(teal,lime,smoothstep(-.3,.5,r.x))*.55;
- float sp=pow(max(dot(r,normalize(vec3(.4,.6,.7))),0.),90.);env+=sp*vec3(1.)*.8;
- float fres=pow(1.-max(N.z,0.),2.);vec3 col=mix(dark,env,.25+fres*1.2);
- col+=A*teal*.08*fres;
- float vig=smoothstep(1.1,.15,length((uv-vec2(.78,.72))*vec2(R.x/R.y*.8,1.)));col*=.12+.88*vig;
- gl_FragColor=vec4(col,1.);}`;
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
-try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-const U={R:gl.getUniformLocation(pr,'R'),T:gl.getUniformLocation(pr,'T'),A:gl.getUniformLocation(pr,'A'),S:gl.getUniformLocation(pr,'S'),M:gl.getUniformLocation(pr,'M')};
-const sc=Math.min(devicePixelRatio||1,1.5)*(innerWidth<700?.6:.75);
-function rs(){cv.width=innerWidth*sc;cv.height=innerHeight*sc;gl.viewport(0,0,cv.width,cv.height)}rs();addEventListener('resize',rs);
-const veil=document.getElementById('veil');const t0=performance.now();
-function fr(){const T=(performance.now()-t0)/1000;
- if(an&&!au.paused){an.getByteTimeDomainData(data);let s=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;s+=v*v}level+=(Math.min(1,Math.sqrt(s/data.length)*5)-level)*.25}else level*=.93;
- mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;const sy=scrollY/innerHeight;
- veil.style.opacity=Math.min(.72,Math.max(0,sy*.9-.15));
- gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,T);gl.uniform1f(U.A,level);gl.uniform1f(U.S,sy);gl.uniform2f(U.M,mx,my);
- gl.drawArrays(gl.TRIANGLES,0,3);if(!document.hidden)requestAnimationFrame(fr);else setTimeout(()=>requestAnimationFrame(fr),400)}
-fr();}catch(e){document.documentElement.classList.add('fallback')}}
-// ---- the call ----
-const caps=[[0.0, "Hello?", 0], [1.0, "Hi, is that James?", 1], [3.2, "Yes, speaking.", 0], [4.8, "Hi James, it's Sophie from the showroom.", 1], [12.7, "Oh, yeah.", 0], [15.5, "It is.", 1], [18.9, "Yeah, maybe.", 0], [21.9, "Our sales team will go through the price and finance options with you in person.", 1], [30.1, "Tomorrow at six works.", 0], [32.2, "Done.", 1], [37.4, "Wait, are you a real person?", 0], [39.8, "I'm an AI assistant for the showroom.", 1], [44.7, "Ha. Okay, cool. Thanks.", 0], [47.8, "Thanks James.", 1]];
-const cap=document.getElementById('cap');au.addEventListener('timeupdate',()=>{let c=null;for(const k of caps)if(au.currentTime>=k[0])c=k;if(c){cap.textContent=c[1];cap.className='cap'+(c[2]?' s':'')}});
-const pb=document.getElementById('pb'),pi=document.getElementById('pi'),snd=document.getElementById('snd'),sndt=document.getElementById('sndt');
-const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
-function ui(){const on=!au.paused;pb.classList.toggle('on',on);pi.innerHTML=on?PAUSE:PLAY;snd.classList.toggle('on',on);sndt.textContent=on?'Sound on':'Sound off'}
-function toggle(){setup();au.paused?au.play():au.pause()}
-pb.onclick=toggle;snd.onclick=toggle;au.onplay=ui;au.onpause=ui;au.onended=()=>{ui();cap.textContent=''};
-// ---- rotating word ----
-const rot=document.getElementById('rot'),words=['test drive.'];let wi=0;
-if(words.length>1&&!location.search.includes('shot'))setInterval(()=>{rot.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove('out')},350)},2600);
-// ---- chat ----
-const CH=[[["a", "New call, 11:08 pm. Answered in English, about a minute.", ""], ["a", "James wants to test drive the white SUV and asked about finance.", ""], ["a", "Next step: confirm it's available and ring him for tomorrow at 6.", "11:09 pm"]]];
-const box=document.getElementById('msgs');let tok=0;
-function showChat(i,instant){const my=++tok;box.innerHTML='';CH[i].forEach((m,k)=>{const d=document.createElement('div');d.className='msg '+m[0];d.textContent=m[1];if(m[2]){const t=document.createElement('small');t.textContent=m[2];d.appendChild(t)}box.appendChild(d);if(instant)d.classList.add('in');else setTimeout(()=>{if(my===tok)d.classList.add('in')},300+k*900)})}
-const ch=document.getElementById('chat');
-if(location.search.includes('shot'))showChat(0,true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();showChat(0)}},{threshold:.3}).observe(ch);
-// ---- dashboard ----
-const BK={"name": "James", "lead": "White SUV enquiry", "src": "Website", "booked": "Test drive · Tomorrow, 6:00 pm", "with": "With the sales team", "sum": "Asked if the white SUV is still available and about price. Wants to hear finance options."};
-const rowsEl=document.getElementById('rows');
-const RW=[['11:52 pm','Call answered by Areesh','English · about a minute','Answered','t'],['11:53 pm',BK.lead,BK.name+' · hot lead','New',''],['11:53 pm','Asked for: '+BK.booked,BK.with,'To confirm','l'],['11:53 pm','Summary sent to your team','WhatsApp and email','Sent','t'],['','What they said',BK.sum,'','',1]];
-function showDash(instant){rowsEl.innerHTML='';RW.forEach((r,k)=>{const d=document.createElement('div');d.className='row'+(r[5]?' sum':'');const t=document.createElement('time');t.textContent=r[0];const b=document.createElement('div');b.textContent=r[1];const sm=document.createElement('small');sm.textContent=r[2];b.appendChild(sm);d.append(t,b);if(r[3]){const p=document.createElement('span');p.className='pill '+r[4];p.textContent=r[3];d.appendChild(p)}rowsEl.appendChild(d);if(instant)d.classList.add('in');else setTimeout(()=>d.classList.add('in'),250+k*750)})}
-if(location.search.includes('shot'))showDash(true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();showDash()}},{threshold:.3}).observe(document.getElementById('dash'));
-// ---- booking ----
-const bk=document.getElementById('bk'),bkd=document.getElementById('bkd'),bkt=document.getElementById('bkt'),bkwa=document.getElementById('bkwa'),bkem=document.getElementById('bkem');let bD='',bT='';
-const BUS='showroom';
-(function(){const now=new Date();let d=new Date(now);let n=0;while(n<5){d.setDate(d.getDate()+1);const w=d.getDay();if(w===0||w===6)continue;n++;const l=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});const b=document.createElement('button');b.textContent=l;b.onclick=()=>{bD=l;[...bkd.children].forEach(x=>x.classList.toggle('on',x===b));upd()};bkd.appendChild(b)}
-['10:00 am','11:30 am','1:00 pm','3:00 pm','4:30 pm','6:00 pm'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{bT=t;[...bkt.children].forEach(x=>x.classList.toggle('on',x===b));upd()};bkt.appendChild(b)})})();
-function upd(){const ok=bD&&bT;bkwa.setAttribute('aria-disabled',ok?'false':'true');const m="Hi, I'd like to book a 15-min call about Areesh for my "+BUS+(ok?": "+bD+" at "+bT+" (Dubai time).":".");bkwa.href='https://wa.me/971564638117?text='+encodeURIComponent(m);bkem.href='mailto:founder@getareesh.com?subject='+encodeURIComponent('15-min call about Areesh')+'&body='+encodeURIComponent(m)}
-upd();
-document.querySelectorAll('.bko').forEach(a=>a.onclick=e=>{e.preventDefault();if(bk.showModal)bk.showModal();else location.href=bkwa.href});
-document.getElementById('bkx').onclick=()=>bk.close();bk.addEventListener('click',e=>{if(e.target===bk)bk.close()});
-// ---- video ----
-const vd=document.getElementById('vd');
-if(vd){const m=innerWidth<700?'v':'h';const n=vd.dataset.n;vd.poster='/video/poster-'+n+'-'+m+'.jpg';vd.src='/video/demo-'+n+'-'+m+'.mp4';vd.muted=true;vd.play().catch(()=>{});
- const vui=()=>{const on=!vd.muted&&!vd.paused;snd.classList.toggle('on',on);sndt.textContent=on?'Sound on':'Sound off'};
- const vsnd=()=>{if(vd.muted||vd.paused){if(!au.paused)au.pause();vd.muted=false;vd.currentTime=0;vd.play().catch(()=>{})}else vd.muted=true;vui()};
- vd.onclick=vsnd;snd.onclick=vsnd;vd.onvolumechange=vui;vd.onplay=vui;
- au.addEventListener('play',()=>{vd.muted=true;vui()});
+float H(vec2 p){float t=T*.05;vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.4),fbm(p+3.*q+vec2(8.3,2.8)));
+float d=length(p-M*vec2(R.x/R.y,1.)*.85);return fbm(p+1.6*r)+sin(d*14.-T*(2.+A*10.))*exp(-d*3.)*(.012+A*.11);}
+void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=uv*vec2(R.x/R.y,1.)*.85;float e=.004,c=H(p);vec3 N=normalize(vec3(H(p+vec2(e,0))-c,H(p+vec2(0,e))-c,e*(1.6-A*.6)));
+vec3 r=reflect(vec3(0,0,-1),N);float s=r.y*.5+.5,b=smoothstep(.5,.56,s)-smoothstep(.6,.68,s);vec3 k=vec3(.0235,.0667,.0549);
+vec3 v=mix(k,vec3(.66,.76,.72),pow(s,4.));v+=b*mix(vec3(.078,.827,.706),vec3(.05,.45,.40),smoothstep(-.3,.5,r.x))*.6;v+=pow(max(dot(r,normalize(vec3(.4,.6,.7))),0.),90.)*.7;
+float f=pow(1.-max(N.z,0.),2.);vec3 o=mix(k,v,.2+f*1.1);o+=A*vec3(.078,.827,.706)*.08*f;
+float g=smoothstep(1.05,.1,length((uv-vec2(.88,.80))*vec2(max(R.x/R.y*.72,.95),1.)));gl_FragColor=vec4(mix(k,o,.05+.98*g),1.);}</script>
+<script type="application/json" id="data">{"start":"car-showrooms","calls":{"real-estate":{"who":"James","dur":49.6,"lines":[{"t":0.35,"end":6.07,"who":"A","text":"Hello, this is the AI assistant for the agency. This call is transcribed so we can help you. How can I help?","fill":{}},{"t":6.69,"end":11.01,"who":"C","text":"Hi, I saw a two-bedroom in the Marina on your page. Is it still available?","fill":{"wants":"To view the two-bedroom in the Marina"}},{"t":11.63,"end":15.59,"who":"A","text":"I’ll have the team confirm that for you. Are you looking to buy, or to rent?","fill":{}},{"t":16.21,"end":19.01,"who":"C","text":"To buy. My budget’s around two million.","fill":{"detail":"Buying, around AED 2 million"}},{"t":19.47,"end":21.31,"who":"A","text":"Thank you. Can I take your name?","fill":{}},{"t":21.93,"end":23.09,"who":"C","text":"It’s James.","fill":{"name":"James"}},{"t":23.39,"end":26.15,"who":"A","text":"Thanks, James. When would you like to view it?","fill":{}},{"t":26.77,"end":29.21,"who":"C","text":"Saturday morning, if that works.","fill":{"when":"Saturday morning"}},{"t":29.67,"end":34.79,"who":"A","text":"Saturday morning. I’ll pass that to the team, and they’ll confirm with you on this number.","fill":{"next":"Check it’s available, then ring James"}},{"t":35.25,"end":39.09,"who":"C","text":"Perfect. Wait, so you’re not a real person?","fill":{}},{"t":39.71,"end":44.31,"who":"A","text":"That’s right, I’m an AI assistant. The agent who calls you back will be a real person.","fill":{}},{"t":44.77,"end":46.17,"who":"C","text":"Ha. Okay, thanks.","fill":{}},{"t":46.47,"end":48.55,"who":"A","text":"Thank you, James. Goodbye.","fill":{}}],"peaks":[0.0,0.0,0.63,0.97,0.66,1.0,0.57,0.62,0.58,0.43,0.52,0.8,0.55,0.75,0.5,0.44,0.51,0.41,0.72,0.77,0.04,0.0,0.0,0.56,0.74,0.88,0.83,0.82,0.8,0.59,0.38,0.21,0.0,0.56,0.84,0.87,0.63,0.0,0.0,0.04,0.5,0.75,0.93,0.74,0.74,0.88,0.69,0.59,0.57,0.87,0.63,0.77,0.2,0.0,0.0,0.45,0.86,0.29,0.0,0.81,0.56,0.68,0.57,0.37,0.01,0.03,0.0,0.61,0.82,0.69,0.55,0.58,0.01,0.0,0.0,0.38,0.75,0.29,0.06,0.0,0.71,0.52,0.26,0.01,0.77,0.68,0.46,0.64,0.01,0.0,0.0,0.47,0.84,0.78,0.25,0.0,0.53,0.66,0.15,0.0,0.03,0.79,0.98,0.87,0.69,0.72,0.93,0.66,0.66,0.45,0.62,0.69,0.59,0.49,0.87,0.5,0.78,0.58,0.0,0.02,0.53,0.62,0.66,0.02,0.51,0.61,0.15,0.0,0.77,0.74,0.65,0.42,0.0,0.0,0.01,0.73,0.94,0.7,0.83,0.72,0.65,0.7,0.67,0.69,0.65,0.79,0.72,0.8,0.51,0.48,0.0,0.0,0.0,0.63,0.75,0.42,0.0,0.02,0.68,0.71,0.63,0.03,0.4,0.64,0.01,0.0,0.0,0.0]},"salons":{"who":"Maya","dur":49.2,"lines":[{"t":0.35,"end":7.11,"who":"A","text":"Hello, this is the AI assistant for the salon. This call is transcribed so we can help you. How can I help?","fill":{}},{"t":7.73,"end":11.17,"who":"C","text":"Hi! Do you have anything for hair colour this Saturday?","fill":{"wants":"Hair colour"}},{"t":11.79,"end":16.35,"who":"A","text":"I’ll have the team confirm the time for you. Would morning or afternoon suit you better?","fill":{}},{"t":16.97,"end":19.21,"who":"C","text":"Morning, please. Around eleven.","fill":{"when":"Saturday, around 11 am"}},{"t":19.67,"end":21.55,"who":"A","text":"Lovely. Can I take your name?","fill":{}},{"t":22.17,"end":23.17,"who":"C","text":"It’s Maya.","fill":{"name":"Maya"}},{"t":23.47,"end":26.67,"who":"A","text":"Thanks, Maya. Have you had your colour done with us before?","fill":{}},{"t":27.29,"end":28.65,"who":"C","text":"No, first time.","fill":{"detail":"New client"}},{"t":28.95,"end":33.43,"who":"A","text":"Welcome. I’ll pass on Saturday at eleven, and the team will confirm with you on this number.","fill":{"next":"Confirm Saturday with Maya"}},{"t":33.89,"end":37.01,"who":"C","text":"Great. Oh, am I talking to a robot?","fill":{}},{"t":37.63,"end":42.79,"who":"A","text":"You’re talking to an AI assistant. Your stylist on Saturday will be a real person.","fill":{}},{"t":43.25,"end":45.89,"who":"C","text":"Haha, okay. Thank you!","fill":{}},{"t":46.19,"end":48.11,"who":"A","text":"Thank you, Maya. Goodbye.","fill":{}}],"peaks":[0.0,0.02,0.85,0.88,0.04,0.5,0.42,0.82,0.48,0.31,0.55,0.63,0.28,0.3,0.69,0.6,0.66,0.52,0.38,0.51,0.2,0.43,0.55,0.49,0.0,0.0,0.12,0.97,0.61,0.19,0.94,0.75,0.83,0.77,0.83,0.6,0.79,0.64,0.01,0.0,0.03,0.66,0.42,0.54,0.52,0.42,0.37,0.34,0.01,0.58,0.61,0.6,0.37,0.32,0.63,0.27,0.0,0.01,0.79,0.65,0.71,0.05,0.6,0.84,0.81,0.34,0.0,0.02,0.54,0.45,0.43,0.48,0.57,0.09,0.0,0.02,0.5,0.95,0.65,0.01,0.03,0.61,0.69,0.51,0.0,0.57,0.49,0.7,0.45,0.48,0.46,0.0,0.0,0.71,1.0,0.66,0.51,0.37,0.02,0.02,0.89,0.62,0.52,0.58,0.65,0.65,0.57,0.44,0.47,0.29,0.39,0.56,0.35,0.4,0.0,0.43,0.76,0.09,0.03,0.78,0.32,0.64,0.72,0.68,0.84,0.64,0.04,0.0,0.03,0.28,0.66,0.73,0.75,0.58,0.29,0.03,0.33,0.64,0.7,0.52,0.67,0.52,0.49,0.59,0.33,0.24,0.0,0.01,0.74,0.57,0.39,0.01,0.71,0.66,0.34,0.68,0.71,0.02,0.01,0.6,0.76,0.35,0.32,0.62,0.01,0.0,0.0,0.0]},"car-showrooms":{"who":"Omar","dur":37.3,"lines":[{"t":0.35,"end":6.07,"who":"A","text":"Hello, this is the AI assistant for the showroom. This call is transcribed so we can help you. How can I help?","fill":{}},{"t":6.69,"end":9.45,"who":"C","text":"Hi, is the white SUV from your ad still there?","fill":{"wants":"To drive the white SUV from the ad"}},{"t":10.07,"end":14.55,"who":"A","text":"I’ll have the sales team confirm that for you. Would you like to come and drive it?","fill":{}},{"t":15.17,"end":16.81,"who":"C","text":"Yeah. Tomorrow, after six.","fill":{"when":"Tomorrow, after 6 pm"}},{"t":17.27,"end":20.23,"who":"A","text":"Tomorrow after six. Can I take your name?","fill":{}},{"t":20.85,"end":21.61,"who":"C","text":"Omar.","fill":{"name":"Omar"}},{"t":21.91,"end":24.79,"who":"A","text":"Thanks, Omar. Is there anything you’d like them to have ready?","fill":{}},{"t":25.41,"end":27.29,"who":"C","text":"Yes, the monthly payment options.","fill":{"detail":"Wants monthly payment options"}},{"t":27.75,"end":31.95,"who":"A","text":"I’ll pass that on. The team will confirm the car and the time with you on this number.","fill":{"next":"Check the car, then ring Omar"}},{"t":32.41,"end":33.85,"who":"C","text":"Great. That was quick.","fill":{}},{"t":34.15,"end":36.23,"who":"A","text":"Thank you, Omar. Goodbye.","fill":{}}],"peaks":[0.0,0.04,0.02,0.8,0.96,0.39,0.71,0.87,0.52,0.48,0.39,0.45,0.65,0.76,0.48,0.69,0.47,0.45,0.7,0.48,0.46,0.49,0.59,0.67,0.6,0.81,0.21,0.01,0.0,0.0,0.03,0.65,0.42,0.47,0.68,0.52,0.67,0.38,0.43,0.38,0.82,0.49,0.0,0.0,0.0,0.04,0.57,0.72,0.42,0.82,0.42,0.44,0.55,0.7,0.44,0.81,0.76,0.06,0.64,0.62,0.65,0.59,0.63,0.81,0.73,0.02,0.0,0.0,0.0,0.0,0.69,0.71,0.56,0.3,0.1,0.0,0.0,0.05,0.11,0.95,1.0,0.5,0.61,0.29,0.02,0.0,0.56,0.72,0.69,0.84,0.21,0.0,0.0,0.01,0.06,0.43,0.16,0.0,0.03,0.02,0.75,0.63,0.81,0.76,0.8,0.64,0.72,0.52,0.57,0.7,0.48,0.0,0.0,0.0,0.0,0.01,0.69,0.67,0.41,0.58,0.23,0.16,0.01,0.0,0.04,0.03,0.69,0.56,0.94,0.59,0.13,0.44,0.68,0.37,0.65,0.56,0.84,0.33,0.6,0.57,0.61,0.47,0.83,0.29,0.0,0.04,0.01,0.45,0.02,0.36,0.24,0.09,0.01,0.02,0.0,0.75,0.9,0.84,0.64,0.03,0.0,0.82,0.53,0.01,0.0,0.0,0.0,0.0]},"visa-services":{"who":"Priya","dur":55.2,"lines":[{"t":0.35,"end":6.87,"who":"A","text":"Hello, this is the AI assistant for the office. This call is transcribed so we can help you. How can I help?","fill":{}},{"t":7.49,"end":14.21,"who":"C","text":"Hi, um, I’m trying to sort out a visa for my husband and my son. What do I need to bring?","fill":{"wants":"Family visa for her husband and son"}},{"t":14.83,"end":20.03,"who":"A","text":"It depends on your case, so an adviser will go through it with you. Are they already in the UAE?","fill":{}},{"t":20.65,"end":23.89,"who":"C","text":"My husband’s here already, but my son’s still back home.","fill":{"detail":"Husband here, son still abroad"}},{"t":24.35,"end":27.55,"who":"A","text":"Thank you. When would suit you for a consultation?","fill":{}},{"t":28.17,"end":31.05,"who":"C","text":"Could I come tomorrow? Around ten in the morning?","fill":{"when":"Tomorrow, around 10 am"}},{"t":31.67,"end":33.19,"who":"A","text":"And can I take your name?","fill":{}},{"t":33.81,"end":35.41,"who":"C","text":"Yeah, it’s Priya.","fill":{"name":"Priya"}},{"t":35.71,"end":39.99,"who":"A","text":"Thanks, Priya. I’ll pass that on, and the office will confirm with you on this number.","fill":{"next":"Confirm 10 am with Priya"}},{"t":40.45,"end":42.89,"who":"C","text":"Oh, can’t you just tell me the list now?","fill":{}},{"t":43.51,"end":48.51,"who":"A","text":"I’d rather not guess and have you bring the wrong papers. The adviser will send you the right one.","fill":{}},{"t":48.97,"end":51.65,"who":"C","text":"Okay, fair enough. Thanks!","fill":{}},{"t":52.11,"end":54.11,"who":"A","text":"Thank you, Priya. Goodbye.","fill":{}}],"peaks":[0.0,0.0,0.69,0.75,0.82,0.84,0.47,0.71,0.73,0.08,0.28,0.83,0.76,0.78,0.58,0.58,0.61,0.25,0.41,0.84,0.4,0.0,0.01,0.9,0.59,0.59,0.86,0.05,0.56,0.79,0.89,0.9,0.85,0.69,0.65,0.77,0.72,0.8,0.22,0.66,0.94,0.75,0.91,0.11,0.0,0.02,0.56,0.93,0.63,0.55,0.58,0.7,0.6,0.58,0.36,0.02,0.73,0.82,0.57,0.77,0.7,0.0,0.01,0.64,0.85,0.85,0.92,0.39,0.8,0.8,0.9,0.8,0.42,0.0,0.0,0.43,0.59,0.01,0.74,0.49,0.69,0.57,0.38,0.17,0.0,0.01,0.6,0.9,0.95,0.83,0.18,0.97,0.9,1.0,0.58,0.0,0.01,0.41,0.71,0.64,0.53,0.0,0.01,0.73,0.56,0.56,0.73,0.59,0.02,0.48,0.49,0.84,0.6,0.73,0.53,0.56,0.34,0.46,0.41,0.44,0.48,0.15,0.0,0.44,0.84,0.58,0.78,0.84,0.84,0.67,0.47,0.0,0.0,0.52,0.9,0.63,0.52,0.4,0.52,0.44,0.26,0.01,0.55,0.78,0.6,0.61,0.49,0.12,0.0,0.64,0.74,0.13,0.93,0.62,0.03,0.72,0.23,0.04,0.0,0.54,0.53,0.8,0.06,0.63,0.41,0.0,0.0,0.0]},"other":{"who":"Ahmed","dur":43.8,"lines":[{"t":0.35,"end":7.15,"who":"A","text":"Hello, this is the AI assistant for the service centre. This call is transcribed so we can help you. How can I help?","fill":{}},{"t":7.77,"end":11.33,"who":"C","text":"Hey, so, the AC in my bedroom just isn’t cooling at all.","fill":{"wants":"Bedroom AC isn’t cooling"}},{"t":11.79,"end":16.39,"who":"A","text":"Sorry to hear that. I’ll pass it to a technician. Which area are you in?","fill":{}},{"t":17.01,"end":19.29,"who":"C","text":"I’m in JVC. District 12.","fill":{"detail":"JVC, District 12"}},{"t":19.75,"end":23.03,"who":"A","text":"Thank you. Would tomorrow morning or tomorrow evening suit you better?","fill":{}},{"t":23.65,"end":26.73,"who":"C","text":"Morning’s better. How much is the visit, though?","fill":{"when":"Tomorrow morning"}},{"t":27.35,"end":31.43,"who":"A","text":"The team will tell you the price before anyone comes. Can I take your name?","fill":{}},{"t":32.05,"end":33.29,"who":"C","text":"Yeah, it’s Ahmed.","fill":{"name":"Ahmed"}},{"t":33.59,"end":37.19,"who":"A","text":"Thanks, Ahmed. They’ll confirm the time and the price with you on this number.","fill":{"next":"Send Ahmed the price and a time"}},{"t":37.65,"end":40.09,"who":"C","text":"Perfect. Thank you so much.","fill":{}},{"t":40.55,"end":42.67,"who":"A","text":"Thank you, Ahmed. Goodbye.","fill":{}}],"peaks":[0.0,0.03,0.53,1.0,0.59,0.53,0.75,0.7,0.31,0.41,0.39,0.48,0.54,0.58,0.02,0.38,0.72,0.52,0.46,0.72,0.41,0.41,0.52,0.62,0.52,0.59,0.41,0.01,0.0,0.0,0.03,0.62,0.78,0.65,0.62,0.62,0.58,0.47,0.26,0.44,0.57,0.5,0.49,0.0,0.0,0.01,0.01,0.72,0.73,0.4,0.01,0.53,0.58,0.56,0.44,0.58,0.28,0.0,0.41,0.79,0.71,0.47,0.15,0.0,0.0,0.0,0.45,0.58,0.66,0.43,0.38,0.24,0.4,0.18,0.0,0.0,0.0,0.66,0.75,0.52,0.73,0.68,0.51,0.66,0.42,0.32,0.61,0.55,0.01,0.0,0.0,0.31,0.8,0.52,0.43,0.0,0.01,0.46,0.59,0.41,0.47,0.41,0.04,0.0,0.03,0.04,0.48,0.98,0.78,0.66,0.51,0.67,0.63,0.49,0.24,0.01,0.34,0.65,0.53,0.65,0.04,0.0,0.0,0.0,0.62,0.59,0.63,0.09,0.01,0.0,0.72,0.74,0.74,0.62,0.75,0.59,0.59,0.63,0.28,0.64,0.41,0.6,0.07,0.0,0.0,0.19,0.68,0.16,0.0,0.11,0.66,0.7,0.6,0.19,0.0,0.02,0.01,0.74,0.85,0.65,0.01,0.0,0.69,0.42,0.0,0.0,0.0,0.0]}},"ar":{"dur":45.6,"peaks":[0.0,0.54,0.77,0.81,0.91,0.76,0.63,0.82,0.73,0.75,0.95,0.84,0.72,0.81,0.46,0.68,0.68,0.67,0.0,0.0,0.0,0.36,1.0,0.75,0.8,0.75,0.63,0.1,0.0,0.0,0.14,0.88,0.71,0.75,0.29,0.82,0.92,0.77,0.86,0.68,0.74,0.87,0.43,0.72,0.88,0.82,0.81,0.0,0.0,0.0,0.25,0.99,0.93,0.74,0.39,0.0,0.0,0.0,0.98,0.85,0.74,0.32,0.0,0.0,0.66,0.91,0.01,0.0,0.41,0.96,0.73,0.66,0.73,0.65,0.67,0.73,0.86,0.91,0.83,0.72,0.59,0.0,0.0,0.0,0.86,0.78,0.58,0.0,0.1,0.81,0.75,0.82,0.69,0.0,0.0,0.0],"lines":[{"t":0.35,"who":"A"},{"t":9.82,"who":"C"},{"t":14.2,"who":"A"},{"t":23.73,"who":"C"},{"t":27.05,"who":"A"},{"t":30.32,"who":"C"},{"t":32.08,"who":"A"},{"t":39.51,"who":"C"},{"t":41.76,"who":"A"}]},"biz":{"real-estate":{"noun":"agency","about":"a two-bedroom","night":[["11:52 pm","James wants to view the two-bedroom in the Marina","Buying, with a budget around AED 2 million. He’d like to come on Saturday morning.","check it’s still available, then ring him."],["2:14 am","Chen is calling from abroad about off-plan","Looking for a one-bedroom in Business Bay. Easiest to reach after 11 am, Dubai time.","send the options and book a call."],["7:38 am","A tenant in JVC has a leak in the kitchen","Unit 804. The water’s turned off for now, and someone’s home until noon.","send a plumber this morning."]]},"salons":{"noun":"salon","about":"Saturday","night":[["9:47 pm","Maya wants hair colour on Saturday","New client. She’d like around 11 am.","confirm the time with her."],["11:20 pm","Noura needs to move her Thursday appointment","She can do the same time on Friday or Sunday.","move it and send her a message."],["8:05 am","Hana asked about a bridal package","The wedding’s in February, with four people. She wants to visit first.","ring her with prices and a time."]]},"car-showrooms":{"noun":"showroom","about":"the white SUV in your ad","night":[["9:12 pm","Omar wants to drive the white SUV tomorrow","After 6 pm. He asked for the monthly payment options.","check the car’s free, then ring him."],["10:36 pm","Ravi wants to trade in his sedan","A 2022 model with 61,000 km. He’s free on Saturday.","book a valuation."],["7:50 am","Lina’s service light came on","She can drop the car off today before 10 am.","tell her if there’s space."]]},"visa-services":{"noun":"office","about":"a family visa","night":[["10:31 pm","Priya needs a visa for her husband and son","Her husband’s here and her son’s abroad. She can come tomorrow at 10 am.","confirm the time and send the document list."],["1:06 am","Daniel is calling from London about a company licence","He’s comparing free zones and lands next Tuesday.","book him in for Wednesday."],["8:22 am","Fatima asked where her application is","She has her reference number ready.","check it and ring her back."]]},"other":{"noun":"business","about":"an AC that isn’t cooling","night":[["10:41 pm","Ahmed’s bedroom AC isn’t cooling","JVC, District 12. Tomorrow morning suits him.","send him the price and a time."],["12:18 am","Sara has no hot water","Al Barsha, second floor. She’s home all day.","send someone early."],["7:15 am","A café in Jumeirah wants a yearly contract","Six units. They’d like a visit this week.","ring the manager with a quote."]]}}}</script>
+<script>(() => {
+const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
+const WA = "https://wa.me/971564638117?text=", MAIL = "info@getareesh.com", calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"), num = (n) => Math.round(n).toLocaleString("en-US");
+const rows = (box, list) => box.replaceChildren(...list.map(([a, b]) => { const d = el("div"); d.append(el("dt", "", a), el("dd", "", b)); return d; }));
+const press = (all, on) => all.forEach((b) => b.setAttribute("aria-pressed", b === on));
+
+/* ---- menu on small screens ---- */
+const menu = $(".menu"); menu.querySelectorAll("a").forEach((a) => (a.onclick = () => (menu.open = false)));
+document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+
+/* ---- where Areesh fits: how far the call gets ---- */
+if ($("#route")) {
+  const R = $("#route"), li = [...R.children], T = {   // your phone, Areesh, your team, in one line, how far it goes, phone missed?
+    up: ["Someone answers", "Isn’t needed", "Is already on the call", "Your team takes the call. Areesh stays out of it.", 2, 0],
+    none: ["Rings a few times", "Answers and takes the details", "Gets the summary and rings back", "After a few rings, the call moves to Areesh.", 4, 1],
+    busy: ["Someone’s already on it", "Answers and takes the details", "Gets the summary and rings back", "The next caller goes to Areesh instead of a busy tone.", 4, 1],
+    shut: ["Nobody’s in", "Answers and takes the details", "Sees it in the morning", "Nights, weekends and holidays go to Areesh.", 4, 1] };
+  let timer = 0;
+  const show = (k) => {
+    const t = T[k]; clearTimeout(timer); press($$("[data-way]"), $(`[data-way=${k}]`)); $("#w1").textContent = t[0]; $("#w2").textContent = t[1]; $("#w3").textContent = t[2]; $("#wsay").textContent = t[3];
+    let at = calm ? t[4] : 1; const step = () => { R.dataset.at = at; li.forEach((x, i) => { x.classList.toggle("off", i >= t[4]); x.classList.toggle("hit", i > 0 && i < at); }); li[1].classList.toggle("miss", !!t[5] && at > 1); if (at < t[4]) { at++; timer = setTimeout(step, at === 2 ? 60 : 720); } }; step();
+  };
+  const seen = new IntersectionObserver((e) => { if (e[0].isIntersecting) { seen.disconnect(); show("none"); } }, { threshold: 0.4 });
+  $$("[data-way]").forEach((b) => (b.onclick = () => { seen.disconnect(); show(b.dataset.way); })); show("none"); if (!calm) seen.observe(R);
 }
-// ---- reveal ----
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');document.body.classList.add('on')}}),{threshold:.15});
-document.querySelectorAll('.r').forEach(el=>io.observe(el));setTimeout(()=>{document.querySelectorAll('#s0 .r').forEach(el=>el.classList.add('in'));document.body.classList.add('on')},300);
-if(location.search.includes('shot')){const q=new URLSearchParams(location.search).get('shot');if(q){document.querySelectorAll('.strip').forEach(x=>x.style.display='none')}if(q)document.querySelectorAll('section').forEach(x=>{if(x.id!==q)x.style.display='none'});document.querySelectorAll('.r').forEach(e=>{e.style.transition='none';e.classList.add('in')});document.body.classList.add('on','shot');document.querySelectorAll('.msg').forEach(m=>m.classList.add('in'))}
-</script></body></html>
+
+/* ---- prices: 500 minutes is about 150 calls, so a call is about 3 minutes 20 ---- */
+if ($("#perday")) {
+  const sl = $("#perday"), cv = $("#month"), cx = cv.getContext("2d");
+  const plan = (min, fee, inc) => fee + Math.max(0, min - inc) * 2.5;
+  const price = () => {
+    const d = +sl.value, calls = d * 30, min = Math.round(calls * 10 / 3), s = plan(min, 3000, 500), g = plan(min, 5000, 1500), growth = g <= s, inc = growth ? 1500 : 500, over = Math.max(0, min - inc), big = min > 2500, name = growth ? "Growth" : "Starter";
+    sl.style.setProperty("--p", ((d - 1) / 29) * 100 + "%"); $("#calls").textContent = d + (d === 1 ? " call" : " calls");
+    $("#cost").textContent = big ? "Let’s talk" : (growth ? "From " : "") + "AED " + num(growth ? g : s) + " a month";
+    rows($("#bill"), big ? [["Custom", "Set to your calls"]] : [[name + ", " + num(inc) + " minutes", "AED " + num(growth ? 5000 : 3000)], ...(over ? [[num(over) + " extra minutes at AED 2.5", "AED " + num(over * 2.5)]] : []), ["Set-up, once", "From AED 3,500"]]);
+    $("#why2").textContent = num(calls) + " calls a month is about " + num(min) + " minutes.";
+    const more = g - s, n = $("#nudge"); n.hidden = big || growth || more > 1000; n.textContent = "Growth is AED " + num(more) + " more, with 1,500 minutes and the CRM included.";
+    $("#k1").textContent = big ? "Your calls" : "Included in " + name; $("#k2").hidden = big || !over;
+    $$("[data-p]").forEach((t) => t.classList.toggle("fit", t.dataset.p === (big ? "Custom" : name)));
+    const r = cv.getBoundingClientRect(), z = Math.min(devicePixelRatio || 1, 2); if (!r.width) return;
+    cv.width = r.width * z; cv.height = r.height * z; cx.setTransform(z, 0, 0, z, 0, 0); cx.clearRect(0, 0, r.width, r.height);
+    const w = r.width / 30, h = Math.min(w, 20, r.height / d), bw = w * 0.66, bh = h * 0.7, fit = Math.round(inc * 0.3);
+    for (let day = 0; day < 30; day++) for (let c = 0; c < d; c++) { cx.fillStyle = big || day * d + c < fit ? "#08705f" : "#08211b"; cx.beginPath(); const x = day * w + (w - bw) / 2, y = c * h + (h - bh) / 2; cx.roundRect ? cx.roundRect(x, y, bw, bh, Math.min(bw, bh) / 3) : cx.rect(x, y, bw, bh); cx.fill(); }
+  };
+  sl.oninput = price; addEventListener("resize", price); price();
+}
+
+/* ---- booking ---- */
+{
+  const dlg = $("#bk"), go = $("#bkwa"), mail = $("#bkem"); let day = "", time = "";
+  const book = () => { const ok = day && time, m = "Hi, I’d like a 15-minute call about Areesh" + (ok ? " on " + day + " at " + time + ", Dubai time." : "."); go.href = WA + encodeURIComponent(m); go.setAttribute("aria-disabled", !ok); mail.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("15-minute call about Areesh") + "&body=" + encodeURIComponent(m); };
+  const add = (wrap, t, f) => { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.onclick = () => { f(t); press([...wrap.children], b); book(); }; wrap.append(b); };
+  let d = new Date(), n = 0; while (n < 6) { d = new Date(d.getTime() + 864e5); const w = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dubai", weekday: "short" }).format(d); if (w === "Sat" || w === "Sun") continue; n++; add($("#bkd"), new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", weekday: "short", day: "numeric", month: "short" }).format(d), (t) => (day = t)); }
+  ["10:00 am", "11:30 am", "1:00 pm", "3:00 pm", "4:30 pm", "6:00 pm"].forEach((t) => add($("#bkt"), t, (x) => (time = x)));
+  book(); $$("[data-book]").forEach((b) => (b.onclick = () => dlg.showModal())); $("#bkx").onclick = () => dlg.close(); dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+}
+
+const D = JSON.parse(document.getElementById("data").textContent);
+let kind = D.start;
+
+/* It’s really that time in Dubai */
+function clock() {
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dubai", hour: "numeric", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const h = +p.find((x) => x.type === "hour").value % 24, m = p.find((x) => x.type === "minute").value, t = h + m / 60;
+  $("#now").textContent = "It’s " + (h % 12 || 12) + ":" + m + (h < 12 ? " am." : " pm.");
+  $("#why").textContent = t < 7 || t >= 22 ? "Your team’s asleep. Not all of your customers are." : t < 9 ? "You’re not open yet. Some callers won’t wait."
+    : t >= 12.5 && t < 14.5 ? "Half the team’s at lunch." : t >= 19 ? "You’ve closed for the day. Some people only call after work." : "Your team’s with customers. The phone rings anyway.";
+}
+clock(); setInterval(clock, 5000);
+
+/* ---- the call ---- */
+const box = $("#call"), au = $("#au"), ring = $("#ring"), say = $("#say"), cv = $("#wave"), cx = cv.getContext("2d"), seek = $("#seek"), left = $("#left");
+const talk = $("#talk"), a1 = $("#answer"), a2 = $("#letring");
+let state = "ringing", shown = -1, missedAt = 0, ringT = 0, level = 0;
+const call = () => D.calls[kind], biz = () => D.biz[kind];
+function set(s) { state = s; box.dataset.state = s; buttons(); }
+function buttons() {
+  const live = state === "live" || state === "done";
+  a1.textContent = state === "done" ? "Play it again" : live ? (au.paused ? "Carry on" : "Pause") : "Let Areesh answer";
+  a2.hidden = live; a2.textContent = state === "missed" ? "Let it ring again" : "Let it ring"; a2.disabled = state === "letting";
+  seek.disabled = !live;
+  left.textContent = live ? mmss(au.currentTime) + " / " + mmss(call().dur) : "";
+}
+function reset() {
+  au.pause(); ring.pause(); clearTimeout(ringT); shown = -1;
+  au.src = "/v4/audio/" + kind + ".mp3"; seek.max = call().dur; seek.value = 0;
+  say.textContent = "Someone’s calling your " + biz().noun + " about " + biz().about + ".";
+  talk.replaceChildren(...call().lines.map((l) => { const li = el("li", l.who === "A" ? "a" : ""); li.append(el("small", "", l.who === "A" ? "Areesh" : call().who), l.text); return li; }));
+  $$("#lead dd").forEach((d) => (d.textContent = ""));
+  $("#leadtitle").textContent = "Writing it down";
+  set("ringing");
+}
+function sync() {
+  const t = au.currentTime, L = call().lines; let i = -1;
+  L.forEach((l, k) => { if (t >= l.t - 0.05) i = k; });
+  if (i !== shown) {
+    shown = i; [...talk.children].forEach((li, k) => { li.classList.toggle("said", k <= i); li.classList.toggle("now", k === i); });
+    talk.scrollTo({ top: talk.scrollHeight, behavior: calm ? "auto" : "smooth" });
+  }
+  const got = {}; L.forEach((l) => { if (t >= (l.who === "A" ? l.t : l.end) - 0.1) Object.assign(got, l.fill); });
+  $$("#lead dd").forEach((d) => { const v = got[d.dataset.f] || ""; if (d.textContent !== v) d.textContent = v; });
+  seek.value = t; seek.setAttribute("aria-valuetext", mmss(t) + " of " + mmss(call().dur)); left.textContent = mmss(t) + " / " + mmss(call().dur);
+}
+function answer() {
+  quiet();
+  if (state === "live" && !au.paused) return au.pause();
+  ring.pause(); clearTimeout(ringT);
+  if (state === "done") { au.currentTime = 0; shown = -1; }
+  const fresh = state !== "live"; set("live"); $("#leadtitle").textContent = "Writing it down"; say.textContent = "Areesh is on the call.";
+  au.play().catch(() => { say.textContent = "The sound didn’t start. Tap again."; }).then(buttons);
+  if (fresh) { sync(); const y = $(".stage").getBoundingClientRect().top + scrollY - (innerWidth < 900 ? 12 : 40); if (innerHeight < 1000 || innerWidth < 900) scrollTo({ top: y, behavior: calm ? "auto" : "smooth" }); }
+}
+function letRing() {
+  set("letting"); ring.currentTime = 0; ring.play().catch(() => {}); say.textContent = "Ringing. Nobody’s picking up.";
+  ringT = setTimeout(() => { ring.pause(); missedAt = performance.now(); set("missed"); say.textContent = "Missed. You’ll never know what they wanted."; a1.focus({ preventScroll: true }); }, 6000);
+}
+a1.onclick = answer; a2.onclick = letRing;
+au.ontimeupdate = sync; au.onplay = au.onpause = buttons;
+au.onended = () => { set("done"); shown = 99; [...talk.children].forEach((li) => li.classList.add("said")); say.textContent = "Done. " + Math.round(call().dur) + " seconds, and the lead’s written up."; $("#leadtitle").textContent = "New lead"; };
+seek.oninput = () => { if (state === "done") set("live"); au.currentTime = +seek.value; sync(); };
+$$("[data-kind]").forEach((b) => (b.onclick = () => { kind = b.dataset.kind; $$("[data-kind]").forEach((x) => x.setAttribute("aria-pressed", x === b)); reset(); words(); }));
+
+/* The bars from the logo, drawn from the real recording. Pale is the caller, teal is Areesh. */
+let onscreen = true, W = 0, H = 0;
+new IntersectionObserver((e) => { onscreen = e[0].isIntersecting; if (onscreen) requestAnimationFrame(frame); }).observe(box);
+function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+addEventListener("resize", size); size();
+function draw(now) {
+  const c = call(), P = c.peaks, step = W < 600 ? 2 : 1, n = Math.floor(P.length / step), w = W / n, bw = Math.max(2, Math.min(w * 0.56, 5));
+  cx.clearRect(0, 0, W, H);
+  const live = state === "live" || state === "done", at = live ? au.currentTime / c.dur : 0, tt = now / 1000, beat = tt % 3, on = calm ? 0.6 : beat < 0.4 || (beat > 0.6 && beat < 1) ? 1 : 0.16;
+  level += ((live && !au.paused ? P[Math.min(P.length - 1, Math.floor(at * P.length))] : 0) - level) * 0.2;
+  for (let i = 0; i < n; i++) {
+    let v = 0; for (let k = 0; k < step; k++) v = Math.max(v, P[i * step + k]);
+    const f = (i + 0.5) / n, sec = f * c.dur; let who = "C"; for (const l of c.lines) if (sec >= l.t - 0.2) who = l.who;
+    let h, col, al = 1;
+    if (live) { h = 0.05 + v * 0.95; col = who === "A" ? "#14d3b4" : "#ecf5f1"; al = f <= at || state === "done" ? 1 : 0.26; }
+    else if (state === "missed") { const fall = Math.max(0, 1 - (now - missedAt) / 500); h = 0.02 + 0.5 * fall * v; col = "#ff6a5c"; }
+    else { const s = Math.sin(i * 0.55 + tt * 26) * Math.sin(i * 0.21 - tt * 9); h = 0.05 + on * (0.16 + 0.5 * Math.abs(s)) * (0.45 + 0.55 * Math.sin(Math.PI * f)); col = "#ecf5f1"; al = 0.35 + 0.5 * on; }
+    const hh = Math.max(3, h * H); cx.globalAlpha = al; cx.fillStyle = col; cx.beginPath();
+    const x = i * w + (w - bw) / 2, y = (H - hh) / 2; cx.roundRect ? cx.roundRect(x, y, bw, hh, bw / 2) : cx.rect(x, y, bw, hh); cx.fill();
+  }
+  cx.globalAlpha = 1;
+}
+let last = 0;
+function frame(now) { if (!onscreen || document.hidden) return; if (now - last > 30) { last = now; draw(now); liquid && liquid(now); } requestAnimationFrame(frame); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(frame); });
+
+/* Liquid metal behind the first screen. It moves with the voices. */
+let liquid = null;
+(function () {
+  const c = $("#liquid"), g = !calm && c.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" }); if (!g) { c.remove(); return; }
+  try {
+    const mk = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw 0; return o; };
+    const p = g.createProgram(); g.attachShader(p, mk(g.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}")); g.attachShader(p, mk(g.FRAGMENT_SHADER, document.getElementById("fs").textContent)); g.linkProgram(p); g.useProgram(p);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const l = g.getAttribLocation(p, "p"); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
+    const u = (n) => g.getUniformLocation(p, n), R = u("R"), T = u("T"), A = u("A"), M = u("M"); let mx = 0.7, my = 0.6, tx = 0.7, ty = 0.6, slow = 0, dead = false;
+    addEventListener("pointermove", (e) => { tx = e.clientX / innerWidth; ty = 1 - e.clientY / innerHeight; }, { passive: true });
+    const fit = () => { const q = innerWidth < 700 ? 0.5 : 0.6; c.width = c.clientWidth * q; c.height = Math.min(c.clientHeight, innerHeight * 1.2) * q; g.viewport(0, 0, c.width, c.height); }; fit(); addEventListener("resize", fit);
+    let prev = 0;
+    liquid = (now) => { if (dead) return; if (prev && now - prev > 90) { if (++slow > 40) { dead = true; return; } } else slow = Math.max(0, slow - 1); prev = now;   // freeze on slow phones
+      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04; g.uniform2f(R, c.width, c.height); g.uniform1f(T, now / 1000 + 40); g.uniform1f(A, level * 0.8); g.uniform2f(M, mx, my); g.drawArrays(g.TRIANGLES, 0, 3); };
+  } catch (e) { c.remove(); }
+})();
+
+/* ---- say your name ---- */
+const nm = $("#biz"), wide = $("#ruler"), rec = $("#rec");
+function fitName() { wide.textContent = nm.value || nm.placeholder; nm.style.width = Math.min(wide.offsetWidth + 12, $(".greet").clientWidth) + "px"; const n = nm.value.trim(); rec.href = WA + encodeURIComponent(n ? "Hi, please make me a free recording of Areesh answering for " + n + "." : "Hi, please make me a free recording of Areesh answering for my " + biz().noun + "."); }
+nm.oninput = fitName; addEventListener("resize", fitName); document.fonts && document.fonts.ready.then(() => { fitName(); size(); });
+
+/* ---- the week ---- */
+const grid = $("#grid"), names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], open = $("#open"), close = $("#close"); let days = [1, 1, 1, 1, 1, 1, 0];
+const hr = (h) => (h % 12 || 12) + (h % 24 < 12 ? " am" : " pm");
+for (let h = 0; h < 24; h++) { open.add(new Option(hr(h), h)); close.add(new Option(hr(h), h)); } open.value = 9; close.value = 19;
+const cells = names.map((n, d) => { grid.append(el("span", "", n)); return Array.from({ length: 24 }, () => grid.appendChild(el("i"))); });
+grid.append(el("span")); ["12 am", "6 am", "12 pm", "6 pm"].forEach((t) => grid.append(el("span", "h", t)));
+$("#days").append(...names.map((n, d) => { const b = el("button", "", n); b.type = "button"; b.onclick = () => { days[d] ^= 1; week(); }; return b; }));
+function week() {
+  const o = +open.value, c = +close.value, on = Array.from({ length: 7 }, () => Array(24).fill(0)); let n = 0;
+  days.forEach((y, d) => { if (y) for (let k = 0, len = (c - o + 24) % 24 || 24; k < len; k++) { const h = o + k; on[(d + (h > 23)) % 7][h % 24] = 1; } });
+  on.forEach((r, d) => r.forEach((v, h) => { n += v; cells[d][h].className = v ? "o" : ""; }));
+  $$("#days button").forEach((b, d) => b.setAttribute("aria-pressed", !!days[d])); $("#openh").textContent = n; $("#shut").textContent = 168 - n;
+  grid.setAttribute("aria-label", "Your week: open for " + n + " hours, closed for " + (168 - n) + ".");
+}
+open.onchange = close.onchange = week; week();
+
+/* ---- words that depend on the business ---- */
+function words() {
+  const b = biz(); fitName();
+  $("#inbox").replaceChildren(...b.night.map((r) => { const li = el("li"), n = el("p", "", "Next: " + r[3]); li.append(el("b", "", r[1]), el("p", "", r[2]), n, el("time", "", r[0])); return li; }));
+  $("#crm source").srcset = "/v4/crm/" + kind + "-m.webp"; $("#crm img").src = "/v4/crm/" + kind + "-d.webp";
+}
+/* ---- the Arabic call ---- */
+const ar = $("#arau"), ab = $("#arplay"), ac = $("#arwave"), ax = ac.getContext("2d"), at = $("#artime"), al = $("#artalk");
+function quiet() { ar.pause(); }
+function arDraw() {
+  const r = ac.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), P = D.ar.peaks, w = r.width / P.length, t = ar.currentTime / D.ar.dur; if (!r.width) return;
+  if (ac.width !== Math.round(r.width * d)) { ac.width = Math.round(r.width * d); ac.height = Math.round(r.height * d); } ax.setTransform(d, 0, 0, d, 0, 0); ax.clearRect(0, 0, r.width, r.height);
+  P.forEach((v, i) => { const f = (i + 0.5) / P.length; let who = "C"; D.ar.lines.forEach((l) => { if (f * D.ar.dur >= l.t - 0.15) who = l.who; }); const h = Math.max(3, (0.06 + v * 0.94) * r.height), b = Math.max(1.5, w * 0.58);
+    ax.globalAlpha = !t || f <= t ? 1 : 0.25; ax.fillStyle = who === "A" ? "#08705f" : "#08211b"; ax.beginPath(); ax.roundRect ? ax.roundRect(i * w, (r.height - h) / 2, b, h, b / 2) : ax.rect(i * w, (r.height - h) / 2, b, h); ax.fill(); });
+}
+function arSync() {
+  const t = ar.currentTime, on = !ar.paused; al.classList.toggle("on", on); let k = -1; D.ar.lines.forEach((l, i) => { if (t >= l.t - 0.05) k = i; });
+  [...al.children].forEach((li, i) => li.classList.toggle("now", on && i === k)); at.textContent = mmss(t) + " / " + mmss(D.ar.dur); ab.textContent = on ? "Pause" : t > 0 && !ar.ended ? "Carry on" : ar.ended ? "Play it again" : "Play the Arabic call"; arDraw();
+}
+ab.onclick = () => { if (ar.paused) { au.pause(); ring.pause(); ar.play().catch(() => { ab.textContent = "The sound didn’t start. Tap again."; }); } else ar.pause(); };
+ar.onplay = ar.onpause = ar.onended = ar.ontimeupdate = arSync; addEventListener("resize", arDraw); arSync();
+
+reset(); words(); requestAnimationFrame(frame);
+})();</script>
+</body></html>
