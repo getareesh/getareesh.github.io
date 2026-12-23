@@ -205,8 +205,8 @@ footer{flex-wrap:wrap;gap:14px 40px}footer a{color:var(--mut);text-decoration:no
 <dialog id="bk"><div class="bkb"><button class="x" id="bkx" aria-label="Close">×</button><div class="k" style="margin:0">15-minute call</div><h3>Pick a time that suits you.</h3><p>We'll show you Areesh set up for your business and answer your questions. Dubai time.</p>
 <div class="lab">Day</div><div class="opts" id="bkd"></div>
 <div class="lab">Time</div><div class="opts" id="bkt"></div>
-<div class="cta"><a class="btn" id="bkwa" aria-disabled="true" href="#"><span class="d"></span>Confirm on WhatsApp</a><a class="link" id="bkem" href="mailto:getareesh@gmail.com">Or email us</a></div></div></dialog>
-<footer><span>areesh · Dubai, UAE</span><span><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a> &nbsp; <a href="mailto:getareesh@gmail.com">getareesh@gmail.com</a></span><span>Always says it's an AI.</span></footer>
+<div class="cta"><a class="btn" id="bkwa" aria-disabled="true" href="#"><span class="d"></span>Confirm on WhatsApp</a><a class="link" id="bkem" href="mailto:founder@getareesh.com">Or email us</a></div></div></dialog>
+<footer><span>areesh · Dubai, UAE</span><span><a href="https://wa.me/971564638117?text=Hi%2C%20I%27d%20like%20to%20try%20Areesh%20for%20my%20business">WhatsApp</a> &nbsp; <a href="mailto:founder@getareesh.com">founder@getareesh.com</a></span><span>Always says it's an AI.</span></footer>
 <script>
 const au={paused:true};
 // ---- liquid chrome (WebGL) ----
@@ -258,7 +258,7 @@ const bk=document.getElementById('bk'),bkd=document.getElementById('bkd'),bkt=do
 const BUS='business';
 (function(){const now=new Date();let d=new Date(now);let n=0;while(n<5){d.setDate(d.getDate()+1);const w=d.getDay();if(w===0||w===6)continue;n++;const l=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});const b=document.createElement('button');b.textContent=l;b.onclick=()=>{bD=l;[...bkd.children].forEach(x=>x.classList.toggle('on',x===b));upd()};bkd.appendChild(b)}
 ['10:00 am','11:30 am','1:00 pm','3:00 pm','4:30 pm','6:00 pm'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{bT=t;[...bkt.children].forEach(x=>x.classList.toggle('on',x===b));upd()};bkt.appendChild(b)})})();
-function upd(){const ok=bD&&bT;bkwa.setAttribute('aria-disabled',ok?'false':'true');const m="Hi, I'd like to book a 15-min call about Areesh for my "+BUS+(ok?": "+bD+" at "+bT+" (Dubai time).":".");bkwa.href='https://wa.me/971564638117?text='+encodeURIComponent(m);bkem.href='mailto:getareesh@gmail.com?subject='+encodeURIComponent('15-min call about Areesh')+'&body='+encodeURIComponent(m)}
+function upd(){const ok=bD&&bT;bkwa.setAttribute('aria-disabled',ok?'false':'true');const m="Hi, I'd like to book a 15-min call about Areesh for my "+BUS+(ok?": "+bD+" at "+bT+" (Dubai time).":".");bkwa.href='https://wa.me/971564638117?text='+encodeURIComponent(m);bkem.href='mailto:founder@getareesh.com?subject='+encodeURIComponent('15-min call about Areesh')+'&body='+encodeURIComponent(m)}
 upd();
 document.querySelectorAll('.bko').forEach(a=>a.onclick=e=>{e.preventDefault();if(bk.showModal)bk.showModal();else location.href=bkwa.href});
 document.getElementById('bkx').onclick=()=>bk.close();bk.addEventListener('click',e=>{if(e.target===bk)bk.close()});
