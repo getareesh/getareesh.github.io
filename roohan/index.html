@@ -3,8 +3,8 @@
 <title>Roohan · Areesh · Threshold UAE</title>
 <meta name="description" content="Founder of Areesh and Threshold UAE. Private advisory. Tap to save my contact.">
 <meta property="og:title" content="Roohan">
-<meta property="og:description" content="Areesh · Threshold UAE · Private advisory. Tap to save my contact.">
-<meta property="og:image" content="https://getareesh.com/card.png">
+<meta property="og:description" content="Spin my card. Save me. Then bin it.">
+<meta property="og:image" content="https://getareesh.com/roohan/card.jpg">
 <meta property="og:url" content="https://getareesh.com/roohan/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c1613">
@@ -16,17 +16,14 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#1c1613;color:#ece4d3;font-family:Inter,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
-.card{width:100%;max-width:440px;aspect-ratio:85/55;border-radius:16px;background:#2e241f url(bg.png) center/cover;padding:6% 6.5%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px #3a2e27;container-type:inline-size;transition:transform .6s;transform-style:preserve-3d}
-.nm{font-family:'Instrument Serif',serif;font-style:italic;font-size:11.5cqw;line-height:.9;color:#ece4d3}
-.k{font-family:'JetBrains Mono';font-size:2.2cqw;color:#2ab3a3;letter-spacing:.4cqw;text-transform:uppercase;margin-top:1.4cqw}
-.r{display:flex;gap:2.8cqw;margin-top:3cqw}
-.r b{font-family:'JetBrains Mono';font-weight:500;font-size:2.3cqw;color:#2ab3a3;width:4cqw;padding-top:.8cqw}
-.t{font-family:'Space Grotesk';font-weight:700;font-size:3.6cqw}
-.t i{font-style:normal;font-family:Inter;font-weight:400;font-size:2.5cqw;color:#b3a698;margin-left:1.2cqw}
-.d{font-size:2.4cqw;color:#b3a698;margin-top:.3cqw}
-.ft{position:absolute;left:6.5%;right:6.5%;bottom:6%;display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:2.4cqw}
-.ft span:last-child{color:#2ab3a3}
-.save{margin-top:26px;width:100%;max-width:440px;display:block;text-align:center;background:#2ab3a3;color:#1c1613;font-family:'Space Grotesk';font-weight:700;font-size:18px;padding:17px;border-radius:14px;text-decoration:none}
+main.stage{width:100%;max-width:440px;aspect-ratio:85/62;perspective:1100px;position:relative;display:grid;place-items:center}
+.spin{width:100%;aspect-ratio:85/55;position:relative;transform-style:preserve-3d;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:8px;will-change:transform}.spin:active{cursor:grabbing}.spin:focus-visible{outline:2px solid #2ab3a3}
+.face,.edge{position:absolute;inset:0;border-radius:3.6%/5.6%}.face{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face img{width:100%;height:100%;display:block;pointer-events:none}.f{transform:translateZ(3.5px)}.b{transform:rotateY(180deg) translateZ(3.5px)}.edge{background:#cbbfa8;transform:translateZ(calc(var(--z)*1px))}
+.sh{position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(var(--s,-60%))}.b .sh{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%)}
+.hole{position:absolute;right:4.6%;bottom:5.5%;width:11.2%;height:19.5%;background:#ece4d3;opacity:0}.binning .hole{opacity:1}#bin{color:#2ab3a3;z-index:2;overflow:visible;position:absolute;width:104px;bottom:-6px;left:50%;margin-left:-52px;opacity:0}.binning #bin{opacity:1}#lid{transform-origin:82px 12px;transition:transform .25s}.open #lid{transform:rotate(38deg)}
+#said{position:absolute;inset:0 0 34%;display:grid;place-content:center;text-align:center;gap:12px;opacity:0;visibility:hidden;transition:opacity .3s;font:700 24px/1.2 'Space Grotesk'}#said button{background:none;border:0;color:#2ab3a3;font:600 15px Inter;padding:10px;text-decoration:underline}.gone #said{opacity:1;visibility:visible}.gone .spin{visibility:hidden}
+.hint{color:#b3a698;font-size:14px;margin-top:12px}.duo{width:100%;max-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.duo button{min-height:50px;border-radius:14px;background:#2a211c;border:1px solid #3a2e27;color:#eef3f1;font:600 15px Inter}
+.save{margin-top:10px;width:100%;max-width:440px;display:block;text-align:center;background:#2ab3a3;color:#1c1613;font-family:'Space Grotesk';font-weight:700;font-size:18px;padding:17px;border-radius:14px;text-decoration:none}
 .row{width:100%;max-width:440px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .row a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;background:#2a211c;border:1px solid #3a2e27;color:#eef3f1;text-decoration:none;font-size:12.5px;font-weight:600}
 .row svg{width:22px;height:22px;stroke:#2ab3a3;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -40,24 +37,43 @@ h3{width:100%;max-width:440px;font-family:'JetBrains Mono';font-weight:500;font-
 #qr img{width:min(78vw,340px);border-radius:18px;background:#fff}
 #qr p{color:#b3a698;font-size:14px}
 </style><script data-goatcounter="https://getareesh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
-<div class="card">
- <div class="nm">Roohan</div>
- <div class="k">Three doors · one number</div>
- <div class="r"><b>01</b><div><div class="t">Areesh<i>Founder</i></div><div class="d">AI receptionist. Answers and books when you can't.</div></div></div>
- <div class="r"><b>02</b><div><div class="t">Threshold UAE<i>Founder</i></div><div class="d">Free toolkit to rent and buy property in the UAE.</div></div></div>
- <div class="r"><b>03</b><div><div class="t">Private advisory</div><div class="d">Grow and protect what you earn here.</div></div></div>
- <div class="ft"><span>+971 56 463 8117</span><span>founder@thresholduae.com</span></div>
-</div>
+<main class="stage" id="stage"><div class="spin" id="card" tabindex="0" role="img" aria-label="Roohan's business card. Front: Areesh, founder. Threshold UAE, founder. Private advisory. +971 56 463 8117, founder@getareesh.com. Back: Don't keep this card. Scan it, then bin it. Drag to turn it, or press Enter to flip.">
+<i class="edge" style="--z:-3"></i><i class="edge" style="--z:-2"></i><i class="edge" style="--z:-1"></i><i class="edge" style="--z:0"></i><i class="edge" style="--z:1"></i><i class="edge" style="--z:2"></i><i class="edge" style="--z:3"></i>
+<div class="face f"><img src="front.webp" alt="" width="1200" height="776" draggable="false"><b class="sh"></b></div><div class="face b"><img src="back.webp" alt="" width="1200" height="776" draggable="false"><i class="hole"></i><b class="sh"></b></div></div>
+<svg id="bin" viewBox="0 0 90 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g id="lid"><line x1="8" y1="12" x2="82" y2="12"/><path d="M34 12v-7h22v7"/></g><path d="M14 14h62l-7 52H21z"/><path d="M35 28l2 26M55 28l-2 26"/></g></svg><div id="said" role="status"><p>Binned. Good.<br>Now save me instead.</p><button type="button" id="again">Fish it out</button></div></main>
+<p class="hint" id="hint">Spin it with your finger</p>
+<div class="duo"><button type="button" id="share">Share my card</button><button type="button" id="toss">Bin it</button></div>
 <a class="save" href="/roohan.vcf">Save my contact</a>
 <div class="row">
  <a href="https://wa.me/971564638117"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
  <a href="tel:+971564638117"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
- <a href="mailto:founder@thresholduae.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</a>
+ <a href="mailto:founder@getareesh.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</a>
 </div>
 <h3>What I do</h3>
-<a class="lk" href="https://getareesh.com"><div><b>Areesh</b><span>Hear the AI receptionist answer a real call</span></div><span>→</span></a>
+<a class="lk" href="https://getareesh.com"><div><b>Areesh</b><span>Hear the AI receptionist answer a call</span></div><span>→</span></a>
 <a class="lk" href="https://thresholduae.com"><div><b>Threshold UAE</b><span>Free toolkit to rent and buy in the UAE</span></div><span>→</span></a>
 <a class="lk" href="https://wa.me/971564638117?text=Hi%20Roohan%2C%20I%27d%20like%20to%20talk%20about%20property%20%2F%20investing"><div><b>Private advisory</b><span>Grow and protect what you earn here. Message me</span></div><span>→</span></a>
 <button class="qbtn" onclick="qr.style.display='flex'">Show my QR</button>
 <div id="qr" onclick="this.style.display='none'"><img src="qr.svg" alt="QR"><p>Scan to save Roohan · tap to close</p></div>
-</body></html>
+<script>
+(()=>{const $=i=>document.getElementById(i),c=$("card"),st=$("stage"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,sh=document.querySelectorAll(".sh");
+let x=0,y=calm?0:-540,vx=0,vy=0,held=false,px,py,pt,busy=false,touched=false,aim=false,face=0,t0=performance.now();
+const put=(e="")=>{c.style.transform=e+`rotateX(${x}deg) rotateY(${y}deg)`;const a=((y%180)+180)%180,k=a>90?a-180:a;sh.forEach(s=>s.style.setProperty("--s",(k*1.7+x*.6-62)+"%"))};
+function loop(n){if(!busy&&!document.hidden){if(!held){y+=vy;x+=vx;vy*=.955;vx*=.93;if(aim||Math.abs(vy)<3.2){if(touched&&!aim)face=Math.round((y+vy*9)/180)*180;const sway=calm||touched?0:Math.sin((n-t0)/1100)*7;vy+=(face+sway-y)*.012;vy*=.93}x+=(0-x)*.07}put()}requestAnimationFrame(loop)}
+c.onpointerdown=e=>{if(busy)return;held=true;touched=true;aim=false;c.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY;pt=e.timeStamp;vx=vy=0;$("hint").textContent="Flick it to keep it spinning"};
+c.onpointermove=e=>{if(!held)return;const dx=e.clientX-px,dy=e.clientY-py,d=Math.max(6,e.timeStamp-pt);y+=dx*.62;x=Math.max(-75,Math.min(75,x-dy*.5));vy=vy*.4+(dx*.62/d*16)*.6;vx=vx*.4+(-dy*.5/d*16)*.6;px=e.clientX;py=e.clientY;pt=e.timeStamp};
+c.onpointerup=c.onpointercancel=e=>{held=false;if(e.timeStamp-pt>90)vx=vy=0;vy=Math.max(-46,Math.min(46,vy))};
+const flip=()=>{touched=true;face=Math.round(y/180)*180+180;vy=0;aim=true;if(calm)y=face};c.ondblclick=flip;c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();flip()}else if(e.key=="ArrowRight"){touched=true;aim=false;vy=9}else if(e.key=="ArrowLeft"){touched=true;aim=false;vy=-9}};
+const turn=to=>new Promise(ok=>{const a=y,ax=x,d=calm?1:Math.min(700,Math.abs(to-a)*3.4+60),b=performance.now(),go=n=>{const p=Math.min(1,(n-b)/d),e=1-Math.pow(1-p,3);y=a+(to-a)*e;x=ax*(1-e);put();p<1?requestAnimationFrame(go):ok()};requestAnimationFrame(go)});
+const wait=m=>new Promise(r=>setTimeout(r,m));
+$("toss").onclick=async()=>{if(busy)return;busy=true;$("toss").disabled=true;const T=calm?1:900,h=c.offsetHeight,w=c.offsetWidth,y1=(Math.round((y-180)/360)*360)+180;
+await turn(y1);const B=$("bin"),bw=104,bh=bw*70/90,cx=.8976*w,cy=(st.offsetHeight-h)/2+.878*h,fx=w/2,fy=st.offsetHeight+6-bh/2,k=.0659*w/(bw*74/90),dx=cx-fx,dy=cy-fy;   // starts exactly on the printed bin
+st.classList.add("binning");navigator.vibrate&&navigator.vibrate(12);
+if(!calm)await B.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,color:"#060807",easing:"ease-in-out"},{transform:`translate(${dx-4}px,${dy-6}px) scale(${k*1.5}) rotate(-14deg)`,color:"#060807",offset:.2,easing:"ease-in-out"},{transform:`translate(${dx}px,${dy-4}px) scale(${k*1.6}) rotate(12deg)`,color:"#060807",offset:.36,easing:"cubic-bezier(.3,0,.5,1)"},{transform:`translate(${dx*.5}px,${-h*.5}px) scale(1.12) rotate(-10deg)`,color:"#2ab3a3",offset:.68,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:"translate(0,5px) scale(1.1,.84)",color:"#2ab3a3",offset:.88,easing:"ease-out"},{transform:"none",color:"#2ab3a3"}],{duration:1250}).finished;
+st.classList.add("open");await wait(calm?0:230);const y0=y;
+await new Promise(ok=>{const b=performance.now(),go=n=>{const p=Math.min(1,(n-b)/T),s=1-.86*p*p,up=-Math.sin(p*Math.PI)*h*.42+p*p*h*.5;y=y0+p*620;x=p*50;put(`translateY(${up}px) scale(${s}) `);p<1?requestAnimationFrame(go):ok()};requestAnimationFrame(go)});
+st.classList.add("gone");st.classList.remove("open");navigator.vibrate&&navigator.vibrate(20);$("hint").textContent="Nobody opens a card drawer";$("again").focus({preventScroll:true})};
+$("again").onclick=()=>{st.classList.remove("gone","binning");x=0;y=calm?0:-360;vx=vy=0;face=0;touched=true;aim=true;busy=false;$("toss").disabled=false;$("hint").textContent="Spin it with your finger"};
+$("share").onclick=async()=>{const u="https://getareesh.com/roohan/",b=$("share");try{if(navigator.share)await navigator.share({title:"Roohan",text:"Spin my card. Save me. Then bin it.",url:u});else{await navigator.clipboard.writeText(u);b.textContent="Link copied";setTimeout(()=>b.textContent="Share my card",1800)}}catch(e){}};
+put();requestAnimationFrame(loop)})();
+</script></body></html>

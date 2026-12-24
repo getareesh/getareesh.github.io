@@ -2,11 +2,12 @@ BEGIN:VCARD
 VERSION:3.0
 N:;Roohan;;;
 FN:Roohan
-TITLE:Founder · Areesh | Founder · Threshold UAE | Private advisory
-TEL;TYPE=CELL:+971564638117
+ORG:Areesh
+TITLE:Founder\, Areesh
+TEL;TYPE=CELL,PREF:+971564638117
+EMAIL;TYPE=WORK,PREF:founder@getareesh.com
 EMAIL;TYPE=WORK:founder@thresholduae.com
-EMAIL;TYPE=WORK:founder@getareesh.com
 URL:https://getareesh.com
 URL:https://thresholduae.com
-NOTE:Areesh: AI receptionist that answers and books for busy businesses. Threshold UAE: free toolkit to rent and buy property in the UAE. Private advisory: ask me. WhatsApp: wa.me/971564638117
+NOTE:Areesh: AI receptionist that answers calls for busy businesses. Threshold UAE: free toolkit to rent and buy property in the UAE. Private advisory: ask me. WhatsApp: wa.me/971564638117
 END:VCARD
