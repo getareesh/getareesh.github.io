@@ -5,10 +5,10 @@
 <title>Roohan, founder of Areesh</title>
 <meta name="description" content="Roohan, founder of Areesh and Threshold UAE. Spin my card, save my contact, then bin it.">
 <link rel="canonical" href="https://getareesh.com/roohan/">
-<meta property="og:title" content="Roohan"><meta property="og:description" content="Spin my card. Save me. Then bin it."><meta property="og:image" content="https://getareesh.com/roohan/card.jpg?v=2"><meta property="og:url" content="https://getareesh.com/roohan/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Roohan"><meta property="og:description" content="Spin my card. Save me. Then bin it."><meta property="og:image" content="https://getareesh.com/roohan/card.jpg?v=3"><meta property="og:url" content="https://getareesh.com/roohan/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c1613"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Roohan">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
-<link rel="preload" as="image" href="front.webp?v=2" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="grotesk.woff2" crossorigin>
+<link rel="preload" as="image" href="front.webp?v=3" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="grotesk.woff2" crossorigin>
 <style>
 @font-face{font-family:Grotesk;src:url(grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -41,6 +41,7 @@ button,a{color:inherit;font:inherit}button{border:0;background:none;cursor:point
 .floor{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:visible;pointer-events:none;visibility:hidden}
 .stage[data-bin] .floor{visibility:visible}.stage[data-bin=down] .floor{z-index:2}
 .stage[data-bin=down] .print,.stage[data-bin=leave] .print{visibility:hidden}
+.sea{position:absolute;inset:0;z-index:4;width:100%;height:100%;overflow:visible;pointer-events:none;visibility:hidden;fill:none;stroke-linecap:round;stroke-linejoin:round}.sea.out{visibility:visible}#line{stroke:var(--soft);stroke-width:1.4}#hook{stroke:var(--night);stroke-width:7}#hook .top{stroke:var(--bone);stroke-width:3}#h1{stroke:inherit}
 .said{position:absolute;inset:0 0 34%;z-index:3;display:grid;place-content:center;text-align:center;font:600 clamp(24px,6.8vw,34px)/1.12 Grotesk,sans-serif;letter-spacing:-.03em;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
 .gone .said{opacity:1;transform:none}.gone .card{cursor:pointer}
 
@@ -52,7 +53,7 @@ button,a{color:inherit;font:inherit}button{border:0;background:none;cursor:point
 .save:hover{background:#3cc7b6}
 h2{font:600 23px/1.2 Grotesk,sans-serif;letter-spacing:-.025em;margin:38px 0 6px}
 .doors{list-style:none;padding:0}.doors a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}.doors li:last-child a{border-bottom:1px solid var(--line)}
-.doors i{font:500 15px Grotesk,sans-serif;color:var(--teal)}.doors b{font:600 18.5px/1.25 Grotesk,sans-serif;letter-spacing:-.015em}.doors u{font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:1.5px;transition:text-decoration-color .2s}.doors a:hover u{text-decoration-color:var(--teal)}.doors span{grid-column:2/-1;color:var(--soft);font-size:15px}
+.doors i{font:500 15px Grotesk,sans-serif;color:var(--teal)}.doors b{font:600 18.5px/1.25 Grotesk,sans-serif;letter-spacing:-.015em}.doors .go{grid-row:1/3;grid-column:3;align-self:center;width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.doors a:hover .go,.doors a:active .go{transform:translateX(4px)}.doors span{grid-column:2;color:var(--soft);font-size:15px}
 .mine{margin-top:22px;min-height:48px;color:var(--soft);font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 dialog{border:0;padding:0;margin:auto;background:none;color:var(--bone);text-align:center;width:min(78vw,350px)}dialog::backdrop{background:rgba(20,15,13,.94)}dialog img{display:block;width:100%;height:auto;border-radius:20px;background:#fff}dialog p{margin-top:16px;color:var(--soft)}
 @media(max-width:480px){.trio a{flex-direction:column;gap:5px;min-height:70px;font-size:15px}.trio svg{width:22px;height:22px}}
@@ -66,13 +67,14 @@ dialog{border:0;padding:0;margin:auto;background:none;color:var(--bone);text-ali
 <div class="stage" id="stage">
 <div class="shade" id="shade"></div>
 <svg class="floor" aria-hidden="true"><g class="bin loose" id="loose"><path d="M14 54h62l-7 52H21z"/><path d="M8 54h74M35 68l2 28M55 68l-2 28"/></g></svg>
-<div class="card" id="card" tabindex="0" role="button" aria-label="Roohan's business card. Front: Areesh, founder, getareesh.com. Threshold UAE, founder, thresholduae.com. Private advisory. +971 56 463 8117. founder@getareesh.com. Back: Don't keep this card. Scan it, then bin it. Press to flip.">
+<div class="card" id="card" tabindex="0" role="button" aria-label="Roohan's business card. Front: Areesh, founder. Threshold UAE, founder. Private advisory. +971 56 463 8117. founder@getareesh.com. Back: Don't keep this card. Scan it, then bin it. Press to flip.">
 <i class="edge" style="transform:translateZ(-2.4px)"></i><i class="edge" style="transform:translateZ(-1.2px)"></i><i class="edge"></i><i class="edge" style="transform:translateZ(1.2px)"></i><i class="edge" style="transform:translateZ(2.4px)"></i>
-<div class="face front"><img src="front.webp?v=2" width="1200" height="776" alt="" draggable="false"><b class="shine"></b></div>
-<div class="face back"><img src="back.webp?v=2" width="1200" height="776" alt="" draggable="false">
+<div class="face front"><img src="front.webp?v=3" width="1200" height="776" alt="" draggable="false"><b class="shine"></b></div>
+<div class="face back"><img src="back.webp?v=3" width="1200" height="776" alt="" draggable="false">
 <svg viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="above"><path d="M-60-90h220V53H-60z"/></clipPath></defs><g class="bin print" id="print" transform="translate(76.3 50.47) scale(.0818) translate(-45 -106)"><path d="M14 54h62l-7 52H21z"/><path d="M8 54h74M35 68l2 28M55 68l-2 28"/><g clip-path="url(#above)"><g id="mini"><g transform="translate(40 22) rotate(-28)"><rect x="-22" y="-14" width="44" height="28" rx="3"/><path d="M-14-4H6M-14 4H0"/></g></g></g></g></svg>
 <b class="shine"></b></div>
 </div>
+<svg class="sea" id="sea" aria-hidden="true"><path id="line"/><g id="hook"><g id="h1"><circle cx="9" cy="-47" r="4"/><path d="M9-43V-9a9 9 0 0 1-18 0v-8l5.500 5"/></g><use href="#h1" class="top"/></g></svg>
 <p class="said" id="said" role="status"></p>
 </div>
 <p class="hint" id="hint">Swipe to spin it. Tap to flip it.</p>
@@ -84,9 +86,9 @@ dialog{border:0;padding:0;margin:auto;background:none;color:var(--bone);text-ali
 <a href="mailto:founder@getareesh.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</a></div>
 <h2>Three doors</h2>
 <ul class="doors">
-<li><a href="https://getareesh.com"><i aria-hidden="true">01</i><b>Areesh</b><u>getareesh.com</u><span>Hear the AI receptionist answer a call.</span></a></li>
-<li><a href="https://thresholduae.com"><i aria-hidden="true">02</i><b>Threshold UAE</b><u>thresholduae.com</u><span>Free toolkit to rent and buy property in the UAE.</span></a></li>
-<li><a href="https://wa.me/971564638117?text=Hi%20Roohan%2C%20I%27d%20like%20to%20talk%20about%20property%20%2F%20investing"><i aria-hidden="true">03</i><b>Private advisory</b><u>Message me</u><span>Grow and protect what you earn here.</span></a></li></ul>
+<li><a href="https://getareesh.com"><i aria-hidden="true">01</i><b>Areesh</b><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Hear the AI receptionist answer a call.</span></a></li>
+<li><a href="https://thresholduae.com"><i aria-hidden="true">02</i><b>Threshold UAE</b><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Free toolkit to rent and buy property in the UAE.</span></a></li>
+<li><a href="https://wa.me/971564638117?text=Hi%20Roohan%2C%20I%27d%20like%20to%20talk%20about%20property%20%2F%20investing"><i aria-hidden="true">03</i><b>Private advisory</b><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Grow and protect what you earn here.</span></a></li></ul>
 <button type="button" class="mine" id="showqr">Show my QR code</button>
 </main>
 <dialog id="qr" aria-label="My QR code"><img src="qr.svg" width="340" height="340" alt="QR code that saves Roohan's contact"><p>Scan to save Roohan. Tap to close.</p></dialog>
@@ -172,15 +174,45 @@ async function throwIt() {
   await run(420, (p) => { const w = Math.sin(p * 9) * (1 - p) ** 1.5; bin(g, g.to.X, g.to.Y, g.to.u * (1 + 0.11 * w), g.to.u * (1 - 0.17 * w), 0, 3); c.ty = g.inside + 0.045 * g.H * w; });   // gulp
   rest(size()); binned = true; busy = false; stage.classList.add("gone"); said.innerHTML = "Binned. Good.<br>Now save me instead."; hint.textContent = "Nobody opens a card drawer."; toss.textContent = "Fish it out"; toss.disabled = false; card.tabIndex = -1;
 }
+/* The bend of the hook sits at X, Y. The line runs up off the top of the screen. */
+function hook(g, X, Y, r) {
+  const k = g.mm / 4.16, t = (r * Math.PI) / 180, ex = X + (9 * Math.cos(t) + 51 * Math.sin(t)) * k, ey = Y + (9 * Math.sin(t) - 51 * Math.cos(t)) * k;
+  $("hook").setAttribute("transform", `translate(${X} ${Y}) rotate(${r}) scale(${k})`); $("line").setAttribute("d", `M${ex} ${ey}Q${ex + r * 0.6} ${ey - 90} ${g.cx + 20 * k} -260`);
+}
+/* Where the card's top right corner is on the screen, a little inside the edge. And the other way round: hang the card from X, Y. */
+const corner = (g) => { const t = (c.z * Math.PI) / 180, w = g.mm * 40.5 * c.s, h = -g.mm * 25.5 * c.s; return { x: w * Math.cos(t) - h * Math.sin(t), y: w * Math.sin(t) + h * Math.cos(t) }; };
+const hang = (g, X, Y) => { const o = corner(g); c.tx = X - o.x - g.cx; c.ty = Y - o.y - g.cy; };
+/* Fishing is simulated, not drawn: gravity, a line that stretches, and a card that swings from its corner with its own weight. */
+const sim = (secs, step, draw) => new Promise((ok) => { let b, l, t = 0; const h = 1 / 240, go = (n) => { b ??= n; if (l && n - l > 120) b += n - l - 16; l = n; const T = Math.min(secs, calm ? secs : (n - b) / 1000); for (; t < T; t += h) step(h, t); draw(t); paint(); t < secs ? requestAnimationFrame(go) : ok(); }; requestAnimationFrame(go); });
 async function fishIt() {
   busy = true; binned = false; toss.disabled = true; stage.classList.remove("gone"); said.textContent = ""; hint.textContent = "";
-  const g = size();
-  await run(880, (p) => {
-    const e = out(p), k = 1 - soft(cap((p - 0.34) / 0.34)); c.s = mix(0.165, 1, soft(cap((p - 0.1) / 0.8))); c.ty = mix(g.inside, 0, soft(p)) - 0.42 * g.H * arc(cap(p * 1.25)) * (1 - p); c.tx = 2 * (1 - e); c.z = -18 * (1 - e); c.x = 0; c.y = mix(180, 360, soft(p));
-    if (p > 0.26) stage.dataset.bin = "leave"; bin(g, g.to.X, g.to.Y, g.to.u * k, g.to.u * k * (1 + 0.12 * arc(cap(p * 3))), 0, 3);
+  const g = size(), px = g.mm / 4.16, G = 2400 * px, o = corner(g), hx = g.cx + c.tx + o.x, hy = g.cy + c.ty + o.y, top = g.cy - g.H * 0.36, x1 = g.cx + 12 * px, deg = 180 / Math.PI;
+  const k = { x: hx + 34 * px, y: -110 * px, vx: -70 * px, vy: 620 * px, a: 0.28, va: 0 };                                                                      // the hook: where its bend is, how fast, its tilt
+  const base = (r, u = 1) => bin(g, g.to.X, g.to.Y, g.to.u * u, g.to.u * u, r, 3), show = () => hook(g, k.x, k.y, k.a * deg);
+  $("sea").classList.add("out");
+  await sim(0.78, (h) => {                                                                                                                                  // falls on a loose line, which snaps tight and bounces
+    const tight = Math.max(0, k.y - hy), ax = (-3 * G / (420 * px)) * (k.x - hx) - 5 * k.vx; k.vy += (G - 2600 * tight - (tight ? 58 : 0.5) * k.vy) * h; k.y += k.vy * h; k.vx += ax * h; k.x += k.vx * h;
+    k.va += ((-G * Math.sin(k.a) + ax * Math.cos(k.a)) / (55 * px) - 3.5 * k.va) * h; k.a += k.va * h;
+  }, show);
+  const ex = k.x - hx, ey = k.y - hy, ea = k.a; navigator.vibrate && navigator.vibrate([10, 90, 16]);
+  await run(460, (p) => {                                                                                                                                // it's stuck: two pulls, the second one harder
+    const w = (p < 0.42 ? 4 * arc(p / 0.42) : 9 * ((p - 0.42) / 0.58) ** 2) * px, e = 1 - out(cap(p * 3)); k.x = hx + ex * e; k.y = hy - w + ey * e; k.a = ea * e; hang(g, hx, hy - w); show(); base(w / px * 0.45);
   });
+  Object.assign(k, { x: hx, y: hy - 9 * px, vx: 0, vy: -640 * px, a: 0, va: 0 }); let q = (c.z + 57.8) / deg, vq = 0;                                       // it pops free. q is how far the card is from hanging straight
+  await sim(1.45, (h, t) => {
+    const reel = mix(hy, top, soft(cap(t / 0.8))), ay = Math.max(-3 * G, Math.min(0.8 * G, 230 * (reel - k.y) - 13 * k.vy)), ax = (-1.7 * G / (300 * px)) * (k.x - x1) - 2 * k.vx - 0.07 * G * Math.sin(q);
+    k.vy += ay * h; k.y += k.vy * h; k.vx += ax * h; k.x += k.vx * h; c.s = mix(0.165, 0.5, soft(cap((t - 0.22) / 0.85)));
+    const long = (4 / 3) * 47.9 * g.mm * c.s, still = t < 0.09 ? 40 : 1.15; vq += ((-(G - ay) * Math.sin(q) + ax * Math.cos(q)) / long - still * vq) * h; q += vq * h;   // a card hung by its corner swings like a pendulum two thirds of its diagonal long
+    k.va += (160 * (q * 0.28 - k.a) - 14 * k.va) * h; k.a += k.va * h; c.z = -57.8 + q * deg;
+  }, (t) => { hang(g, k.x, k.y); show(); if (t > 0.26) stage.dataset.bin = "leave"; base(4 * Math.exp(-5 * t) * Math.cos(21 * t), 1 - soft(cap((t - 0.62) / 0.4))); });
+  const v = { tx: k.vx, ty: k.vy, z: vq * deg, s: 0, y: 0 }, to = { tx: 0, ty: 0, z: 0, s: 1, y: 360 }, stiff = { tx: 75, ty: 75, z: 62, s: 66, y: 46 }; Object.assign(k, { vy: -160 * px, va: -9 });
+  await sim(1.2, (h) => {                                                                                                                               // slips off, keeping the speed it had, and settles. The hook, suddenly light, flies up
+    for (const n in to) { v[n] += (stiff[n] * (to[n] - c[n]) - 1.3 * Math.sqrt(stiff[n]) * v[n]) * h; c[n] += v[n] * h; }
+    k.vy -= 1500 * px * h; k.y += k.vy * h; k.va += ((-G * Math.sin(k.a)) / (55 * px) - 2 * k.va) * h; k.a += k.va * h;
+  }, show);
+  $("sea").classList.remove("out");
   Object.assign(c, { x: 0, y: 0, z: 0, tx: 0, ty: 0, s: 1 }); vx = vy = aim = 0; delete stage.dataset.bin; print.setAttribute("transform", HOME); print.style.strokeWidth = ""; mini.removeAttribute("transform");
-  busy = false; toss.textContent = "Bin it"; toss.disabled = false; hint.textContent = "Fine, keep it."; card.tabIndex = 0; paint();
+  busy = false; toss.textContent = "Bin it"; toss.disabled = false; hint.textContent = "Good catch. Now save me."; card.tabIndex = 0; paint();
 }
 toss.onclick = () => { if (!busy) binned ? fishIt() : throwIt(); };
 stage.addEventListener("click", () => { if (binned && !busy) fishIt(); });
