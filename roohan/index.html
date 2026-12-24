@@ -1,79 +1,205 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Roohan · Areesh · Threshold UAE</title>
-<meta name="description" content="Founder of Areesh and Threshold UAE. Private advisory. Tap to save my contact.">
-<meta property="og:title" content="Roohan">
-<meta property="og:description" content="Spin my card. Save me. Then bin it.">
-<meta property="og:image" content="https://getareesh.com/roohan/card.jpg">
-<meta property="og:url" content="https://getareesh.com/roohan/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1c1613">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Roohan">
-<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roohan, founder of Areesh</title>
+<meta name="description" content="Roohan, founder of Areesh and Threshold UAE. Spin my card, save my contact, then bin it.">
+<link rel="canonical" href="https://getareesh.com/roohan/">
+<meta property="og:title" content="Roohan"><meta property="og:description" content="Spin my card. Save me. Then bin it."><meta property="og:image" content="https://getareesh.com/roohan/card.jpg?v=2"><meta property="og:url" content="https://getareesh.com/roohan/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1613"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Roohan">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<link rel="preload" as="image" href="front.webp?v=2" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="grotesk.woff2" crossorigin>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#1c1613;color:#ece4d3;font-family:Inter,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
-main.stage{width:100%;max-width:440px;aspect-ratio:85/62;perspective:1100px;position:relative;display:grid;place-items:center}
-.spin{width:100%;aspect-ratio:85/55;position:relative;transform-style:preserve-3d;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:8px;will-change:transform}.spin:active{cursor:grabbing}.spin:focus-visible{outline:2px solid #2ab3a3}
-.face,.edge{position:absolute;inset:0;border-radius:3.6%/5.6%}.face{overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.face img{width:100%;height:100%;display:block;pointer-events:none}.f{transform:translateZ(3.5px)}.b{transform:rotateY(180deg) translateZ(3.5px)}.edge{background:#cbbfa8;transform:translateZ(calc(var(--z)*1px))}
-.sh{position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(var(--s,-60%))}.b .sh{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%)}
-.hole{position:absolute;right:4.6%;bottom:5.5%;width:11.2%;height:19.5%;background:#ece4d3;opacity:0}.binning .hole{opacity:1}#bin{color:#2ab3a3;z-index:2;overflow:visible;position:absolute;width:104px;bottom:-6px;left:50%;margin-left:-52px;opacity:0}.binning #bin{opacity:1}#lid{transform-origin:82px 12px;transition:transform .25s}.open #lid{transform:rotate(38deg)}
-#said{position:absolute;inset:0 0 34%;display:grid;place-content:center;text-align:center;gap:12px;opacity:0;visibility:hidden;transition:opacity .3s;font:700 24px/1.2 'Space Grotesk'}#said button{background:none;border:0;color:#2ab3a3;font:600 15px Inter;padding:10px;text-decoration:underline}.gone #said{opacity:1;visibility:visible}.gone .spin{visibility:hidden}
-.hint{color:#b3a698;font-size:14px;margin-top:12px}.duo{width:100%;max-width:440px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.duo button{min-height:50px;border-radius:14px;background:#2a211c;border:1px solid #3a2e27;color:#eef3f1;font:600 15px Inter}
-.save{margin-top:10px;width:100%;max-width:440px;display:block;text-align:center;background:#2ab3a3;color:#1c1613;font-family:'Space Grotesk';font-weight:700;font-size:18px;padding:17px;border-radius:14px;text-decoration:none}
-.row{width:100%;max-width:440px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.row a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;background:#2a211c;border:1px solid #3a2e27;color:#eef3f1;text-decoration:none;font-size:12.5px;font-weight:600}
-.row svg{width:22px;height:22px;stroke:#2ab3a3;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-h3{width:100%;max-width:440px;font-family:'JetBrains Mono';font-weight:500;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8c7f72;margin:30px 0 10px}
-.lk{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:14px;background:#2a211c;border:1px solid #3a2e27;color:#eef3f1;text-decoration:none;margin-bottom:10px}
-.lk div b{font-family:'Space Grotesk';font-size:16px;display:block}
-.lk div span{font-size:12.5px;color:#b3a698}
-.lk>span{color:#2ab3a3;font-size:20px}
-.qbtn{margin-top:22px;background:none;border:1px solid #3a2e27;color:#eef3f1;font:600 14px Inter;padding:12px 20px;border-radius:30px}
-#qr{display:none;position:fixed;inset:0;background:rgba(28,22,19,.95);align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:9}
-#qr img{width:min(78vw,340px);border-radius:18px;background:#fff}
-#qr p{color:#b3a698;font-size:14px}
-</style><script data-goatcounter="https://getareesh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
-<main class="stage" id="stage"><div class="spin" id="card" tabindex="0" role="img" aria-label="Roohan's business card. Front: Areesh, founder. Threshold UAE, founder. Private advisory. +971 56 463 8117, founder@getareesh.com. Back: Don't keep this card. Scan it, then bin it. Drag to turn it, or press Enter to flip.">
-<i class="edge" style="--z:-3"></i><i class="edge" style="--z:-2"></i><i class="edge" style="--z:-1"></i><i class="edge" style="--z:0"></i><i class="edge" style="--z:1"></i><i class="edge" style="--z:2"></i><i class="edge" style="--z:3"></i>
-<div class="face f"><img src="front.webp" alt="" width="1200" height="776" draggable="false"><b class="sh"></b></div><div class="face b"><img src="back.webp" alt="" width="1200" height="776" draggable="false"><i class="hole"></i><b class="sh"></b></div></div>
-<svg id="bin" viewBox="0 0 90 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g id="lid"><line x1="8" y1="12" x2="82" y2="12"/><path d="M34 12v-7h22v7"/></g><path d="M14 14h62l-7 52H21z"/><path d="M35 28l2 26M55 28l-2 26"/></g></svg><div id="said" role="status"><p>Binned. Good.<br>Now save me instead.</p><button type="button" id="again">Fish it out</button></div></main>
-<p class="hint" id="hint">Spin it with your finger</p>
-<div class="duo"><button type="button" id="share">Share my card</button><button type="button" id="toss">Bin it</button></div>
-<a class="save" href="/roohan.vcf">Save my contact</a>
-<div class="row">
- <a href="https://wa.me/971564638117"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
- <a href="tel:+971564638117"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
- <a href="mailto:founder@getareesh.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</a>
+@font-face{font-family:Grotesk;src:url(grotesk.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--night:#1c1613;--raised:#2a211c;--line:#3f322a;--bone:#ece4d3;--soft:#b9ac9e;--teal:#2ab3a3;--ink:#060807;--w:440px}
+@media(min-width:760px){:root{--w:520px}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{color:var(--bone);font:400 16px/1.45 Inter,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:var(--w);display:flex;flex-direction:column}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,a{color:inherit;font:inherit}button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:14px}
+
+/* the card */
+.stage{position:relative;z-index:0;aspect-ratio:85/63;display:grid;place-items:center;perspective:1100px}
+.stage>*{grid-area:1/1}
+.card{position:relative;z-index:1;width:100%;aspect-ratio:85/55;transform-style:preserve-3d;touch-action:pan-y;cursor:grab;will-change:transform}
+.card:active{cursor:grabbing}.card:focus-visible{outline-offset:10px}
+.face,.edge{position:absolute;inset:0;border-radius:3.6%/5.6%}
+.face{overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face img,.face svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.front{transform:translateZ(3px)}.back{transform:rotateY(180deg) translateZ(3px);background:var(--bone)}
+.edge{background:#cfc3ac}
+.shine{position:absolute;inset:-60%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.17) 50%,transparent 58%);transform:translateX(-62%)}
+.back .shine{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%)}
+.shade{align-self:end;width:86%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent);pointer-events:none}
+
+/* One bin, drawn twice: black on the card, cream off it. So it's always the right colour, even half way over the edge. */
+.bin{stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.bin.print{stroke:var(--ink);fill:var(--bone)}.bin.loose{stroke:var(--bone);fill:var(--night)}
+.floor{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:visible;pointer-events:none;visibility:hidden}
+.stage[data-bin] .floor{visibility:visible}.stage[data-bin=down] .floor{z-index:2}
+.stage[data-bin=down] .print,.stage[data-bin=leave] .print{visibility:hidden}
+.said{position:absolute;inset:0 0 34%;z-index:3;display:grid;place-content:center;text-align:center;font:600 clamp(24px,6.8vw,34px)/1.12 Grotesk,sans-serif;letter-spacing:-.03em;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
+.gone .said{opacity:1;transform:none}.gone .card{cursor:pointer}
+
+.hint{color:var(--soft);font-size:15px;text-align:center;min-height:1.45em;margin-top:8px}
+.duo,.trio{display:grid;gap:10px;margin-top:14px}.duo{grid-template-columns:1fr 1fr}.trio{grid-template-columns:repeat(3,1fr);margin-top:10px}
+.duo button,.trio a{min-height:52px;border-radius:15px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:15.5px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .2s}
+.duo button:hover,.trio a:hover{background:#352a23}.duo button:active,.trio a:active{background:#3f322a}.trio svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.save{margin-top:10px;min-height:62px;border-radius:17px;background:var(--teal);color:#0f0b09;font:600 20px/1 Grotesk,sans-serif;letter-spacing:-.015em;text-decoration:none;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.save:hover{background:#3cc7b6}
+h2{font:600 23px/1.2 Grotesk,sans-serif;letter-spacing:-.025em;margin:38px 0 6px}
+.doors{list-style:none;padding:0}.doors a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}.doors li:last-child a{border-bottom:1px solid var(--line)}
+.doors i{font:500 15px Grotesk,sans-serif;color:var(--teal)}.doors b{font:600 18.5px/1.25 Grotesk,sans-serif;letter-spacing:-.015em}.doors u{font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:1.5px;transition:text-decoration-color .2s}.doors a:hover u{text-decoration-color:var(--teal)}.doors span{grid-column:2/-1;color:var(--soft);font-size:15px}
+.mine{margin-top:22px;min-height:48px;color:var(--soft);font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+dialog{border:0;padding:0;margin:auto;background:none;color:var(--bone);text-align:center;width:min(78vw,350px)}dialog::backdrop{background:rgba(20,15,13,.94)}dialog img{display:block;width:100%;height:auto;border-radius:20px;background:#fff}dialog p{margin-top:16px;color:var(--soft)}
+@media(max-width:480px){.trio a{flex-direction:column;gap:5px;min-height:70px;font-size:15px}.trio svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:no-preference){.gone~.save{animation:call 1.15s .25s 2}@keyframes call{0%{box-shadow:0 0 0 0 rgba(42,179,163,.6)}100%{box-shadow:0 0 0 18px rgba(42,179,163,0)}}}
+</style>
+<script data-goatcounter="https://getareesh.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<h1>Roohan, founder of Areesh and Threshold UAE</h1>
+<div class="stage" id="stage">
+<div class="shade" id="shade"></div>
+<svg class="floor" aria-hidden="true"><g class="bin loose" id="loose"><path d="M14 54h62l-7 52H21z"/><path d="M8 54h74M35 68l2 28M55 68l-2 28"/></g></svg>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Roohan's business card. Front: Areesh, founder, getareesh.com. Threshold UAE, founder, thresholduae.com. Private advisory. +971 56 463 8117. founder@getareesh.com. Back: Don't keep this card. Scan it, then bin it. Press to flip.">
+<i class="edge" style="transform:translateZ(-2.4px)"></i><i class="edge" style="transform:translateZ(-1.2px)"></i><i class="edge"></i><i class="edge" style="transform:translateZ(1.2px)"></i><i class="edge" style="transform:translateZ(2.4px)"></i>
+<div class="face front"><img src="front.webp?v=2" width="1200" height="776" alt="" draggable="false"><b class="shine"></b></div>
+<div class="face back"><img src="back.webp?v=2" width="1200" height="776" alt="" draggable="false">
+<svg viewBox="0 0 85 55" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="above"><path d="M-60-90h220V53H-60z"/></clipPath></defs><g class="bin print" id="print" transform="translate(76.3 50.47) scale(.0818) translate(-45 -106)"><path d="M14 54h62l-7 52H21z"/><path d="M8 54h74M35 68l2 28M55 68l-2 28"/><g clip-path="url(#above)"><g id="mini"><g transform="translate(40 22) rotate(-28)"><rect x="-22" y="-14" width="44" height="28" rx="3"/><path d="M-14-4H6M-14 4H0"/></g></g></g></g></svg>
+<b class="shine"></b></div>
 </div>
-<h3>What I do</h3>
-<a class="lk" href="https://getareesh.com"><div><b>Areesh</b><span>Hear the AI receptionist answer a call</span></div><span>→</span></a>
-<a class="lk" href="https://thresholduae.com"><div><b>Threshold UAE</b><span>Free toolkit to rent and buy in the UAE</span></div><span>→</span></a>
-<a class="lk" href="https://wa.me/971564638117?text=Hi%20Roohan%2C%20I%27d%20like%20to%20talk%20about%20property%20%2F%20investing"><div><b>Private advisory</b><span>Grow and protect what you earn here. Message me</span></div><span>→</span></a>
-<button class="qbtn" onclick="qr.style.display='flex'">Show my QR</button>
-<div id="qr" onclick="this.style.display='none'"><img src="qr.svg" alt="QR"><p>Scan to save Roohan · tap to close</p></div>
+<p class="said" id="said" role="status"></p>
+</div>
+<p class="hint" id="hint">Swipe to spin it. Tap to flip it.</p>
+<div class="duo"><button type="button" id="share" data-goatcounter-click="roohan-share">Share my card</button><button type="button" id="toss" data-goatcounter-click="roohan-bin">Bin it</button></div>
+<a class="save" href="/roohan.vcf" data-goatcounter-click="roohan-save">Save my contact</a>
+<div class="trio">
+<a href="https://wa.me/971564638117"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.500 7.800L3 21l1.200-4.400A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+<a href="tel:+971564638117"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.900v3a2 2 0 0 1-2.200 2 19.800 19.800 0 0 1-8.600-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>Call</a>
+<a href="mailto:founder@getareesh.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</a></div>
+<h2>Three doors</h2>
+<ul class="doors">
+<li><a href="https://getareesh.com"><i aria-hidden="true">01</i><b>Areesh</b><u>getareesh.com</u><span>Hear the AI receptionist answer a call.</span></a></li>
+<li><a href="https://thresholduae.com"><i aria-hidden="true">02</i><b>Threshold UAE</b><u>thresholduae.com</u><span>Free toolkit to rent and buy property in the UAE.</span></a></li>
+<li><a href="https://wa.me/971564638117?text=Hi%20Roohan%2C%20I%27d%20like%20to%20talk%20about%20property%20%2F%20investing"><i aria-hidden="true">03</i><b>Private advisory</b><u>Message me</u><span>Grow and protect what you earn here.</span></a></li></ul>
+<button type="button" class="mine" id="showqr">Show my QR code</button>
+</main>
+<dialog id="qr" aria-label="My QR code"><img src="qr.svg" width="340" height="340" alt="QR code that saves Roohan's contact"><p>Scan to save Roohan. Tap to close.</p></dialog>
 <script>
-(()=>{const $=i=>document.getElementById(i),c=$("card"),st=$("stage"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,sh=document.querySelectorAll(".sh");
-let x=0,y=calm?0:-540,vx=0,vy=0,held=false,px,py,pt,busy=false,touched=false,aim=false,face=0,t0=performance.now();
-const put=(e="")=>{c.style.transform=e+`rotateX(${x}deg) rotateY(${y}deg)`;const a=((y%180)+180)%180,k=a>90?a-180:a;sh.forEach(s=>s.style.setProperty("--s",(k*1.7+x*.6-62)+"%"))};
-function loop(n){if(!busy&&!document.hidden){if(!held){y+=vy;x+=vx;vy*=.955;vx*=.93;if(aim||Math.abs(vy)<3.2){if(touched&&!aim)face=Math.round((y+vy*9)/180)*180;const sway=calm||touched?0:Math.sin((n-t0)/1100)*7;vy+=(face+sway-y)*.012;vy*=.93}x+=(0-x)*.07}put()}requestAnimationFrame(loop)}
-c.onpointerdown=e=>{if(busy)return;held=true;touched=true;aim=false;c.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY;pt=e.timeStamp;vx=vy=0;$("hint").textContent="Flick it to keep it spinning"};
-c.onpointermove=e=>{if(!held)return;const dx=e.clientX-px,dy=e.clientY-py,d=Math.max(6,e.timeStamp-pt);y+=dx*.62;x=Math.max(-75,Math.min(75,x-dy*.5));vy=vy*.4+(dx*.62/d*16)*.6;vx=vx*.4+(-dy*.5/d*16)*.6;px=e.clientX;py=e.clientY;pt=e.timeStamp};
-c.onpointerup=c.onpointercancel=e=>{held=false;if(e.timeStamp-pt>90)vx=vy=0;vy=Math.max(-46,Math.min(46,vy))};
-const flip=()=>{touched=true;face=Math.round(y/180)*180+180;vy=0;aim=true;if(calm)y=face};c.ondblclick=flip;c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();flip()}else if(e.key=="ArrowRight"){touched=true;aim=false;vy=9}else if(e.key=="ArrowLeft"){touched=true;aim=false;vy=-9}};
-const turn=to=>new Promise(ok=>{const a=y,ax=x,d=calm?1:Math.min(700,Math.abs(to-a)*3.4+60),b=performance.now(),go=n=>{const p=Math.min(1,(n-b)/d),e=1-Math.pow(1-p,3);y=a+(to-a)*e;x=ax*(1-e);put();p<1?requestAnimationFrame(go):ok()};requestAnimationFrame(go)});
-const wait=m=>new Promise(r=>setTimeout(r,m));
-$("toss").onclick=async()=>{if(busy)return;busy=true;$("toss").disabled=true;const T=calm?1:900,h=c.offsetHeight,w=c.offsetWidth,y1=(Math.round((y-180)/360)*360)+180;
-await turn(y1);const B=$("bin"),bw=104,bh=bw*70/90,cx=.8976*w,cy=(st.offsetHeight-h)/2+.878*h,fx=w/2,fy=st.offsetHeight+6-bh/2,k=.0659*w/(bw*74/90),dx=cx-fx,dy=cy-fy;   // starts exactly on the printed bin
-st.classList.add("binning");navigator.vibrate&&navigator.vibrate(12);
-if(!calm)await B.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,color:"#060807",easing:"ease-in-out"},{transform:`translate(${dx-4}px,${dy-6}px) scale(${k*1.5}) rotate(-14deg)`,color:"#060807",offset:.2,easing:"ease-in-out"},{transform:`translate(${dx}px,${dy-4}px) scale(${k*1.6}) rotate(12deg)`,color:"#060807",offset:.36,easing:"cubic-bezier(.3,0,.5,1)"},{transform:`translate(${dx*.5}px,${-h*.5}px) scale(1.12) rotate(-10deg)`,color:"#2ab3a3",offset:.68,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:"translate(0,5px) scale(1.1,.84)",color:"#2ab3a3",offset:.88,easing:"ease-out"},{transform:"none",color:"#2ab3a3"}],{duration:1250}).finished;
-st.classList.add("open");await wait(calm?0:230);const y0=y;
-await new Promise(ok=>{const b=performance.now(),go=n=>{const p=Math.min(1,(n-b)/T),s=1-.86*p*p,up=-Math.sin(p*Math.PI)*h*.42+p*p*h*.5;y=y0+p*620;x=p*50;put(`translateY(${up}px) scale(${s}) `);p<1?requestAnimationFrame(go):ok()};requestAnimationFrame(go)});
-st.classList.add("gone");st.classList.remove("open");navigator.vibrate&&navigator.vibrate(20);$("hint").textContent="Nobody opens a card drawer";$("again").focus({preventScroll:true})};
-$("again").onclick=()=>{st.classList.remove("gone","binning");x=0;y=calm?0:-360;vx=vy=0;face=0;touched=true;aim=true;busy=false;$("toss").disabled=false;$("hint").textContent="Spin it with your finger"};
-$("share").onclick=async()=>{const u="https://getareesh.com/roohan/",b=$("share");try{if(navigator.share)await navigator.share({title:"Roohan",text:"Spin my card. Save me. Then bin it.",url:u});else{await navigator.clipboard.writeText(u);b.textContent="Link copied";setTimeout(()=>b.textContent="Share my card",1800)}}catch(e){}};
-put();requestAnimationFrame(loop)})();
-</script></body></html>
+(() => {
+const $ = (i) => document.getElementById(i), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stage = $("stage"), card = $("card"), print = $("print"), loose = $("loose"), mini = $("mini"), shade = $("shade"), toss = $("toss"), hint = $("hint"), said = $("said"), shines = [...document.querySelectorAll(".shine")];
+const mix = (a, b, p) => a + (b - a) * p, cap = (v) => Math.max(0, Math.min(1, v)), out = (p) => 1 - (1 - p) ** 3, soft = (p) => (1 - Math.cos(Math.PI * p)) / 2, arc = (p) => Math.sin(Math.PI * p);
+const HOME = print.getAttribute("transform");                       // where the bin is printed, in millimetres of card
+const c = { x: 0, y: 0, z: 0, tx: 0, ty: 0, s: 1 };                 // the card: turns in degrees, moves in pixels, size
+let vx = 0, vy = 0, aim = 0, held = null, busy = false, intro = false, binned = false, touched = false, last = 0, calmFrom = 0;
+
+function paint() {
+  card.style.transform = `translate3d(${c.tx}px,${c.ty}px,0) scale(${c.s}) rotateZ(${c.z}deg) rotateX(${c.x}deg) rotateY(${c.y}deg)`;
+  // The shine sweeps in from the side the card is turning towards, so it works both ways. Flat on, there is none.
+  const a = (((c.y % 180) + 270) % 180) - 90, side = a < 0 ? -1 : 1, at = side * (Math.abs(a) * 1.7 + Math.abs(c.x) * 0.6 - 62);
+  shines.forEach((e) => (e.style.transform = `translateX(${at}%)`));
+  shade.style.transform = `scaleX(${0.3 + 0.7 * Math.abs(Math.cos((c.y * Math.PI) / 180))})`; shade.style.opacity = cap((c.s - 0.72) / 0.28);
+}
+
+/* ---- spinning: real time, not frames, so a slow phone and a fast one feel the same ---- */
+const settle = () => (aim = Math.round((c.y + vy * 0.28) / 180) * 180);
+function move(dt, now) {
+  if (Math.abs(vy) > 280) { vy *= Math.exp(-1.5 * dt); c.y += vy * dt; if (Math.abs(vy) <= 280) settle(); }
+  else { const sway = touched || calm ? 0 : 6 * Math.sin((now - calmFrom) / 1100); vy += ((aim + sway - c.y) * 55 - vy * 11.5) * dt; c.y += vy * dt; }
+  vx += (-c.x * 70 - vx * 14) * dt; c.x += vx * dt;
+}
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  if (!busy && !intro && !binned && !held) { move(dt / 2, now); move(dt / 2, now); paint(); }
+  requestAnimationFrame(frame);
+}
+const flip = (d = 1) => { touched = true; aim = Math.round(c.y / 180) * 180 + 180 * d; vy = 250 * d; if (calm) { c.y = aim; vy = 0; } };
+card.addEventListener("pointerdown", (e) => {
+  if (busy || binned) return; touched = true; vx = vy = 0; held = { x: e.clientX, y: e.clientY, t: e.timeStamp, x0: e.clientX, y0: e.clientY, t0: e.timeStamp }; card.setPointerCapture(e.pointerId);
+});
+card.addEventListener("pointermove", (e) => {
+  if (!held) return; const k = 205 / card.offsetWidth, dx = (e.clientX - held.x) * k, dy = (e.clientY - held.y) * k * 0.7, dt = Math.max(6, e.timeStamp - held.t) / 1000;
+  c.y += dx; c.x = Math.max(-60, Math.min(60, c.x - dy)); vy = vy * 0.45 + (dx / dt) * 0.55; vx = vx * 0.45 - (dy / dt) * 0.55; held.x = e.clientX; held.y = e.clientY; held.t = e.timeStamp; paint();
+});
+const drop = (e) => {
+  if (!held) return; const h = held, tap = e.type === "pointerup" && e.timeStamp - h.t0 < 280 && Math.hypot(e.clientX - h.x0, e.clientY - h.y0) < 8; held = null;
+  if (tap) return flip(); if (e.timeStamp - h.t > 90 || e.type === "pointercancel") vx = vy = 0;
+  vy = Math.max(-1900, Math.min(1900, vy)); vx = Math.max(-400, Math.min(400, vx)); settle();
+};
+card.addEventListener("pointerup", drop); card.addEventListener("pointercancel", drop);
+card.addEventListener("keydown", (e) => {
+  if (busy || binned) return; const d = { Enter: 1, " ": 1, ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); flip(d); }
+});
+
+/* ---- binning ---- */
+const run = (ms, step, stop) => new Promise((ok) => { let b; const go = (n) => { if (stop && stop()) return ok(); b ??= n; const p = calm ? 1 : cap((n - b) / ms); step(p); paint(); p < 1 ? requestAnimationFrame(go) : ok(); }; requestAnimationFrame(go); });
+function size() {
+  const W = card.offsetWidth, H = card.offsetHeight, SH = stage.offsetHeight, cx = stage.offsetWidth / 2, cy = SH / 2, mm = W / 85, u = W * 0.0036, floor = SH - 3;
+  return { H, cx, cy, mm, from: { X: cx + 33.8 * mm, Y: cy + 22.97 * mm, u: 0.0818 * mm }, to: { X: cx, Y: floor, u }, up: H * 0.33 + 6 - cy, inside: floor - 52 * u + H * 0.062 - cy };
+}
+/* Puts both drawings of the bin on the same spot of the screen. X, Y is the middle of its base. */
+function bin(g, X, Y, sx, sy, r, w) {
+  const t = (-c.z * Math.PI) / 180, dx = X - g.cx - c.tx, dy = Y - g.cy - c.ty, k = 1 / (c.s * g.mm);
+  loose.setAttribute("transform", `translate(${X} ${Y}) rotate(${r}) scale(${sx} ${sy}) translate(-45 -106)`);
+  print.setAttribute("transform", `translate(${42.5 + (dx * Math.cos(t) - dy * Math.sin(t)) * k} ${27.5 + (dx * Math.sin(t) + dy * Math.cos(t)) * k}) rotate(${r - c.z}) scale(${sx * k} ${sy * k}) translate(-45 -106)`);
+  loose.style.strokeWidth = print.style.strokeWidth = w;
+}
+const rest = (g) => { Object.assign(c, { x: 0, y: 180, z: -18, tx: 2, ty: g.inside, s: 0.165 }); bin(g, g.to.X, g.to.Y, g.to.u, g.to.u, 0, 3); paint(); };
+async function throwIt() {
+  busy = touched = true; held = null; toss.disabled = true; hint.textContent = "";
+  const g = size(), a = { ...c }, back = Math.round((c.y - 180) / 360) * 360 + 180, far = Math.abs(back - c.y);
+  if (far > 0.5 || Math.abs(c.x) > 0.5) await run(260 + far * 1.9, (p) => { c.y = mix(a.y, back, out(p)); c.x = mix(a.x, 0, out(p)); });
+  Object.assign(c, { x: 0, y: 180, z: 0 }); vx = vy = 0; stage.dataset.bin = "fly";
+  await run(360, (p) => mini.setAttribute("transform", `translate(${5 * p} ${56 * p * p}) rotate(${40 * p} 40 22)`));                                     // the little printed card drops into the little printed bin
+  await run(190, (p) => bin(g, g.from.X, g.from.Y, g.from.u * (1 + 0.24 * out(p)), g.from.u * (1 - 0.34 * out(p)), 0, 4));                                 // the bin crouches
+  await run(680, (p) => {                                                                                                                                // and jumps off, while the card lifts out of its way
+    const q = soft(cap((p - 0.1) / 0.9)), u = mix(g.from.u, g.to.u, soft(p)), j = out(cap(p / 0.18)), long = 1 + 0.16 * arc(p);
+    c.s = mix(1, 0.66, q); c.ty = mix(0, g.up, q); c.z = -3 * arc(p);
+    bin(g, mix(g.from.X, g.to.X, soft(p)), mix(g.from.Y, g.to.Y, p) - 1.25 * g.H * p * (1 - p), u * mix(1.24, 1 / long, j), u * mix(0.66, long, j), -17 * Math.sin(2 * Math.PI * p) * (1 - 0.35 * p), mix(4, 3, p));
+  });
+  c.z = 0; stage.dataset.bin = "down"; navigator.vibrate && navigator.vibrate(14);
+  await run(330, (p) => { const w = Math.sin(p * 7.2) * (1 - p); bin(g, g.to.X, g.to.Y, g.to.u * (1 + 0.2 * w), g.to.u * (1 - 0.3 * w), 0, 3); });         // lands
+  await run(860, (p) => {                                                                                                                                // the card goes in, end over end
+    const q = soft(p); c.s = mix(0.66, 0.165, soft(cap(p / 0.76))); c.ty = mix(g.up, g.inside, p ** 1.8) - 0.17 * g.H * arc(cap(p * 1.12)); c.tx = 2 * q; c.x = -360 * q; c.z = -18 * q;
+  });
+  navigator.vibrate && navigator.vibrate(22); c.x = 0;
+  await run(420, (p) => { const w = Math.sin(p * 9) * (1 - p) ** 1.5; bin(g, g.to.X, g.to.Y, g.to.u * (1 + 0.11 * w), g.to.u * (1 - 0.17 * w), 0, 3); c.ty = g.inside + 0.045 * g.H * w; });   // gulp
+  rest(size()); binned = true; busy = false; stage.classList.add("gone"); said.innerHTML = "Binned. Good.<br>Now save me instead."; hint.textContent = "Nobody opens a card drawer."; toss.textContent = "Fish it out"; toss.disabled = false; card.tabIndex = -1;
+}
+async function fishIt() {
+  busy = true; binned = false; toss.disabled = true; stage.classList.remove("gone"); said.textContent = ""; hint.textContent = "";
+  const g = size();
+  await run(880, (p) => {
+    const e = out(p), k = 1 - soft(cap((p - 0.34) / 0.34)); c.s = mix(0.165, 1, soft(cap((p - 0.1) / 0.8))); c.ty = mix(g.inside, 0, soft(p)) - 0.42 * g.H * arc(cap(p * 1.25)) * (1 - p); c.tx = 2 * (1 - e); c.z = -18 * (1 - e); c.x = 0; c.y = mix(180, 360, soft(p));
+    if (p > 0.26) stage.dataset.bin = "leave"; bin(g, g.to.X, g.to.Y, g.to.u * k, g.to.u * k * (1 + 0.12 * arc(cap(p * 3))), 0, 3);
+  });
+  Object.assign(c, { x: 0, y: 0, z: 0, tx: 0, ty: 0, s: 1 }); vx = vy = aim = 0; delete stage.dataset.bin; print.setAttribute("transform", HOME); print.style.strokeWidth = ""; mini.removeAttribute("transform");
+  busy = false; toss.textContent = "Bin it"; toss.disabled = false; hint.textContent = "Fine, keep it."; card.tabIndex = 0; paint();
+}
+toss.onclick = () => { if (!busy) binned ? fishIt() : throwIt(); };
+stage.addEventListener("click", () => { if (binned && !busy) fishIt(); });
+addEventListener("resize", () => { if (binned && !busy) rest(size()); });
+
+$("share").onclick = async (e) => {
+  const url = "https://getareesh.com/roohan/", b = e.currentTarget;
+  try { if (navigator.share) await navigator.share({ title: "Roohan", text: "Spin my card. Save me. Then bin it.", url }); else { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; setTimeout(() => (b.textContent = "Share my card"), 1800); } } catch {}
+};
+$("showqr").onclick = () => $("qr").showModal(); $("qr").onclick = () => $("qr").close();
+
+/* One turn when it opens, once both sides have loaded. A touch takes over straight away. */
+paint(); requestAnimationFrame(frame);
+Promise.all([...card.querySelectorAll("img")].map((i) => i.decode().catch(() => 0))).then(async () => {
+  if (calm || touched) return; intro = true;
+  await run(1500, (p) => (c.y = mix(-360, 0, 1 - (1 - p ** 1.35) ** 3.2)), () => touched);
+  intro = false; calmFrom = performance.now(); if (!touched) { c.y = vy = aim = 0; }
+});
+})();
+</script>
+</body>
+</html>
